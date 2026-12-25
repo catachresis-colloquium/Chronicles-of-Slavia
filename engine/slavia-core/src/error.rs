@@ -3,10 +3,12 @@
 
 //! Failures the core reports loudly rather than swallowing.
 
+use serde::{Deserialize, Serialize};
 use std::fmt;
 
 /// Why a crossing was refused.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
 pub enum CrossError {
     /// The crossing has not been made passable yet — there is nothing safe to
     /// cross. In Zone A, Donna has not steadied it.

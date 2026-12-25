@@ -43,8 +43,8 @@ Zone A that is intended to be roughly five times its current size.
 | 10 testbed tests green; headless by decision, connected to no scene
 
 | L3 renderer — Bevy Zone A (ADR-0003)
-| Done
-| `engine/slavia-zone-a/src/render.rs`; paper-doll rig, physics, birds, crossing, Rift
+| Compiles, unverified on screen
+| `engine/slavia-zone-a/src/render.rs`; paper-doll rig, physics, birds, crossing, Rift. Migrated to Bevy 0.17.3 on 2026-12-25 after 46 API errors; type-checked and linked, not yet run on a display since the migration
 
 | In-game menu, real typography, save/load/continue
 | Done

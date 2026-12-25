@@ -30,8 +30,12 @@ impl RoomView {
             return Err("view must match the room id and local beat count".into());
         }
         let bounds = Bounds::new(data.world_min, data.world_max)?;
-        if !data.camera_response.is_finite() || data.camera_response <= 0.0
-            || data.beat_x.iter().any(|x| *x < data.world_min[0] || *x > data.world_max[0])
+        if !data.camera_response.is_finite()
+            || data.camera_response <= 0.0
+            || data
+                .beat_x
+                .iter()
+                .any(|x| *x < data.world_min[0] || *x > data.world_max[0])
         {
             return Err("invalid camera response or out-of-bounds landmark".into());
         }

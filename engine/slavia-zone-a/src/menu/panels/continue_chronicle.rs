@@ -18,7 +18,7 @@ use bevy::prelude::*;
 #[derive(Component)]
 pub struct ContinueButton;
 
-pub fn build(p: &mut ChildBuilder, font: &MenuFont, save: Option<&SaveData>) {
+pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, save: Option<&SaveData>) {
     heading(p, font, "Continue the Chronicle");
     let Some(data) = save else {
         body(
@@ -38,7 +38,7 @@ pub fn build(p: &mut ChildBuilder, font: &MenuFont, save: Option<&SaveData>) {
             border: UiRect::all(Val::Px(1.0)),
             ..default()
         },
-        BorderColor(theme::gold()),
+        BorderColor::all(theme::gold()),
         BackgroundColor(Color::NONE),
     ))
     .with_children(|b| {
