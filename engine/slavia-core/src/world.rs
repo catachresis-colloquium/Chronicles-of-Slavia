@@ -7,17 +7,22 @@
 use crate::animal::Response;
 use crate::character::{Character, Taxis};
 use crate::error::CrossError;
+use crate::event::{Event, Input};
 use crate::spec::Spec;
 
 /// The mutable state of a play session over a [`Spec`].
 ///
 /// The core exposes only the transitions Zone A needs. Everything the renderer
 /// wants to *show* it reads back off these fields; everything it wants to *do*
-/// goes through these methods, so the rules can never be bypassed.
+/// goes through these methods, so the rules can never be bypassed. Every
+/// method that can change the world appends one [`Event`] to the log, refused
+/// or not, so [`World::events`] is a complete ordered account and
+/// [`World::replay`] rebuilds the same world from the same inputs.
 #[derive(Debug, Clone)]
 pub struct World {
     spec: Spec,
     active_id: String,
+    events: Vec<Event>,
     /// Whether the Rift has awakened (the Fracture beat).
     pub rift_active: bool,
     /// Whether the stream crossing has been made passable.
@@ -37,6 +42,7 @@ impl World {
         World {
             spec,
             active_id,
+            events: Vec::new(),
             rift_active: false,
             bridge_stable: false,
             crossed: false,
@@ -46,6 +52,50 @@ impl World {
     /// The spec this world is playing.
     pub fn spec(&self) -> &Spec {
         &self.spec
+    }
+
+    /// Everything that has been asked of this world, in order, with its answer.
+    pub fn events(&self) -> &[Event] {
+        &self.events
+    }
+
+    /// Ask the world to do one thing and get the event it recorded. The
+    /// named methods below are the same transitions with typed answers;
+    /// this is the one door a recorded or replayed run goes through.
+    pub fn apply(&mut self, input: &Input) -> &Event {
+        match input {
+            Input::SwitchTo { id } => {
+                self.switch_to(id);
+            }
+            Input::Approach { animal } => {
+                self.approach(animal);
+            }
+            Input::StabilizeBridge => {
+                self.stabilize_bridge();
+            }
+            Input::Cross => {
+                let _ = self.cross();
+            }
+            Input::AwakenRift => self.awaken_rift(),
+        }
+        self.events
+            .last()
+            .expect("every input appends exactly one event")
+    }
+
+    /// Fold `inputs` over a fresh world on `spec`. With the same spec and the
+    /// same inputs this gives the same world and the same log, every time:
+    /// the core has no randomness and no clock.
+    pub fn replay<'a>(spec: Spec, inputs: impl IntoIterator<Item = &'a Input>) -> World {
+        let mut world = World::new(spec);
+        for input in inputs {
+            world.apply(input);
+        }
+        world
+    }
+
+    fn record(&mut self, event: Event) {
+        self.events.push(event);
     }
 
     /// The character the player currently controls.
@@ -59,9 +109,14 @@ impl World {
     /// nothing) if no such character exists.
     pub fn switch_to(&mut self, id: &str) -> bool {
         if self.spec.character(id).is_some() {
-            self.active_id = id.to_string();
+            let from = std::mem::replace(&mut self.active_id, id.to_string());
+            self.record(Event::Switched {
+                from,
+                to: id.to_string(),
+            });
             true
         } else {
+            self.record(Event::SwitchRefused { id: id.to_string() });
             false
         }
     }
@@ -69,9 +124,24 @@ impl World {
     /// The active character reaches out to an animal. Returns `None` if there is
     /// no such animal; otherwise the animal's [`Response`] under the current
     /// world state (the character's attunement, and whether the Rift is active).
-    pub fn approach(&self, animal_id: &str) -> Option<Response> {
-        let animal = self.spec.animal(animal_id)?;
-        Some(animal.respond(self.active().attunement, self.rift_active))
+    /// Reaching out is an act, so it is logged even though no flag changes:
+    /// what an animal answered, and in what order, is what a journal is made of.
+    pub fn approach(&mut self, animal_id: &str) -> Option<Response> {
+        let character = self.active_id.clone();
+        let Some(animal) = self.spec.animal(animal_id) else {
+            self.record(Event::ApproachRefused {
+                character,
+                animal: animal_id.to_string(),
+            });
+            return None;
+        };
+        let response = animal.respond(self.active().attunement, self.rift_active);
+        self.record(Event::Approached {
+            character,
+            animal: animal_id.to_string(),
+            response: response.clone(),
+        });
+        Some(response)
     }
 
     /// Settle the unsteady stream crossing so it can be crossed.
@@ -83,10 +153,13 @@ impl World {
     /// a tree, stepping stones) could also set it passable in later zones — the
     /// gift is one solution, not the only one (`docs/design/06`).
     pub fn stabilize_bridge(&mut self) -> bool {
+        let by = self.active_id.clone();
         if self.active().attunement == Some(Taxis::Lower) {
             self.bridge_stable = true;
+            self.record(Event::BridgeStabilized { by });
             true
         } else {
+            self.record(Event::StabilizeRefused { by });
             false
         }
     }
@@ -94,15 +167,23 @@ impl World {
     /// Cross the crossing. Crossing is not a gift — anyone crosses what is
     /// passable — so this needs only that the crossing has been made passable.
     pub fn cross(&mut self) -> Result<(), CrossError> {
+        let by = self.active_id.clone();
         if !self.bridge_stable {
-            return Err(CrossError::BridgeUnstable);
+            let error = CrossError::BridgeUnstable;
+            self.record(Event::CrossRefused {
+                by,
+                error: error.clone(),
+            });
+            return Err(error);
         }
         self.crossed = true;
+        self.record(Event::Crossed { by });
         Ok(())
     }
 
     /// The Fracture: the Rift awakens. From here, animals stop answering normally.
     pub fn awaken_rift(&mut self) {
         self.rift_active = true;
+        self.record(Event::RiftAwakened);
     }
 }

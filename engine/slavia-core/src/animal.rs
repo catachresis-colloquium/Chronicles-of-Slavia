@@ -5,7 +5,7 @@
 //! how an animal answers a character's attunement.
 
 use crate::character::Taxis;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// An animal's own nature. "The animal's own nature determines the result."
 ///
@@ -15,7 +15,7 @@ use serde::Deserialize;
 /// corruption, falseness, a masked presence, a tie to the Rift. (An animal an
 /// enemy has *dominated* — made ferocious or obedient against its will — is, by
 /// definition, no longer natural; `docs/design/06`.)
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Nature {
     Natural,
@@ -50,7 +50,8 @@ pub struct Animal {
 }
 
 /// How an animal answers a character reaching out to it.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
 pub enum Response {
     /// A natural animal whose taxis was raised — quickened, emboldened.
     Stirred,

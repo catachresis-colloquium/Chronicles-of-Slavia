@@ -202,7 +202,9 @@ The original findings, retained for the record:
 | *No proof is about Slavia.* All 7 declared obligations concern a generic C ABI/FFI
   seam inherited from the template. The game's own invariants — determinism, the
   opposition rule, living-taxis soundness, ESM belief locality — are held by tests
-  only. The Agda and Coq manifests say so themselves: _"still generic template
+  only. (Determinism gained its first real tests on 2026-12-25: `World::replay` is a
+  left fold of `Input`s and `tests/determinism.rs` holds same spec + same inputs to
+  the same log and state; still a test, not a proof.) The Agda and Coq manifests say so themselves: _"still generic template
   content, not a chronicles invariant"_.
 | high
 

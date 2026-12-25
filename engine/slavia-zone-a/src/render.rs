@@ -70,6 +70,8 @@ struct Game {
     /// The last-announced count of Zone A's five understanding-beats
     /// (`Session::beats`), so progress prints once per change, not per frame.
     last_beat_count: usize,
+    /// How many core events have been narrated to the terminal.
+    narrated_events: usize,
 }
 
 #[derive(Component)]
@@ -520,6 +522,7 @@ fn setup(
         view,
         camera_follow: CameraFollow::default(),
         last_beat_count: 0,
+        narrated_events: 0,
     });
 }
 
@@ -889,6 +892,14 @@ fn sync(
 /// same cadence — crash resilience beyond "only saves on a clean Esc"
 /// (`teardown` handles that path).
 fn announce_progress(mut game: ResMut<Game>) {
+    // Every core event, as it happens, refusals included: the terminal is
+    // the first reader of the log, the journal panel will be the second.
+    let seen = game.narrated_events;
+    for event in &game.session.events()[seen..] {
+        println!("  · {event:?}");
+    }
+    game.narrated_events = game.session.events().len();
+
     let count = game.session.beats.count();
     if count == game.last_beat_count {
         return;

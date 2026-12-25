@@ -76,6 +76,11 @@ Controls also print to the terminal:
 | `Esc` | Back to the menu
 |===
 
+Every act the rules core answers, refused or not, is printed to the terminal
+as it happens and saved in order as the core's event log (`slavia_core::event`).
+"Continue" rebuilds the world by replaying that log and refuses a save whose
+flags disagree with it.
+
 `F` carries both halves of the co-op grammar: it settles an unsettled crossing,
 and crosses a settled one. The birds recolour by response, the crossing solidifies
 when settled, the sky darkens at the Fracture, and five pips along the top fill as

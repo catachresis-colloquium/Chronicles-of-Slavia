@@ -13,7 +13,7 @@
 use crate::save::{SaveData, SavedPosition};
 use serde::{Deserialize, Serialize};
 use slavia_core::room::{Position, Room};
-use slavia_core::{zone_a, Beat, Character, CrossError, Response, Spec, World};
+use slavia_core::{zone_a, Beat, Character, CrossError, Event, Response, Spec, World};
 use std::collections::HashMap;
 
 /// Zone A's single animal, and the beats that gate interactions.
@@ -167,6 +167,7 @@ impl Session {
             rift_active: self.world.rift_active,
             bridge_stable: self.world.bridge_stable,
             crossed: self.world.crossed,
+            events: self.world.events().to_vec(),
             birds: self.birds,
             beats: self.beats,
             pos: self
@@ -225,9 +226,26 @@ impl Session {
                 .ok_or_else(|| format!("unknown saved character: {id}"))?;
             *dest = position;
         }
-        session.world.rift_active = data.rift_active;
-        session.world.bridge_stable = data.bridge_stable;
-        session.world.crossed = data.crossed;
+        if data.events.is_empty() {
+            // A save from before the event log: trust its flags.
+            session.world.rift_active = data.rift_active;
+            session.world.bridge_stable = data.bridge_stable;
+            session.world.crossed = data.crossed;
+        } else {
+            // Rebuild the world by replaying what was done, then hold the
+            // saved flags to it. A disagreement means the save was edited or
+            // the rules changed under it; either way, refuse loudly.
+            let inputs: Vec<_> = data.events.iter().map(Event::input).collect();
+            let replayed = World::replay(session.world.spec().clone(), &inputs);
+            if replayed.rift_active != data.rift_active
+                || replayed.bridge_stable != data.bridge_stable
+                || replayed.crossed != data.crossed
+                || replayed.active().id != data.active_id
+            {
+                return Err("saved event log does not reproduce the saved state".into());
+            }
+            session.world = replayed;
+        }
         session.birds = data.birds;
         session.beats = data.beats;
         session.revealed = data.revealed.clone();
@@ -416,6 +434,11 @@ impl Session {
 
     pub fn rift_active(&self) -> bool {
         self.world.rift_active
+    }
+
+    /// Everything the rules core has been asked to do this session, in order.
+    pub fn events(&self) -> &[Event] {
+        self.world.events()
     }
 }
 
@@ -609,6 +632,55 @@ mod room_tests {
         }
         assert_eq!(restored.revealed, s.revealed);
         assert!(restored.rift_active());
+        assert_eq!(restored.events(), s.events());
+    }
+
+    #[test]
+    fn a_save_is_restored_by_replaying_its_log() {
+        let mut s = Session::new();
+        s.set_active_pos(1.0);
+        s.approach_birds();
+        s.toggle_character();
+        s.set_active_pos(1.0);
+        s.approach_birds();
+        s.set_active_pos(3.0);
+        assert_eq!(s.settle_crossing(), Settle::Settled);
+        assert_eq!(s.cross(), Crossing::Crossed);
+        let data = s.to_save_data();
+        assert_eq!(data.events.len(), 5);
+        let r = Session::try_restore(&data).unwrap();
+        assert_eq!(r.events(), s.events());
+        assert!(r.crossing_passable());
+        assert_eq!(r.active_id(), "donna");
+    }
+
+    #[test]
+    fn a_save_whose_flags_contradict_its_log_is_refused() {
+        let mut s = Session::new();
+        s.awaken_rift();
+        let mut data = s.to_save_data();
+        data.rift_active = false;
+        let err = match Session::try_restore(&data) {
+            Ok(_) => panic!("a contradicting save must be refused"),
+            Err(e) => e,
+        };
+        assert!(err.contains("does not reproduce"));
+    }
+
+    #[test]
+    fn a_save_without_a_log_still_restores_from_its_flags() {
+        let mut data = Session::new().to_save_data();
+        data.events.clear();
+        data.rift_active = true;
+        let r = Session::try_restore(&data).unwrap();
+        assert!(r.rift_active());
+        // A pre-log save has no history to give back; the only event a
+        // restore may add is the switch to the saved active character.
+        assert!(r
+            .events()
+            .iter()
+            .all(|e| matches!(e, Event::Switched { .. })));
+        assert!(r.events().len() <= 1);
     }
 
     #[test]

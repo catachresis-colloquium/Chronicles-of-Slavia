@@ -54,7 +54,7 @@ Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
 | Emotional grammar
 | Switch girl (Tab); animal answers depend on who is near; same board moves differently under each.
 | core `Taxis::{Raise,Lower}`, `Response` enum; tested in `tests/zone_a.rs` (five beats).
-| Present. The sketch adds *order* and *repeat* sensitivity (asking again yields memory, not repetition). Core has no event log; add a minimal `Vec<Event>` on `World` before anything journal-like.
+| Present. The sketch adds *order* and *repeat* sensitivity (asking again yields memory, not repetition). Core has an event log since 2026-12-25 (`slavia_core::event`): every `World` mutator appends one typed `Event`, refusals included; `World::replay` folds `Input`s; saves carry the log and restore by replaying it. Journal not yet built on it.
 
 | The Rift
 | Visible map layer with time slider; breaks the Anya–Donna join; "Lost · uneasy/curious" labels.
@@ -128,7 +128,8 @@ merely present (rules 3, 8).
 . *Wire CODE-4*: settings toggles persist and act (motion, contrast, captions). _Done 2026-12-25._
 . *Event log in core*: `World` records ordered events; `tests/determinism.rs`
   asserts same seed + same inputs gives the same log. This is the foundation
-  for journal, replay-by-seed, and ESM wiring (CODE-3).
+  for journal, replay-by-seed, and ESM wiring (CODE-3). _Done 2026-12-25,
+  option (a); the core has no randomness, so the seed is the spec._
 . *SGS content*: the sketch's Zone A encounters as data (bees, weaver, keeper,
   magpies, sleeping dog). Add a bestiary entry per animal with `Nature`.
 . *ADR-0011 i18n*: key-based text in SGS, per-language tables; Ukrainian and

@@ -7,6 +7,7 @@
 
 use crate::session::{Beats, BirdState};
 use serde::{Deserialize, Serialize};
+use slavia_core::Event;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::{fs, io};
@@ -29,6 +30,12 @@ pub struct SaveData {
     pub rift_active: bool,
     pub bridge_stable: bool,
     pub crossed: bool,
+    /// The core's event log, in order. On restore the world is rebuilt by
+    /// replaying it (ADR-0005: checkpoints are replay, never snapshots) and
+    /// the three flags above are checked against the result. Saves from
+    /// before the log have none and fall back to the flags.
+    #[serde(default)]
+    pub events: Vec<Event>,
     pub birds: BirdState,
     pub beats: Beats,
     pub pos: HashMap<String, SavedPosition>,
