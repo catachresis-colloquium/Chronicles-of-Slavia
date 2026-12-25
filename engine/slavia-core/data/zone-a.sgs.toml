@@ -26,13 +26,44 @@ name = "Donna"
 attunement = "lower"
 
 # --- Animals ("living taxis") -----------------------------------------------
-# Natural animals answer the girls. A non-natural nature would be a diagnostic
-# signal — Zone A ships only natural birds, on purpose.
+# Natural animals answer the girls. A non-natural nature is a diagnostic
+# signal (docs/design/03): the one such animal here, the magpie past the
+# bridge, is deliberate — it is the first thing in Zone A that does not answer.
+# People (the weaver, the keeper of the sketch) are not animals and have no
+# data shape yet; see docs/status/DEBT.adoc CAN-5.
+
+# Bees at the tree by the forest entrance. Donna hums and they settle; Anya
+# sets them swarming. The loose comb of the sketch is an item, not modelled.
+[[animals]]
+id = "bees"
+species = "bees"
+nature = "natural"
+location = "forest-entrance"
+
 [[animals]]
 id = "grove-birds"
 species = "birds"
 nature = "natural"
 location = "bird-grove"
+
+# The sheepdog at the ridge fold (docs/design/21-manpu-legibility.md). A
+# natural dog: Donna settles it and it sleeps, Anya stirs it and it wakes.
+# Nothing here says "sleep" — that is Settled, read by the renderer as Zzz.
+# The lowered detection threshold the design describes is not modelled yet.
+[[animals]]
+id = "sheepdog"
+species = "dog"
+nature = "natural"
+location = "ridge-path"
+
+# The magpie at the overlook. Neither girl moves it: "It didn't even turn its
+# head." It is touched by the Rift before the Rift has woken, the first sign
+# that something past the bridge is wrong.
+[[animals]]
+id = "magpie"
+species = "magpie"
+nature = "rift-touched"
+location = "overlook"
 
 # --- Beats ------------------------------------------------------------------
 # The seven beats of Zone A, in order (docs/design/02-zone-a-design.md).

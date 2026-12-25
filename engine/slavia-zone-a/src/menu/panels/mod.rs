@@ -109,7 +109,7 @@ pub fn dispatch(
         MenuView::Continue => continue_chronicle::build(p, &font, save_slot.0.as_ref()),
         MenuView::NewChronicle => new_chronicle::build(p, &font),
         MenuView::Chapters => chapters::build(p, &font),
-        MenuView::WorldBook => world_book::build(p, &font),
+        MenuView::WorldBook => world_book::build(p, &font, save_slot.0.as_ref()),
         MenuView::Bond => bond::build(p, &font),
         MenuView::Ums => ums_panel(p, &font),
         MenuView::Settings => settings::build(p, &font, &settings),
