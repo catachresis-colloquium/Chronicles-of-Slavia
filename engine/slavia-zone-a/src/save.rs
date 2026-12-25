@@ -8,7 +8,7 @@
 use crate::session::{Beats, Mood};
 use serde::{Deserialize, Serialize};
 use slavia_core::{Event, Observation};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::path::PathBuf;
 use std::{fs, io};
 
@@ -40,10 +40,12 @@ pub struct SaveData {
     /// two lists on load, never stored.
     #[serde(default)]
     pub observations: Vec<Observation>,
-    pub birds: Mood,
-    /// Saves from before the sheepdog have no dog; it wakes neutral.
+    /// The grove birds' mood, kept as its own field so saves from before the
+    /// mood table still load; `moods` is the whole table.
     #[serde(default = "Mood::neutral")]
-    pub dog: Mood,
+    pub birds: Mood,
+    #[serde(default)]
+    pub moods: BTreeMap<String, Mood>,
     pub beats: Beats,
     pub pos: HashMap<String, SavedPosition>,
     pub revealed: Vec<bool>,

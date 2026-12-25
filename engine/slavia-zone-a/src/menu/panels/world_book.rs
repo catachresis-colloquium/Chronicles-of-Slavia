@@ -100,8 +100,10 @@ fn describe(fact: &Fact) -> String {
     match fact {
         Fact::AnimalAnswered { animal, response } => {
             let what = match animal.as_str() {
+                "bees" => "the bees",
                 "grove-birds" => "the grove birds",
                 "sheepdog" => "the sheepdog",
+                "magpie" => "the magpie",
                 other => other,
             };
             match response {
@@ -111,8 +113,8 @@ fn describe(fact: &Fact) -> String {
                 }
                 Response::Settled => format!("{what} settled and quietened."),
                 Response::Unmoved => format!("{what} did not feel the gift."),
-                Response::Unnatural(nature) => {
-                    format!("{what} did not answer naturally ({nature:?}).")
+                Response::Unnatural(_) => {
+                    format!("{what} did not answer. It did not even turn its head.")
                 }
                 Response::Disrupted => format!("{what} stopped answering."),
             }

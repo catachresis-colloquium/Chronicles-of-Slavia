@@ -26,7 +26,7 @@ use crate::menu::fonts::MenuFont;
 use crate::menu::nav::UiSettings;
 use crate::menu::{LaunchMode, SaveSlot};
 use crate::save;
-use crate::session::{Crossing, Mood, Session, Settle};
+use crate::session::{self, Crossing, Mood, Session, Settle};
 use crate::state::AppState;
 use crate::view::RoomView;
 use bevy::prelude::*;
@@ -124,14 +124,12 @@ struct ZoneAEntity;
 #[derive(Component)]
 struct CaptionBar;
 
+/// A sprite belonging to one of the spec's animals, tinted by that animal's
+/// mood. The sheepdog also carries a "Zzz" label that is *shown* when it
+/// sleeps (`docs/design/21-manpu-legibility.md`): the label reads the state
+/// and never causes it.
 #[derive(Component)]
-struct BirdSprite;
-
-/// The ridge sheepdog (`docs/design/21-manpu-legibility.md`): tinted by its
-/// mood like the birds, with a "Zzz" label that is *shown* when it sleeps.
-/// The label reads the state and never causes it.
-#[derive(Component)]
-struct DogSprite;
+struct AnimalSprite(&'static str);
 
 #[derive(Component)]
 struct ZzzLabel;
@@ -208,7 +206,8 @@ fn print_controls() {
         "\nChronicles of Slavia — Zone A (Bevy · M2.1)\n\
          -------------------------------------------\n\
          A/D or <-> walk    Space jump    Tab switch girl\n\
-         E  reach the grove birds (near the grove)\n\
+         E  reach the animal here (bees, grove birds, sheepdog, magpie)\n\
+         T  tell the other girl what you know (within a beat)\n\
          F  steady the crossing (Donna, at the gorge) / cross it (once steady)\n\
          R  awaken the Rift        Esc quit\n\
          Wade into the gorge water — the black middle is bottomless until\n\
@@ -333,61 +332,25 @@ fn setup(
         ZoneAEntity,
     ));
 
-    // grove birds
-    for i in 0..5 {
-        commands.spawn((
-            Sprite {
-                color: bird_color(Mood::Neutral),
-                custom_size: Some(Vec2::new(12.0, 12.0)),
-                ..default()
-            },
-            Transform::from_xyz(
-                GROVE_X - 30.0 + i as f32 * 15.0,
-                GROUND_Y + 70.0 + (i % 2) as f32 * 16.0,
-                0.0,
-            ),
-            BirdSprite,
-            ZoneAEntity,
-        ));
+    // the animals, each where the spec puts it (`animal.location`); the
+    // renderer only decides what each species looks like.
+    for animal in session.animals() {
+        let Some(beat) = animal.location.as_deref() else {
+            continue;
+        };
+        let Some(index) = session.beat_index(beat) else {
+            continue;
+        };
+        let x = view.path.x_for_beat(index as f32);
+        let id: &'static str = match animal.id.as_str() {
+            session::BEES => session::BEES,
+            session::GROVE_BIRDS => session::GROVE_BIRDS,
+            session::SHEEPDOG => session::SHEEPDOG,
+            session::MAGPIE => session::MAGPIE,
+            _ => continue,
+        };
+        spawn_animal(&mut commands, &font, id, x);
     }
-
-    // the sheepdog, lying at the ridge fold — a low body and a head, with the
-    // manpu label above, hidden until Donna settles it.
-    let dog_x = view.path.x_for_beat(4.0) + 40.0;
-    commands
-        .spawn((
-            Sprite {
-                color: dog_color(Mood::Neutral),
-                custom_size: Some(Vec2::new(44.0, 18.0)),
-                ..default()
-            },
-            Transform::from_xyz(dog_x, GROUND_Y + 9.0, 0.0),
-            DogSprite,
-            ZoneAEntity,
-        ))
-        .with_children(|d| {
-            d.spawn((
-                Sprite {
-                    color: dog_color(Mood::Neutral),
-                    custom_size: Some(Vec2::new(16.0, 14.0)),
-                    ..default()
-                },
-                Transform::from_xyz(26.0, 6.0, 0.1),
-                DogSprite,
-            ));
-            d.spawn((
-                Text2d::new("Zzz"),
-                TextFont {
-                    font: font.bold.clone(),
-                    font_size: 18.0,
-                    ..default()
-                },
-                TextColor(Color::srgb(0.85, 0.90, 1.0)),
-                Transform::from_xyz(22.0, 34.0, 0.2),
-                Visibility::Hidden,
-                ZzzLabel,
-            ));
-        });
 
     // girls — a paper-doll rig (M2.3): a Girl root (feet-anchor, carries the
     // verve-scaled lean/bounce/facing-flip transform) with body-part sprites
@@ -609,7 +572,7 @@ fn input(keys: Res<ButtonInput<KeyCode>>, mut game: ResMut<Game>) {
                 "{} reaches out to the {animal} -> {r:?}",
                 game.session.active_name()
             ),
-            None => println!("(no animal here — the grove has birds, the ridge a dog)"),
+            None => println!("(no animal here)"),
         }
     }
     if keys.just_pressed(KeyCode::KeyT) {
@@ -634,8 +597,7 @@ fn input(keys: Res<ButtonInput<KeyCode>>, mut game: ResMut<Game>) {
     }
     if keys.just_pressed(KeyCode::KeyR) {
         game.session.awaken_rift();
-        game.session.birds = Mood::Disrupted;
-        println!("The Rift awakens. The birds stop answering.");
+        println!("The Rift awakens. The animals stop answering.");
     }
 }
 
@@ -912,8 +874,7 @@ fn sync(
     mut q: Query<
         (
             &mut Sprite,
-            Option<&BirdSprite>,
-            Option<&DogSprite>,
+            Option<&AnimalSprite>,
             Option<&RiftSprite>,
             Option<&PipSprite>,
         ),
@@ -925,11 +886,9 @@ fn sync(
 ) {
     clear.0 = sky(game.session.rift_active());
     let active = active_id(&game);
-    for (mut s, bird, dog, rift, pip) in &mut q {
-        if bird.is_some() {
-            s.color = bird_color(game.session.birds);
-        } else if dog.is_some() {
-            s.color = dog_color(game.session.dog);
+    for (mut s, animal, rift, pip) in &mut q {
+        if let Some(a) = animal {
+            s.color = animal_color(a.0, game.session.mood_of(a.0));
         } else if rift.is_some() {
             s.color = rift_color(game.session.rift_active());
         } else if let Some(p) = pip {
@@ -937,7 +896,7 @@ fn sync(
         }
     }
     for mut v in &mut zzz {
-        *v = if game.session.dog == Mood::Settled {
+        *v = if game.session.mood_of(session::SHEEPDOG) == Mood::Settled {
             Visibility::Inherited
         } else {
             Visibility::Hidden
@@ -988,18 +947,37 @@ fn announce_progress(mut game: ResMut<Game>) {
 fn caption_line(session: &Session) -> String {
     let beat = session.current_beat();
     let words = beat.text.as_deref().unwrap_or(&beat.title);
-    let dog = match (beat.id.as_str(), session.dog) {
-        ("ridge-path", Mood::Settled) => " · the sheepdog sleeps",
-        ("ridge-path", Mood::Stirred) => " · the sheepdog is up",
-        ("ridge-path", _) => " · a sheepdog lies at the fold",
-        _ => "",
-    };
+    let animal = session
+        .animal_here()
+        .map(|a| format!(" · {}", animal_words(&a.id, session.mood_of(&a.id))))
+        .unwrap_or_default();
     format!(
-        "{} — {}{dog}   ({}/5 understood)",
+        "{} — {}{animal}   ({}/5 understood)",
         session.active_name(),
         words,
         session.beats.count()
     )
+}
+
+/// The caption's words for an animal in each mood: what a girl standing here
+/// would see. Skin only; the moods are the session's.
+fn animal_words(id: &str, m: Mood) -> &'static str {
+    match (id, m) {
+        (session::BEES, Mood::Neutral) => "bees circle the tree",
+        (session::BEES, Mood::Stirred) => "the bees swarm",
+        (session::BEES, Mood::Settled) => "the bees hum low",
+        (session::GROVE_BIRDS, Mood::Neutral) => "birds in the grove",
+        (session::GROVE_BIRDS, Mood::Stirred) => "the birds are up",
+        (session::GROVE_BIRDS, Mood::Settled) => "the birds have settled",
+        (session::SHEEPDOG, Mood::Neutral) => "a sheepdog lies at the fold",
+        (session::SHEEPDOG, Mood::Stirred) => "the sheepdog is up",
+        (session::SHEEPDOG, Mood::Settled) => "the sheepdog sleeps",
+        (session::MAGPIE, Mood::Neutral) => "a magpie on a bare branch",
+        (session::MAGPIE, Mood::Unanswering) => "the magpie did not even turn its head",
+        (_, Mood::Disrupted) => "it has stopped answering",
+        (_, Mood::Unanswering) => "it did not answer",
+        _ => "something lives here",
+    }
 }
 
 /// Shows or hides the caption bar with `UiSettings::captions`, and keeps
@@ -1075,25 +1053,154 @@ fn sky(rift: bool) -> Color {
         Color::srgb(0.10, 0.11, 0.16)
     }
 }
-/// The sheepdog's coat: tawny awake, cooler and darker asleep, warm when
-/// stirred, Rift-grey when disrupted.
-fn dog_color(m: Mood) -> Color {
+/// One animal's sprites, by species, at the beat's x. Birds and bees are a
+/// handful of dots; the dog lies low with a Zzz label; the magpie perches.
+fn spawn_animal(commands: &mut Commands, font: &MenuFont, id: &'static str, x: f32) {
+    match id {
+        session::GROVE_BIRDS => {
+            for i in 0..5 {
+                commands.spawn((
+                    Sprite {
+                        color: animal_color(id, Mood::Neutral),
+                        custom_size: Some(Vec2::new(12.0, 12.0)),
+                        ..default()
+                    },
+                    Transform::from_xyz(
+                        x - 30.0 + i as f32 * 15.0,
+                        GROUND_Y + 70.0 + (i % 2) as f32 * 16.0,
+                        0.0,
+                    ),
+                    AnimalSprite(id),
+                    ZoneAEntity,
+                ));
+            }
+        }
+        session::BEES => {
+            for i in 0..7 {
+                let a = i as f32 * 0.9;
+                commands.spawn((
+                    Sprite {
+                        color: animal_color(id, Mood::Neutral),
+                        custom_size: Some(Vec2::new(5.0, 5.0)),
+                        ..default()
+                    },
+                    Transform::from_xyz(
+                        x + 60.0 + a.cos() * 22.0,
+                        GROUND_Y + 110.0 + a.sin() * 16.0,
+                        0.0,
+                    ),
+                    AnimalSprite(id),
+                    ZoneAEntity,
+                ));
+            }
+        }
+        session::SHEEPDOG => {
+            commands
+                .spawn((
+                    Sprite {
+                        color: animal_color(id, Mood::Neutral),
+                        custom_size: Some(Vec2::new(44.0, 18.0)),
+                        ..default()
+                    },
+                    Transform::from_xyz(x + 40.0, GROUND_Y + 9.0, 0.0),
+                    AnimalSprite(id),
+                    ZoneAEntity,
+                ))
+                .with_children(|d| {
+                    d.spawn((
+                        Sprite {
+                            color: animal_color(id, Mood::Neutral),
+                            custom_size: Some(Vec2::new(16.0, 14.0)),
+                            ..default()
+                        },
+                        Transform::from_xyz(26.0, 6.0, 0.1),
+                        AnimalSprite(id),
+                    ));
+                    d.spawn((
+                        Text2d::new("Zzz"),
+                        TextFont {
+                            font: font.bold.clone(),
+                            font_size: 18.0,
+                            ..default()
+                        },
+                        TextColor(Color::srgb(0.85, 0.90, 1.0)),
+                        Transform::from_xyz(22.0, 34.0, 0.2),
+                        Visibility::Hidden,
+                        ZzzLabel,
+                    ));
+                });
+        }
+        session::MAGPIE => {
+            commands
+                .spawn((
+                    Sprite {
+                        color: animal_color(id, Mood::Neutral),
+                        custom_size: Some(Vec2::new(18.0, 10.0)),
+                        ..default()
+                    },
+                    Transform::from_xyz(x + 30.0, GROUND_Y + 96.0, 0.0),
+                    AnimalSprite(id),
+                    ZoneAEntity,
+                ))
+                .with_children(|m| {
+                    // the white shoulder a magpie is known by
+                    m.spawn((
+                        Sprite {
+                            color: Color::srgb(0.92, 0.92, 0.90),
+                            custom_size: Some(Vec2::new(6.0, 6.0)),
+                            ..default()
+                        },
+                        Transform::from_xyz(-2.0, 1.0, 0.1),
+                    ));
+                    // a bare branch under it
+                    m.spawn((
+                        Sprite {
+                            color: Color::srgb(0.30, 0.24, 0.20),
+                            custom_size: Some(Vec2::new(70.0, 3.0)),
+                            ..default()
+                        },
+                        Transform::from_xyz(10.0, -7.0, -0.1),
+                    ));
+                });
+        }
+        _ => {}
+    }
+}
+
+/// Each species' colour under each mood. Neutral is its own coat; stirred
+/// warms, settled cools, disrupted goes Rift-grey, and an unanswering animal
+/// keeps its coat exactly, because nothing about it changed: that is the tell.
+fn animal_color(id: &str, m: Mood) -> Color {
+    let (neutral, stirred, settled) = match id {
+        session::GROVE_BIRDS => (
+            Color::srgb(0.62, 0.62, 0.62),
+            Color::srgb(0.96, 0.72, 0.32),
+            Color::srgb(0.50, 0.76, 0.96),
+        ),
+        session::BEES => (
+            Color::srgb(0.85, 0.70, 0.20),
+            Color::srgb(1.00, 0.80, 0.25),
+            Color::srgb(0.62, 0.56, 0.30),
+        ),
+        session::SHEEPDOG => (
+            Color::srgb(0.58, 0.44, 0.28),
+            Color::srgb(0.90, 0.62, 0.30),
+            Color::srgb(0.36, 0.34, 0.40),
+        ),
+        _ => (
+            Color::srgb(0.12, 0.12, 0.16),
+            Color::srgb(0.12, 0.12, 0.16),
+            Color::srgb(0.12, 0.12, 0.16),
+        ),
+    };
     match m {
-        Mood::Neutral => Color::srgb(0.58, 0.44, 0.28),
-        Mood::Stirred => Color::srgb(0.90, 0.62, 0.30),
-        Mood::Settled => Color::srgb(0.36, 0.34, 0.40),
+        Mood::Neutral | Mood::Unanswering => neutral,
+        Mood::Stirred => stirred,
+        Mood::Settled => settled,
         Mood::Disrupted => Color::srgb(0.30, 0.30, 0.33),
     }
 }
 
-fn bird_color(m: Mood) -> Color {
-    match m {
-        Mood::Neutral => Color::srgb(0.62, 0.62, 0.62),
-        Mood::Stirred => Color::srgb(0.96, 0.72, 0.32),
-        Mood::Settled => Color::srgb(0.50, 0.76, 0.96),
-        Mood::Disrupted => Color::srgb(0.30, 0.30, 0.33),
-    }
-}
 /// Costume palette below is taken directly from the JS prototype's own hex
 /// constants (`prototype/zone-a/index.html`), not invented fresh — Anya's
 /// Hutsul vyshyvanka vs. Donna's Rodopska nosia (`15-character-visual-

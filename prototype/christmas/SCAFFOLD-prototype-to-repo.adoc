@@ -49,7 +49,7 @@ Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
 | Walk / Zone A
 | Side-view walk on the border path; Anya stirs, Donna settles; bees, plank, rope, weaver, keeper, magpies; thoughts and memories instead of fail states.
 | core: `World`, `Animal::respond`, seven beats in `zone-a.sgs.toml`; zone-a `session.rs` tested headless; `render.rs` is Bevy and does not compile.
-| Closest to parity. The sketch's extra encounters (bees, weaver, keeper, magpie) are *not* in the SGS. Route: add them as `[[animals]]`/`[[beats]]` data first (ADR-0006: if it is content, it is data), then renderer. Keep to Zone A per `00-start-here.md`.
+| Closest to parity. Bees, sheepdog and magpie are in the SGS as `[[animals]]` since 2026-12-25 and drawn by the Bevy build; the magpie is the first non-natural animal and answers neither girl. Weaver and keeper are people and wait on a data shape (CAN-5). The plank and rope are the crossing, already modelled.
 
 | Emotional grammar
 | Switch girl (Tab); animal answers depend on who is near; same board moves differently under each.
@@ -132,9 +132,12 @@ merely present (rules 3, 8).
   option (a); the core has no randomness, so the seed is the spec._
 . *SGS content*: the sketch's Zone A encounters as data (bees, weaver, keeper,
   magpies, sleeping dog). Add a bestiary entry per animal with `Nature`.
-  _Sleeping dog done 2026-12-25 as the end-to-end experiment: one `[[animals]]`
-  entry at `ridge-path`, no new Rust in core; Donna's Settled is read by the
-  renderer as Zzz (`docs/design/21`). Bees, weaver, keeper and magpies remain._
+  _Animals done 2026-12-25: sheepdog (`ridge-path`), bees (`forest-entrance`),
+  magpie (`overlook`, `rift-touched`: the one animal that answers neither girl,
+  the diagnostic signal of `docs/design/03`). No new Rust in core for any of
+  them; the session keeps one mood table for all animals and the renderer
+  draws each species. Weaver and keeper are people, not animals, and have no
+  data shape: CAN-5 in DEBT._
 . *ADR-0011 i18n*: key-based text in SGS, per-language tables; Ukrainian and
   Bulgarian first (the two girls), Belarusian under cadastre rules.
 . *Journal* on top of the event log; World Book becomes data-driven. _Done

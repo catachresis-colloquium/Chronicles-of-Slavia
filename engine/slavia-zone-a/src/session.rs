@@ -14,13 +14,16 @@ use crate::save::{SaveData, SavedPosition};
 use serde::{Deserialize, Serialize};
 use slavia_core::room::{Position, Room};
 use slavia_core::{
-    zone_a, Beat, Character, CrossError, Event, How, Journal, Observation, Response, Spec, World,
+    zone_a, Animal, Beat, Character, CrossError, Event, How, Journal, Observation, Response, Spec,
+    World,
 };
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 /// Zone A's single animal, and the beats that gate interactions.
+pub const BEES: &str = "bees";
 pub const GROVE_BIRDS: &str = "grove-birds";
 pub const SHEEPDOG: &str = "sheepdog";
+pub const MAGPIE: &str = "magpie";
 const BIRD_GROVE: &str = "bird-grove";
 const STREAM_BRIDGE: &str = "stream-bridge";
 
@@ -33,13 +36,15 @@ pub const EARSHOT: f32 = 2.5;
 
 /// The visible mood of an animal, from the last time a girl reached it. For
 /// the sheepdog `Settled` is sleep: the Zzz is how the renderer reads it
-/// (`docs/design/21-manpu-legibility.md`).
+/// (`docs/design/21-manpu-legibility.md`). `Unanswering` is the diagnostic
+/// signal of `docs/design/03`: the animal did not answer naturally.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Mood {
     Neutral,
     Stirred,
     Settled,
     Disrupted,
+    Unanswering,
 }
 
 impl Mood {
@@ -52,7 +57,8 @@ impl Mood {
             Response::Stirred => Mood::Stirred,
             Response::Settled => Mood::Settled,
             Response::Disrupted => Mood::Disrupted,
-            _ => Mood::Neutral,
+            Response::Unnatural(_) => Mood::Unanswering,
+            Response::Unmoved => Mood::Neutral,
         }
     }
 }
@@ -121,10 +127,9 @@ pub enum TravelError {
 /// A live Zone A play session.
 pub struct Session {
     world: World,
-    /// Grove-bird mood (view state).
-    pub birds: Mood,
-    /// The ridge sheepdog's mood (view state); `Settled` is asleep.
-    pub dog: Mood,
+    /// Each animal's visible mood (view state), by spec id. Absent means
+    /// no girl has reached it yet.
+    moods: BTreeMap<String, Mood>,
     /// Who witnessed which logged event, and how — the placing layer's
     /// contribution to the journal. Indexes into `world.events()`.
     observations: Vec<Observation>,
@@ -174,8 +179,7 @@ impl Session {
         revealed[first] = true;
         Session {
             world,
-            birds: Mood::Neutral,
-            dog: Mood::Neutral,
+            moods: BTreeMap::new(),
             observations: Vec::new(),
             beats: Beats::default(),
             pos,
@@ -192,8 +196,8 @@ impl Session {
             crossed: self.world.crossed,
             events: self.world.events().to_vec(),
             observations: self.observations.clone(),
-            birds: self.birds,
-            dog: self.dog,
+            birds: self.mood_of(GROVE_BIRDS),
+            moods: self.moods.clone(),
             beats: self.beats,
             pos: self
                 .pos
@@ -279,8 +283,19 @@ impl Session {
             return Err("saved observations point past the saved event log".into());
         }
         session.observations = data.observations.clone();
-        session.birds = data.birds;
-        session.dog = data.dog;
+        session.moods = data.moods.clone();
+        // A save from before the mood table carried the birds alone.
+        session
+            .moods
+            .entry(GROVE_BIRDS.to_string())
+            .or_insert(data.birds);
+        if let Some(id) = session
+            .moods
+            .keys()
+            .find(|id| session.world.spec().animal(id).is_none())
+        {
+            return Err(format!("saved mood for an animal this SGS lacks: {id}"));
+        }
         session.beats = data.beats;
         session.revealed = data.revealed.clone();
         Ok(session)
@@ -317,6 +332,16 @@ impl Session {
     /// Zone A's cast, as declared in the spec — for a renderer to spawn.
     pub fn characters(&self) -> &[Character] {
         &self.world.spec().characters
+    }
+
+    /// Zone A's animals, as declared in the spec — for a renderer to spawn.
+    pub fn animals(&self) -> &[Animal] {
+        &self.world.spec().animals
+    }
+
+    /// A beat's local index in the active room, for staging.
+    pub fn beat_index(&self, beat: &str) -> Option<usize> {
+        self.active_room().beats.iter().position(|b| b == beat)
     }
 
     pub fn active_room(&self) -> &Room {
@@ -415,33 +440,22 @@ impl Session {
     /// there is no animal here. The animal's own nature answers; this layer
     /// only remembers the mood it showed and who was near enough to notice.
     pub fn approach_here(&mut self) -> Option<(String, Response)> {
-        let here = self.current_beat().id.clone();
-        let animal = self
-            .world
-            .spec()
-            .animals
-            .iter()
-            .find(|a| a.location.as_deref() == Some(here.as_str()))?
-            .id
-            .clone();
+        let animal = self.animal_here()?.id.clone();
         let r = self
             .world
             .approach(&animal)
             .expect("an animal the spec places here is in the spec");
         self.witness();
-        let mood = Mood::from_response(&r);
-        match animal.as_str() {
-            GROVE_BIRDS => {
-                self.birds = mood;
-                match &r {
-                    Response::Stirred => self.beats.anya_stirred = true,
-                    Response::Settled => self.beats.donna_settled = true,
-                    Response::Disrupted => self.beats.rift_disrupted = true,
-                    _ => {}
-                }
+        self.moods.insert(animal.clone(), Mood::from_response(&r));
+        // Zone A's five beats are the grove's (docs/design/02); the other
+        // animals teach nothing the player is scored on.
+        if animal == GROVE_BIRDS {
+            match &r {
+                Response::Stirred => self.beats.anya_stirred = true,
+                Response::Settled => self.beats.donna_settled = true,
+                Response::Disrupted => self.beats.rift_disrupted = true,
+                _ => {}
             }
-            SHEEPDOG => self.dog = mood,
-            _ => {}
         }
         Some((animal, r))
     }
@@ -567,10 +581,29 @@ impl Session {
         }
     }
 
-    /// The Fracture: awaken the Rift.
+    /// The Fracture: awaken the Rift. Every animal a girl has reached stops
+    /// answering at once (docs/design/02: "the birds stop answering normally").
     pub fn awaken_rift(&mut self) {
         self.world.awaken_rift();
         self.witness();
+        for mood in self.moods.values_mut() {
+            *mood = Mood::Disrupted;
+        }
+    }
+
+    /// An animal's visible mood; `Neutral` until a girl has reached it.
+    pub fn mood_of(&self, animal: &str) -> Mood {
+        self.moods.get(animal).copied().unwrap_or(Mood::Neutral)
+    }
+
+    /// The animal the spec places at the active girl's beat, if any.
+    pub fn animal_here(&self) -> Option<&Animal> {
+        let here = &self.current_beat().id;
+        self.world
+            .spec()
+            .animals
+            .iter()
+            .find(|a| a.location.as_deref() == Some(here.as_str()))
     }
 
     pub fn crossing_passable(&self) -> bool {
@@ -612,7 +645,7 @@ mod tests {
         s.move_active(1.0);
         assert_eq!(s.current_beat().id, "bird-grove");
         assert_eq!(s.approach_birds(), Some(Response::Stirred));
-        assert_eq!(s.birds, Mood::Stirred);
+        assert_eq!(s.mood_of(GROVE_BIRDS), Mood::Stirred);
 
         // 2. Donna walks to the grove and settles them.
         s.toggle_character();
@@ -634,7 +667,7 @@ mod tests {
         s.awaken_rift();
         s.move_active(-2.0); // Anya back to the grove
         assert_eq!(s.approach_birds(), Some(Response::Disrupted));
-        assert_eq!(s.birds, Mood::Disrupted);
+        assert_eq!(s.mood_of(GROVE_BIRDS), Mood::Disrupted);
 
         assert!(s.beats.all());
         assert_eq!(s.beats.count(), 5);
@@ -684,7 +717,7 @@ mod tests {
         assert!(s2.beats.anya_stirred);
         assert!(s2.crossing_passable());
         assert!(s2.revealed[1]); // the grove, reached along the way
-        assert_eq!(s2.birds, Mood::Stirred);
+        assert_eq!(s2.mood_of(GROVE_BIRDS), Mood::Stirred);
     }
 
     #[test]
@@ -839,8 +872,12 @@ mod room_tests {
         let (animal, r) = s.approach_here().expect("a dog lies at the ridge");
         assert_eq!(animal, SHEEPDOG);
         assert_eq!(r, Response::Settled);
-        assert_eq!(s.dog, Mood::Settled);
-        assert_eq!(s.birds, Mood::Neutral, "the dog is not the birds");
+        assert_eq!(s.mood_of(SHEEPDOG), Mood::Settled);
+        assert_eq!(
+            s.mood_of(GROVE_BIRDS),
+            Mood::Neutral,
+            "the dog is not the birds"
+        );
         let dog_slept = slavia_core::Fact::AnimalAnswered {
             animal: SHEEPDOG.into(),
             response: Response::Settled,
@@ -879,7 +916,7 @@ mod room_tests {
         s.set_active_pos(4.0);
         let (_, r) = s.approach_here().unwrap();
         assert_eq!(r, Response::Stirred);
-        assert_eq!(s.dog, Mood::Stirred);
+        assert_eq!(s.mood_of(SHEEPDOG), Mood::Stirred);
         assert_eq!(s.beats.count(), 0, "Zone A's five beats are the grove's");
         assert!(s.approach_here().is_some());
         assert_eq!(s.journal().entries.last().unwrap().count, 2);
@@ -903,7 +940,11 @@ mod room_tests {
         let text = toml::to_string(&data).unwrap();
         let back: SaveData = toml::from_str(&text).unwrap();
         let restored = Session::try_restore(&back).expect("a consistent save restores");
-        assert_eq!(restored.dog, Mood::Settled);
+        assert_eq!(
+            restored.mood_of(SHEEPDOG),
+            Mood::Disrupted,
+            "the Rift woke after the dog slept, so it stopped answering"
+        );
         assert_eq!(restored.journal(), before);
         assert!(restored
             .journal()
@@ -921,6 +962,73 @@ mod room_tests {
             who: "donna".into(),
             how: How::Saw,
         });
+        assert!(Session::try_restore(&data).is_err());
+    }
+
+    #[test]
+    fn the_bees_at_the_entrance_answer_and_the_magpie_at_the_overlook_does_not() {
+        let mut s = Session::new();
+        assert_eq!(s.animal_here().map(|a| a.id.as_str()), Some(BEES));
+        let (_, r) = s.approach_here().unwrap();
+        assert_eq!(r, Response::Stirred);
+        assert_eq!(s.mood_of(BEES), Mood::Stirred);
+        s.toggle_character();
+        assert_eq!(s.approach_here().unwrap().1, Response::Settled);
+        assert_eq!(s.mood_of(BEES), Mood::Settled);
+        assert_eq!(s.beats.count(), 0, "only the grove counts");
+
+        s.set_active_pos(5.0);
+        assert_eq!(s.animal_here().map(|a| a.id.as_str()), Some(MAGPIE));
+        let (_, r) = s.approach_here().unwrap();
+        assert_eq!(r, Response::Unnatural(slavia_core::Nature::RiftTouched));
+        assert_eq!(s.mood_of(MAGPIE), Mood::Unanswering);
+        s.toggle_character();
+        s.set_active_pos(5.0);
+        assert_eq!(
+            s.approach_here().unwrap().1,
+            Response::Unnatural(slavia_core::Nature::RiftTouched)
+        );
+        let j = s.journal();
+        assert_eq!(j.entries.len(), 4);
+        assert_eq!(j.entries[0].view.len(), 2, "both at the entrance");
+        assert_eq!(j.entries[2].view.len(), 1, "Donna was five beats behind");
+        assert_eq!(
+            j.entries[3].view.len(),
+            2,
+            "then beside her at the overlook"
+        );
+    }
+
+    #[test]
+    fn the_rift_disrupts_every_animal_a_girl_has_reached() {
+        let mut s = Session::new();
+        s.approach_here();
+        s.set_active_pos(4.0);
+        s.approach_here();
+        s.awaken_rift();
+        assert_eq!(s.mood_of(BEES), Mood::Disrupted);
+        assert_eq!(s.mood_of(SHEEPDOG), Mood::Disrupted);
+        assert_eq!(
+            s.mood_of(GROVE_BIRDS),
+            Mood::Neutral,
+            "never reached, so nothing to show"
+        );
+        s.set_active_pos(1.0);
+        assert_eq!(s.approach_birds(), Some(Response::Disrupted));
+        assert_eq!(s.mood_of(GROVE_BIRDS), Mood::Disrupted);
+    }
+
+    #[test]
+    fn a_save_with_only_the_birds_field_loads_and_an_unknown_animal_mood_is_refused() {
+        let mut s = Session::new();
+        s.set_active_pos(1.0);
+        s.approach_here();
+        let mut data = s.to_save_data();
+        data.moods.clear();
+        let restored = Session::try_restore(&data).unwrap();
+        assert_eq!(restored.mood_of(GROVE_BIRDS), Mood::Stirred);
+
+        data.moods.insert("wolf".into(), Mood::Stirred);
         assert!(Session::try_restore(&data).is_err());
     }
 

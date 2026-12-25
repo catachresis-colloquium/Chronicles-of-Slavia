@@ -359,6 +359,15 @@ These are open questions, not defects — but they block work and belong in one 
   provisional. *OWNER*.
 | medium
 
+| CAN-5
+| *People have no data shape.* The Christmas sketch's Zone A has a weaver and a
+  keeper; the SGS has `[[characters]]` (the two girls) and `[[animals]]` only. A
+  human NPC is neither: no attunement, no nature, and `docs/design/02` says no new
+  systems in Zone A until the beats are clear. Needs a ruling: an `[[npcs]]` table
+  (data only, ESM-driven later under CODE-3) or keep people out of Zone A. Until
+  then the sketch's weaver and keeper stay in the sketch.
+| medium
+
 | CAN-4
 | *`gv-clade-index` registration missing.* `CLADE.a2ml` carries the post-transfer UUID
   but the repo is absent from the estate registry. *OWNER* — outward-facing.
@@ -376,8 +385,8 @@ These are open questions, not defects — but they block work and belong in one 
 | Code | 3 | 3 | 4
 | Proof | 4 | 0 | 1
 | CI/CD | 2 | 6 | 2
-| Design/canon | 1 | 2 | 1
-| *Total* | *10* | *13* | *10*
+| Design/canon | 1 | 3 | 1
+| *Total* | *10* | *14* | *10*
 |===
 
 The two structural items worth reading twice: *CODE-1 and CODE-2* (no moving camera, no
