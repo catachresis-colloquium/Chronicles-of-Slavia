@@ -11,9 +11,9 @@
 //! future engine choice (M2) because it is engine-agnostic.
 
 use crate::save::{SaveData, SavedPosition};
-use slavia_core::room::{Position, Room};
 use serde::{Deserialize, Serialize};
-use slavia_core::{zone_a, Beat, Character, CrossError, Response, Spec, World};
+use slavia_core::room::{Position, Room};
+use slavia_core::{zone_a, Beat, Character, CrossError, Event, Response, Spec, World};
 use std::collections::HashMap;
 
 /// Zone A's single animal, and the beats that gate interactions.
@@ -122,16 +122,32 @@ impl Session {
     }
 
     fn from_spec(spec: Spec) -> Self {
-        let start_room = spec.rooms.first().expect("a session needs a room").id.clone();
+        let start_room = spec
+            .rooms
+            .first()
+            .expect("a session needs a room")
+            .id
+            .clone();
         let world = World::new(spec);
         let pos = world
             .spec()
             .characters
             .iter()
-            .map(|c| (c.id.clone(), Position { room: start_room.clone(), beat: 0.0 }))
+            .map(|c| {
+                (
+                    c.id.clone(),
+                    Position {
+                        room: start_room.clone(),
+                        beat: 0.0,
+                    },
+                )
+            })
             .collect();
         let mut revealed = vec![false; world.spec().beats.len()];
-        let first = world.spec().beats.iter()
+        let first = world
+            .spec()
+            .beats
+            .iter()
             .position(|b| b.id == world.spec().rooms[0].beats[0])
             .expect("validated room beat");
         revealed[first] = true;
@@ -151,10 +167,14 @@ impl Session {
             rift_active: self.world.rift_active,
             bridge_stable: self.world.bridge_stable,
             crossed: self.world.crossed,
+            events: self.world.events().to_vec(),
             birds: self.birds,
             beats: self.beats,
-            pos: self.pos.iter().map(|(id, p)|
-                (id.clone(), SavedPosition::Room(p.clone()))).collect(),
+            pos: self
+                .pos
+                .iter()
+                .map(|(id, p)| (id.clone(), SavedPosition::Room(p.clone())))
+                .collect(),
             revealed: self.revealed.clone(),
             summary: format!("{}, at {}", self.active_name(), self.current_beat().title),
         }
@@ -187,20 +207,45 @@ impl Session {
                     beat: *beat,
                 },
             };
-            let room = session.world.spec().rooms.iter().find(|r| r.id == position.room)
+            let room = session
+                .world
+                .spec()
+                .rooms
+                .iter()
+                .find(|r| r.id == position.room)
                 .ok_or_else(|| format!("unknown saved room: {}", position.room))?;
-            if !position.beat.is_finite() || position.beat < 0.0
+            if !position.beat.is_finite()
+                || position.beat < 0.0
                 || position.beat > (room.beats.len() - 1) as f32
             {
                 return Err("saved position is outside its room".into());
             }
-            let dest = session.pos.get_mut(id)
+            let dest = session
+                .pos
+                .get_mut(id)
                 .ok_or_else(|| format!("unknown saved character: {id}"))?;
             *dest = position;
         }
-        session.world.rift_active = data.rift_active;
-        session.world.bridge_stable = data.bridge_stable;
-        session.world.crossed = data.crossed;
+        if data.events.is_empty() {
+            // A save from before the event log: trust its flags.
+            session.world.rift_active = data.rift_active;
+            session.world.bridge_stable = data.bridge_stable;
+            session.world.crossed = data.crossed;
+        } else {
+            // Rebuild the world by replaying what was done, then hold the
+            // saved flags to it. A disagreement means the save was edited or
+            // the rules changed under it; either way, refuse loudly.
+            let inputs: Vec<_> = data.events.iter().map(Event::input).collect();
+            let replayed = World::replay(session.world.spec().clone(), &inputs);
+            if replayed.rift_active != data.rift_active
+                || replayed.bridge_stable != data.bridge_stable
+                || replayed.crossed != data.crossed
+                || replayed.active().id != data.active_id
+            {
+                return Err("saved event log does not reproduce the saved state".into());
+            }
+            session.world = replayed;
+        }
         session.birds = data.birds;
         session.beats = data.beats;
         session.revealed = data.revealed.clone();
@@ -242,7 +287,11 @@ impl Session {
 
     pub fn active_room(&self) -> &Room {
         let position = &self.pos[self.active_id()];
-        self.world.spec().rooms.iter().find(|r| r.id == position.room)
+        self.world
+            .spec()
+            .rooms
+            .iter()
+            .find(|r| r.id == position.room)
             .expect("session positions reference validated rooms")
     }
 
@@ -266,7 +315,11 @@ impl Session {
     /// Global narrative index for reveal/progress storage. Movement stays local.
     pub fn nearest_beat_index(&self) -> usize {
         let id = &self.active_room().beats[self.local_beat_index()];
-        self.world.spec().beats.iter().position(|b| &b.id == id)
+        self.world
+            .spec()
+            .beats
+            .iter()
+            .position(|b| &b.id == id)
             .expect("validated room beat")
     }
 
@@ -286,8 +339,10 @@ impl Session {
         }
         let max = (self.active_room().beats.len() - 1) as f32;
         let id = self.active_id().to_string();
-        self.pos.get_mut(&id).expect("active character has a position").beat =
-            beat_units.clamp(0.0, max);
+        self.pos
+            .get_mut(&id)
+            .expect("active character has a position")
+            .beat = beat_units.clamp(0.0, max);
         self.reveal_current()
     }
 
@@ -301,12 +356,19 @@ impl Session {
     /// Traverse a declared directed exit at the current beat. The other girl,
     /// birds, cooperation state and Rift consequences are all left untouched.
     pub fn take_exit(&mut self, id: &str) -> Result<(), TravelError> {
-        let exit = self.active_room().exits.iter().find(|e| e.id == id)
+        let exit = self
+            .active_room()
+            .exits
+            .iter()
+            .find(|e| e.id == id)
             .ok_or(TravelError::UnknownExit)?;
         if self.local_beat_index() != exit.at {
             return Err(TravelError::NotHere);
         }
-        let position = Position { room: exit.to.clone(), beat: exit.arrival as f32 };
+        let position = Position {
+            room: exit.to.clone(),
+            beat: exit.arrival as f32,
+        };
         let active = self.active_id().to_string();
         self.pos.insert(active, position);
         self.reveal_current();
@@ -372,6 +434,11 @@ impl Session {
 
     pub fn rift_active(&self) -> bool {
         self.world.rift_active
+    }
+
+    /// Everything the rules core has been asked to do this session, in order.
+    pub fn events(&self) -> &[Event] {
+        self.world.events()
     }
 }
 
@@ -503,14 +570,20 @@ mod room_tests {
                 id: "woods".into(),
                 beats: spec.beats[..3].iter().map(|b| b.id.clone()).collect(),
                 exits: vec![Exit {
-                    id: "crossing".into(), at: 2, to: "river".into(), arrival: 0,
+                    id: "crossing".into(),
+                    at: 2,
+                    to: "river".into(),
+                    arrival: 0,
                 }],
             },
             Room {
                 id: "river".into(),
                 beats: spec.beats[3..].iter().map(|b| b.id.clone()).collect(),
                 exits: vec![Exit {
-                    id: "return".into(), at: 0, to: "woods".into(), arrival: 2,
+                    id: "return".into(),
+                    at: 0,
+                    to: "woods".into(),
+                    arrival: 2,
                 }],
             },
         ];
@@ -559,6 +632,55 @@ mod room_tests {
         }
         assert_eq!(restored.revealed, s.revealed);
         assert!(restored.rift_active());
+        assert_eq!(restored.events(), s.events());
+    }
+
+    #[test]
+    fn a_save_is_restored_by_replaying_its_log() {
+        let mut s = Session::new();
+        s.set_active_pos(1.0);
+        s.approach_birds();
+        s.toggle_character();
+        s.set_active_pos(1.0);
+        s.approach_birds();
+        s.set_active_pos(3.0);
+        assert_eq!(s.settle_crossing(), Settle::Settled);
+        assert_eq!(s.cross(), Crossing::Crossed);
+        let data = s.to_save_data();
+        assert_eq!(data.events.len(), 5);
+        let r = Session::try_restore(&data).unwrap();
+        assert_eq!(r.events(), s.events());
+        assert!(r.crossing_passable());
+        assert_eq!(r.active_id(), "donna");
+    }
+
+    #[test]
+    fn a_save_whose_flags_contradict_its_log_is_refused() {
+        let mut s = Session::new();
+        s.awaken_rift();
+        let mut data = s.to_save_data();
+        data.rift_active = false;
+        let err = match Session::try_restore(&data) {
+            Ok(_) => panic!("a contradicting save must be refused"),
+            Err(e) => e,
+        };
+        assert!(err.contains("does not reproduce"));
+    }
+
+    #[test]
+    fn a_save_without_a_log_still_restores_from_its_flags() {
+        let mut data = Session::new().to_save_data();
+        data.events.clear();
+        data.rift_active = true;
+        let r = Session::try_restore(&data).unwrap();
+        assert!(r.rift_active());
+        // A pre-log save has no history to give back; the only event a
+        // restore may add is the switch to the saved active character.
+        assert!(r
+            .events()
+            .iter()
+            .all(|e| matches!(e, Event::Switched { .. })));
+        assert!(r.events().len() <= 1);
     }
 
     #[test]
@@ -582,9 +704,13 @@ mod room_tests {
             assert!(Session::try_restore(&data).is_err());
         }
         let mut data = Session::new().to_save_data();
-        data.pos.insert("anya".into(), SavedPosition::Room(Position {
-            room: "missing".into(), beat: 0.0,
-        }));
+        data.pos.insert(
+            "anya".into(),
+            SavedPosition::Room(Position {
+                room: "missing".into(),
+                beat: 0.0,
+            }),
+        );
         assert!(Session::try_restore(&data).is_err());
         let mut data = Session::new().to_save_data();
         data.revealed.clear();

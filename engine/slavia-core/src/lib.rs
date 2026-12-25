@@ -41,6 +41,7 @@ pub mod animal;
 pub mod character;
 pub mod error;
 pub mod esm;
+pub mod event;
 pub mod room;
 pub mod spec;
 pub mod world;
@@ -63,6 +64,7 @@ pub mod spirits;
 pub use animal::{Animal, Nature, Response};
 pub use character::{Character, Taxis};
 pub use error::{CrossError, SpecError};
+pub use event::{Event, Input};
 pub use spec::{Beat, Meta, Spec};
 pub use world::World;
 

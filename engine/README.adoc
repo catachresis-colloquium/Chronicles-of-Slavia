@@ -56,7 +56,12 @@ cargo run -p slavia-zone-a
 
 Opens a window (needs a display — under WSL2 this is WSLg). The game starts on a
 title card, then the menu shell; "Begin" enters play, and "Continue" resumes a
-saved run. Controls also print to the terminal:
+saved run. Settings & Accessibility toggles (reduced motion, high contrast, large
+text, captions) take effect at once and persist in
+`chronicles-of-slavia-settings.toml` beside the save file. Run via `cargo run`
+(or set `BEVY_ASSET_ROOT` to `slavia-zone-a/`) so the bundled fonts are found;
+started bare from `target/debug` the binary draws the scene with no text.
+Controls also print to the terminal:
 
 [cols="1,3",options="header"]
 |===
@@ -70,6 +75,11 @@ saved run. Controls also print to the terminal:
 | `R` | Awaken the Rift
 | `Esc` | Back to the menu
 |===
+
+Every act the rules core answers, refused or not, is printed to the terminal
+as it happens and saved in order as the core's event log (`slavia_core::event`).
+"Continue" rebuilds the world by replaying that log and refuses a save whose
+flags disagree with it.
 
 `F` carries both halves of the co-op grammar: it settles an unsettled crossing,
 and crosses a settled one. The birds recolour by response, the crossing solidifies
@@ -146,5 +156,9 @@ edges and Escape back to the menu. `just test` and `just quality` now include
 the shared renderer math. The 52-test count in older status documents is a
 historical baseline, not evidence for this patch. Rust/Cargo are unavailable in
 the editing sandbox; source syntax parsing alone cannot establish correctness.
-The actual Cargo manifest selects Bevy 0.17, despite the session prompt's 0.15
-wording; a rendered build must also check pre-existing API migration debt.
+The Cargo manifest selects Bevy 0.17.3. The API migration debt that note
+referred to was paid on 2026-12-25 (46 errors, all name or path changes:
+`ChildSpawnerCommands`, `BorderColor::all`, `despawn`, `bevy::mesh`,
+`bevy::asset::RenderAssetUsages`, the `bevy_sprite_render` feature for 2D
+materials, and a `u32` window resolution). `cargo check -p slavia-zone-a`
+is clean; the rendered build has not been run on a display since.

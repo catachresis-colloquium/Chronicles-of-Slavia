@@ -14,6 +14,9 @@ mod view;
 // in the headless build too, matching how `slavia-core` itself pulls in
 // serde/toml unconditionally for its own SGS loader.
 mod save;
+// Player preferences (accessibility toggles) — engine-agnostic for the same
+// reason, and tested headless.
+mod prefs;
 
 #[cfg(feature = "render")]
 mod menu;
@@ -51,7 +54,7 @@ fn run() {
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
                 title: "Chronicles of Slavia".into(),
-                resolution: (1180.0_f32, 640.0_f32).into(),
+                resolution: (1180_u32, 640_u32).into(),
                 ..default()
             }),
             ..default()

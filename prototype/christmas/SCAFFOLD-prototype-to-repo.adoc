@@ -30,6 +30,13 @@ compiling is a hole, and it comes before any feature below. The golden path
 `just test && just quality` does not hold today because of fmt and clippy,
 even though the headless tests are green.
 
+*Update, later on 2026-12-25*: step 1 below landed. The 46 Bevy errors are
+fixed, `cargo fmt` applied, the six `assert!(true)` tests are `#[ignore]`d
+with reasons, and STATE / ROADMAP / engine README now agree. The binary
+links and, under Xvfb with Mesa, draws and animates the opening scene for 30
+seconds without a panic. Not verified: menu text (none appeared within 22
+seconds on the virtual display; not investigated), and any real GPU run.
+
 == 1. Feature map
 
 Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
@@ -47,7 +54,7 @@ Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
 | Emotional grammar
 | Switch girl (Tab); animal answers depend on who is near; same board moves differently under each.
 | core `Taxis::{Raise,Lower}`, `Response` enum; tested in `tests/zone_a.rs` (five beats).
-| Present. The sketch adds *order* and *repeat* sensitivity (asking again yields memory, not repetition). Core has no event log; add a minimal `Vec<Event>` on `World` before anything journal-like.
+| Present. The sketch adds *order* and *repeat* sensitivity (asking again yields memory, not repetition). Core has an event log since 2026-12-25 (`slavia_core::event`): every `World` mutator appends one typed `Event`, refusals included; `World::replay` folds `Input`s; saves carry the log and restore by replaying it. Journal not yet built on it.
 
 | The Rift
 | Visible map layer with time slider; breaks the Anya–Donna join; "Lost · uneasy/curious" labels.
@@ -96,7 +103,7 @@ Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
 
 | Care / accessibility
 | Subtitles, less motion, screen guide, keyboard map, ARIA labels, care dialog ("Pause and understand this moment").
-| Settings panel toggles exist but drive nothing and are not persisted (CODE-4). `slavia-config/defaults/accessibility.toml` keys exist.
+| Settings toggles persist and act since 2026-12-25 (CODE-4 paid: motion, contrast, text size, captions). `slavia-config/defaults/accessibility.toml` still has its own richer key set (colourblind mode, motor, cognitive) not yet joined to `prefs::Prefs`.
 | Contractile *Adjust* (inclusive design) says this is core, not polish. Wire CODE-4 before new features: it is also the cheapest win on the list.
 
 | Audio
@@ -118,10 +125,11 @@ merely present (rules 3, 8).
 . *Hole*: fix the 46 Bevy 0.17 errors; run `cargo fmt`; replace the six
   `assert!(true)` tests with `#[ignore = "reason"]` so clippy passes without
   faking coverage. Reconcile STATE / ROADMAP / ECOSYSTEM on Bevy.
-. *Wire CODE-4*: settings toggles persist and act (motion, contrast, captions).
+. *Wire CODE-4*: settings toggles persist and act (motion, contrast, captions). _Done 2026-12-25._
 . *Event log in core*: `World` records ordered events; `tests/determinism.rs`
   asserts same seed + same inputs gives the same log. This is the foundation
-  for journal, replay-by-seed, and ESM wiring (CODE-3).
+  for journal, replay-by-seed, and ESM wiring (CODE-3). _Done 2026-12-25,
+  option (a); the core has no randomness, so the seed is the spec._
 . *SGS content*: the sketch's Zone A encounters as data (bees, weaver, keeper,
   magpies, sleeping dog). Add a bestiary entry per animal with `Nature`.
 . *ADR-0011 i18n*: key-based text in SGS, per-language tables; Ukrainian and

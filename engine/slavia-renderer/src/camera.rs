@@ -56,8 +56,10 @@ impl CameraFollow {
     ) -> Option<[f32; 2]> {
         if target.iter().any(|v| !v.is_finite())
             || half_view.iter().any(|v| !v.is_finite() || *v < 0.0)
-            || !response.is_finite() || response <= 0.0
-            || !dt.is_finite() || dt < 0.0
+            || !response.is_finite()
+            || response <= 0.0
+            || !dt.is_finite()
+            || dt < 0.0
         {
             return self.center;
         }
@@ -87,8 +89,13 @@ mod tests {
     #[test]
     fn follows_beyond_the_old_screen_without_overshoot() {
         let mut camera = CameraFollow::default();
-        assert_eq!(camera.update([0.0, 0.0], wide(), [590.0, 320.0], 8.0, 0.0), Some([0.0, 0.0]));
-        let pos = camera.update([1500.0, 100.0], wide(), [590.0, 320.0], 8.0, 1.0).unwrap();
+        assert_eq!(
+            camera.update([0.0, 0.0], wide(), [590.0, 320.0], 8.0, 0.0),
+            Some([0.0, 0.0])
+        );
+        let pos = camera
+            .update([1500.0, 100.0], wide(), [590.0, 320.0], 8.0, 1.0)
+            .unwrap();
         assert!(pos[0] > 620.0 && pos[0] <= 1410.0);
         assert_eq!(pos[1], 0.0);
     }
@@ -96,7 +103,10 @@ mod tests {
     fn smaller_rooms_center_and_resize_clamps_immediately() {
         let mut camera = CameraFollow::default();
         camera.update([1500.0, 0.0], wide(), [590.0, 320.0], 8.0, 1.0);
-        assert_eq!(camera.update([1500.0, 0.0], wide(), [2500.0, 800.0], 8.0, 0.0), Some([0.0, 0.0]));
+        assert_eq!(
+            camera.update([1500.0, 0.0], wide(), [2500.0, 800.0], 8.0, 0.0),
+            Some([0.0, 0.0])
+        );
     }
     #[test]
     fn smoothing_is_time_based_and_reset_snaps() {
@@ -107,17 +117,25 @@ mod tests {
         }
         let one = a.update([1000.0, 0.0], wide(), [0.0; 2], 8.0, 0.5).unwrap();
         b.update([1000.0, 0.0], wide(), [0.0; 2], 8.0, 0.25);
-        let two = b.update([1000.0, 0.0], wide(), [0.0; 2], 8.0, 0.25).unwrap();
+        let two = b
+            .update([1000.0, 0.0], wide(), [0.0; 2], 8.0, 0.25)
+            .unwrap();
         assert!((one[0] - two[0]).abs() < 0.001);
         b.reset();
-        assert_eq!(b.update([-1000.0, 0.0], wide(), [0.0; 2], 8.0, 0.0), Some([-1000.0, 0.0]));
+        assert_eq!(
+            b.update([-1000.0, 0.0], wide(), [0.0; 2], 8.0, 0.0),
+            Some([-1000.0, 0.0])
+        );
     }
     #[test]
     fn rejects_invalid_geometry_and_time() {
         assert!(Bounds::new([1.0, 0.0], [0.0, 1.0]).is_err());
         assert!(Bounds::new([f32::NAN, 0.0], [1.0, 1.0]).is_err());
         let mut camera = CameraFollow::default();
-        assert_eq!(camera.update([f32::NAN, 0.0], wide(), [0.0; 2], 8.0, 1.0), None);
+        assert_eq!(
+            camera.update([f32::NAN, 0.0], wide(), [0.0; 2], 8.0, 1.0),
+            None
+        );
         assert_eq!(camera.update([0.0; 2], wide(), [0.0; 2], 8.0, -1.0), None);
     }
 }

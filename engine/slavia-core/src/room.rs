@@ -107,7 +107,8 @@ arrival = 0
 [[rooms]]
 id = "right"
 beats = ["two"]
-"#.into()
+"#
+        .into()
     }
 
     #[test]

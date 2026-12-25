@@ -71,7 +71,7 @@ pub fn spawn_opening(mut commands: Commands, font: Res<MenuFont>) {
                     border: UiRect::all(Val::Px(1.0)),
                     ..default()
                 },
-                BorderColor(theme::gold()),
+                BorderColor::all(theme::gold()),
                 BackgroundColor(Color::NONE),
             ))
             .with_children(|b| {
@@ -90,7 +90,7 @@ pub fn spawn_opening(mut commands: Commands, font: Res<MenuFont>) {
 
 pub fn despawn_opening(mut commands: Commands, q: Query<Entity, With<OpeningRoot>>) {
     for e in &q {
-        commands.entity(e).despawn_recursive();
+        commands.entity(e).despawn();
     }
 }
 

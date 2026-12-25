@@ -14,6 +14,7 @@
 //! [`crate::render::ZoneAPlugin`]'s `AppState::Playing`, driven entirely by
 //! `crate::state::AppState` — this plugin never touches `render.rs` directly.
 
+pub mod a11y;
 mod background;
 pub mod fonts;
 mod heroine;
@@ -59,7 +60,7 @@ impl Plugin for MenuPlugin {
             .insert_resource(SaveSlot(crate::save::read()))
             .init_resource::<LaunchMode>()
             .init_resource::<CurrentPanel>()
-            .init_resource::<UiSettings>()
+            .insert_resource(UiSettings(crate::prefs::read()))
             .init_resource::<BondFocus>()
             .add_systems(
                 OnEnter(AppState::Opening),
@@ -109,6 +110,17 @@ impl Plugin for MenuPlugin {
                     heroine::apply_focus,
                 )
                     .run_if(not(in_state(AppState::Playing))),
+            )
+            // Not state-gated: text size and contrast apply to gameplay's
+            // caption bar as much as to the menu, and a change made on the
+            // Settings panel must reach disk whatever screen is showing.
+            .add_systems(
+                Update,
+                (
+                    a11y::apply_text,
+                    a11y::apply_backgrounds,
+                    a11y::persist.run_if(resource_changed::<UiSettings>),
+                ),
             );
     }
 }

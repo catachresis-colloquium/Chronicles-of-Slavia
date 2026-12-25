@@ -8,6 +8,7 @@
 //! (`docs/design/chronicles-landing-page.html`).
 
 use crate::menu::theme;
+use crate::prefs::Prefs;
 use bevy::prelude::*;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -34,15 +35,25 @@ impl Default for CurrentPanel {
     }
 }
 
-/// Real toggle state for the Settings panel — genuinely flips on click, but
-/// (honestly) wired to nothing downstream yet; nothing else in this codebase
-/// has motion/contrast/subtitle behavior to wire it to.
+/// The live copy of the player's [`Prefs`]: loaded from disk when the menu
+/// plugin builds, flipped by the Settings panel, written back by
+/// `a11y::persist` whenever it changes, and read by every consumer
+/// (`background` and `render` for motion, `a11y` for text size and
+/// contrast, the gameplay caption bar for captions).
 #[derive(Resource, Default, Clone, Copy)]
-pub struct UiSettings {
-    pub reduced_motion: bool,
-    pub high_contrast: bool,
-    pub large_text: bool,
-    pub captions: bool,
+pub struct UiSettings(pub Prefs);
+
+impl std::ops::Deref for UiSettings {
+    type Target = Prefs;
+    fn deref(&self) -> &Prefs {
+        &self.0
+    }
+}
+
+impl std::ops::DerefMut for UiSettings {
+    fn deref_mut(&mut self) -> &mut Prefs {
+        &mut self.0
+    }
 }
 
 #[derive(Component)]

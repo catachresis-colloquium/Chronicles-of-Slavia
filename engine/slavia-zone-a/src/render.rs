@@ -22,13 +22,15 @@
 //! single `Camera2d` is spawned once, for the app's whole lifetime, in
 //! `main.rs` — not here — since both the menu and Zone A render through it.
 
+use crate::menu::fonts::MenuFont;
+use crate::menu::nav::UiSettings;
 use crate::menu::{LaunchMode, SaveSlot};
 use crate::save;
 use crate::session::{BirdState, Crossing, Session, Settle};
 use crate::state::AppState;
 use crate::view::RoomView;
-use slavia_renderer::camera::CameraFollow;
 use bevy::prelude::*;
+use slavia_renderer::camera::CameraFollow;
 
 const GROUND_Y: f32 = -140.0; // feet level
 const GROVE_X: f32 = -300.0;
@@ -68,6 +70,8 @@ struct Game {
     /// The last-announced count of Zone A's five understanding-beats
     /// (`Session::beats`), so progress prints once per change, not per frame.
     last_beat_count: usize,
+    /// How many core events have been narrated to the terminal.
+    narrated_events: usize,
 }
 
 #[derive(Component)]
@@ -112,6 +116,13 @@ struct Girl {
 /// else when leaving [`AppState::Playing`].
 #[derive(Component)]
 struct ZoneAEntity;
+
+/// The caption bar: one line of text at the foot of the window, shown only
+/// while `UiSettings::captions` is on. It carries the current beat's own
+/// words (its `text`, else its `title`) and the progress line that
+/// `announce_progress` otherwise prints only to the terminal.
+#[derive(Component)]
+struct CaptionBar;
 
 #[derive(Component)]
 struct BirdSprite;
@@ -167,7 +178,16 @@ impl Plugin for ZoneAPlugin {
             .add_systems(OnExit(AppState::Playing), (teardown, reset_camera))
             .add_systems(
                 Update,
-                (input, physics, reactive_rig, sync, follow_camera, announce_progress, quit)
+                (
+                    input,
+                    physics,
+                    reactive_rig,
+                    sync,
+                    follow_camera,
+                    announce_progress,
+                    caption,
+                    quit,
+                )
                     .chain()
                     .run_if(in_state(AppState::Playing)),
             );
@@ -188,7 +208,38 @@ fn print_controls() {
     );
 }
 
-fn setup(mut commands: Commands, launch: Res<LaunchMode>, save_slot: Res<SaveSlot>) {
+fn setup(
+    mut commands: Commands,
+    launch: Res<LaunchMode>,
+    save_slot: Res<SaveSlot>,
+    font: Res<MenuFont>,
+) {
+    // Caption bar, hidden until `caption` shows it.
+    commands.spawn((
+        ZoneAEntity,
+        CaptionBar,
+        Node {
+            position_type: PositionType::Absolute,
+            bottom: Val::Px(0.0),
+            left: Val::Px(0.0),
+            right: Val::Px(0.0),
+            padding: UiRect::axes(Val::Px(16.0), Val::Px(10.0)),
+            justify_content: JustifyContent::Center,
+            display: Display::None,
+            ..default()
+        },
+        BackgroundColor(crate::menu::theme::panel()),
+        children![(
+            Text::new(""),
+            TextFont {
+                font: font.regular.clone(),
+                font_size: 16.0,
+                ..default()
+            },
+            TextColor(crate::menu::theme::ink()),
+        )],
+    ));
+
     let session = match *launch {
         LaunchMode::Continue => save_slot
             .0
@@ -471,6 +522,7 @@ fn setup(mut commands: Commands, launch: Res<LaunchMode>, save_slot: Res<SaveSlo
         view,
         camera_follow: CameraFollow::default(),
         last_beat_count: 0,
+        narrated_events: 0,
     });
 }
 
@@ -485,7 +537,7 @@ fn teardown(
     mut save_slot: ResMut<SaveSlot>,
 ) {
     for e in &q {
-        commands.entity(e).despawn_recursive();
+        commands.entity(e).despawn();
     }
     let data = game.session.to_save_data();
     if let Err(e) = save::write(&data) {
@@ -544,11 +596,24 @@ fn follow_camera(
     };
     let target = [girl.x, girl.y];
     for (projection, mut transform) in &mut cameras {
-        let Projection::Orthographic(projection) = projection else { continue };
-        let half_view = [projection.area.width() * 0.5, projection.area.height() * 0.5];
-        let Game { view, camera_follow, .. } = &mut *game;
+        let Projection::Orthographic(projection) = projection else {
+            continue;
+        };
+        let half_view = [
+            projection.area.width() * 0.5,
+            projection.area.height() * 0.5,
+        ];
+        let Game {
+            view,
+            camera_follow,
+            ..
+        } = &mut *game;
         if let Some(center) = camera_follow.update(
-            target, view.bounds, half_view, view.camera_response, time.delta_secs(),
+            target,
+            view.bounds,
+            half_view,
+            view.camera_response,
+            time.delta_secs(),
         ) {
             transform.translation.x = center[0];
             transform.translation.y = center[1];
@@ -646,11 +711,16 @@ fn physics(
 #[allow(clippy::type_complexity)]
 fn reactive_rig(
     time: Res<Time>,
+    settings: Res<UiSettings>,
     mut girls: Query<(&mut Girl, &mut Transform)>,
     mut parts: Query<(&BodyPart, &mut Transform), Without<Girl>>,
     mut hair: Query<(&HairSprite, &mut Transform), (Without<Girl>, Without<BodyPart>)>,
 ) {
     let dt = time.delta_secs();
+    // Reduced motion damps the secondary animation (bounce, breathing, lean,
+    // hair flow). It never touches `g.x`/`g.y`: the girl still goes where the
+    // player sends her at full speed.
+    let motion = settings.motion_scale();
     for (mut g, mut t) in &mut girls {
         // Eased animation velocity, derived from position so this system
         // doesn't need to know which girl is active or duplicate input
@@ -675,9 +745,9 @@ fn reactive_rig(
         let target_hair_y = (if g.on_ground { 0.0 } else { vy_norm }) * (0.6 + g.verve);
         g.hair_y += (target_hair_y - g.hair_y) * (dt * 8.0).min(1.0);
 
-        let lean = (vx_norm * 0.4 * (0.5 + g.verve)).clamp(-0.3, 0.3);
-        let bounce = g.walk.sin().abs() * g.gait * (1.0 + g.verve * 1.3) * 3.0;
-        let breathe = g.idle.sin() * 0.6 * (1.0 - g.gait);
+        let lean = (vx_norm * 0.4 * (0.5 + g.verve)).clamp(-0.3, 0.3) * motion;
+        let bounce = g.walk.sin().abs() * g.gait * (1.0 + g.verve * 1.3) * 3.0 * motion;
+        let breathe = g.idle.sin() * 0.6 * (1.0 - g.gait) * motion;
 
         t.translation.x = g.x;
         t.translation.y = g.y - GIRL_H / 2.0 + bounce + breathe;
@@ -822,6 +892,14 @@ fn sync(
 /// same cadence — crash resilience beyond "only saves on a clean Esc"
 /// (`teardown` handles that path).
 fn announce_progress(mut game: ResMut<Game>) {
+    // Every core event, as it happens, refusals included: the terminal is
+    // the first reader of the log, the journal panel will be the second.
+    let seen = game.narrated_events;
+    for event in &game.session.events()[seen..] {
+        println!("  · {event:?}");
+    }
+    game.narrated_events = game.session.events().len();
+
     let count = game.session.beats.count();
     if count == game.last_beat_count {
         return;
@@ -836,6 +914,48 @@ fn announce_progress(mut game: ResMut<Game>) {
         println!("Nature has answered ({count}/5 understood).");
     } else {
         println!("({count}/5 understood.)");
+    }
+}
+
+/// What the caption bar says: the beat's words, then the progress count.
+fn caption_line(session: &Session) -> String {
+    let beat = session.current_beat();
+    let words = beat.text.as_deref().unwrap_or(&beat.title);
+    format!(
+        "{} — {}   ({}/5 understood)",
+        session.active_name(),
+        words,
+        session.beats.count()
+    )
+}
+
+/// Shows or hides the caption bar with `UiSettings::captions`, and keeps
+/// its one line current. Text is rewritten only when it changes, so the
+/// text layout is not redone every frame.
+fn caption(
+    game: Res<Game>,
+    settings: Res<UiSettings>,
+    mut bar: Query<(&mut Node, &Children), With<CaptionBar>>,
+    mut texts: Query<&mut Text>,
+) {
+    let Ok((mut node, kids)) = bar.single_mut() else {
+        return;
+    };
+    node.display = if settings.captions {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    if !settings.captions {
+        return;
+    }
+    let line = caption_line(&game.session);
+    for kid in kids.iter() {
+        if let Ok(mut text) = texts.get_mut(kid) {
+            if text.0 != line {
+                text.0 = line.clone();
+            }
+        }
     }
 }
 

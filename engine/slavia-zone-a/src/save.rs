@@ -7,6 +7,7 @@
 
 use crate::session::{Beats, BirdState};
 use serde::{Deserialize, Serialize};
+use slavia_core::Event;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::{fs, io};
@@ -29,6 +30,12 @@ pub struct SaveData {
     pub rift_active: bool,
     pub bridge_stable: bool,
     pub crossed: bool,
+    /// The core's event log, in order. On restore the world is rebuilt by
+    /// replaying it (ADR-0005: checkpoints are replay, never snapshots) and
+    /// the three flags above are checked against the result. Saves from
+    /// before the log have none and fall back to the flags.
+    #[serde(default)]
+    pub events: Vec<Event>,
     pub birds: BirdState,
     pub beats: Beats,
     pub pos: HashMap<String, SavedPosition>,
@@ -43,12 +50,15 @@ pub struct SaveData {
 /// to the current directory. A proper OS-appropriate save directory (e.g.
 /// via a `dirs`-style crate) is the correct long-term answer but isn't
 /// worth a new dependency yet — deliberate v1 simplification.
-fn save_path() -> PathBuf {
-    let dir = std::env::current_exe()
+pub(crate) fn data_dir() -> PathBuf {
+    std::env::current_exe()
         .ok()
         .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
-        .unwrap_or_default();
-    dir.join("chronicles-of-slavia-save.toml")
+        .unwrap_or_default()
+}
+
+fn save_path() -> PathBuf {
+    data_dir().join("chronicles-of-slavia-save.toml")
 }
 
 pub fn write(data: &SaveData) -> io::Result<()> {
