@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= The Bell Under the River — Christmas preview (web sketch)
+
+Single-file web preview sent as a private Christmas gift on 25 December 2026
+(11:11 Bulgaria/Ukraine, 09:11 London). The file sent was v1.6; v1.7 is the
+verified follow-up build kept here under ADR-0003's "web sketch retained as
+visual whiteboard and shareable demo" ruling. It is a prototype, not canon:
+nothing in it promotes a cadastre `proposal` or `open` item to repo canon.
+
+== Files
+
+* `Slavia-Christmas-v1.7.html` — the whole game in one file: title, Morning
+  Walk, atlas, Kenneth's encores, Advent board, journal, five languages
+  (en-GB, uk, bg, be, ru). No network access (CSP `default-src 'none'`).
+* `SCAFFOLD-prototype-to-repo.adoc` — annotated mapping of what the sketch
+  does onto what the Rust build does today, and what it would take to bring
+  the repo up to the sketch's status.
+
+== v1.6 → v1.7
+
+All edits are string-exact replacements, each asserted to match once.
+
+[cols="1,3"]
+|===
+| Edition line | Translation key lagged at v1.5, so Cyrillic modes showed the footer in English. Key and markup now both say v1.7 and the footer translates.
+| Tab title | Was `… · Private preview v1.6`; now `Chronicles of Slavia · The Bell Under the River`, with a dictionary entry so the tab translates too.
+| Sound captions | `[Twang!]` and `[They giggle]` (the tangle scene, subtitles on) had no translations. Added for all four languages.
+| Kenneth's colour | One line of Anya's called him "the red dog"; everywhere else he is the golden dog. Line and its four translations now say golden.
+| Reviewer scaffolding | Title buttons "Reviewer mode" and "Feedback", the atlas checkpoint button, and the "Playtest log" settings entry are hidden unless the file is opened with `?review` in the address (e.g. `Slavia-Christmas-v1.7.html?review=1`). Nothing was removed: the recipient sees a gift, the author still has the tools.
+|===
+
+Not changed, on purpose:
+
+* The 3.1 MB relief image. Re-encoding at WebP q90 saved 4% with visible loss
+  (mean error 1.4/255, peak 37). Not worth it.
+* "Private preview" wording in the footer: the fuzz note's send framing keeps it.
+* Key-name hints (`Tab`, `Esc`, `Y`, `Shift`) stay Latin by design.
+
+== How it was verified
+
+Headless Chromium (Playwright) against v1.7, scripts kept out of the repo
+because Node is estate-denied:
+
+* Title screen loaded in all five languages: zero page errors, zero console
+  errors.
+* A crawl in Ukrainian through every title button, the walk, care, settings,
+  swap, journal, Advent, wardrobe, recollections, hint and map, then 400 steps
+  of walking, with the localiser instrumented to log every string it could not
+  translate. Remaining misses: `Shift` and the two key-hint lines only.
+* Reviewer UI confirmed hidden by default and present with `?review=1`
+  (Bulgarian), including the Playtest log entry in Settings.
+* Phone portrait (390×844, iOS user agent) shows the rotate prompt and the
+  frame as before.
+
+== Known seams still open (from `christmas-core-fuzz-2026-12-25`)
+
+Order skipping and chronology labels; localStorage resume on a shared device;
+mobile mail handling of a 6 MB attachment (covering note must say "save, then
+open in a browser"); autoplay and silent-phone sound; Bulgarian masculine
+prompts; `sukman`/`vyshyvanka` unglossed (not found as strings in this file,
+so likely in art or spoken lines); mothers/sisterhood and bell-identity
+ambiguity. These are content and design calls, not build fixes.
