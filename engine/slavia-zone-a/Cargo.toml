@@ -37,6 +37,7 @@ bevy = { version = "0.17", default-features = false, features = [
     # rendering, the app-state machine, and the picking backend UI's
     # Interaction component needs to update on hover/click in 0.15+.
     "bevy_ui",
+    "bevy_ui_render", # 0.17: drawing UI nodes/text is its own feature; without it the menu lays out but shows nothing
     "bevy_text",
     "bevy_state",
     "bevy_picking",
