@@ -103,7 +103,7 @@ Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
 
 | Care / accessibility
 | Subtitles, less motion, screen guide, keyboard map, ARIA labels, care dialog ("Pause and understand this moment").
-| Settings panel toggles exist but drive nothing and are not persisted (CODE-4). `slavia-config/defaults/accessibility.toml` keys exist.
+| Settings toggles persist and act since 2026-12-25 (CODE-4 paid: motion, contrast, text size, captions). `slavia-config/defaults/accessibility.toml` still has its own richer key set (colourblind mode, motor, cognitive) not yet joined to `prefs::Prefs`.
 | Contractile *Adjust* (inclusive design) says this is core, not polish. Wire CODE-4 before new features: it is also the cheapest win on the list.
 
 | Audio
@@ -125,7 +125,7 @@ merely present (rules 3, 8).
 . *Hole*: fix the 46 Bevy 0.17 errors; run `cargo fmt`; replace the six
   `assert!(true)` tests with `#[ignore = "reason"]` so clippy passes without
   faking coverage. Reconcile STATE / ROADMAP / ECOSYSTEM on Bevy.
-. *Wire CODE-4*: settings toggles persist and act (motion, contrast, captions).
+. *Wire CODE-4*: settings toggles persist and act (motion, contrast, captions). _Done 2026-12-25._
 . *Event log in core*: `World` records ordered events; `tests/determinism.rs`
   asserts same seed + same inputs gives the same log. This is the foundation
   for journal, replay-by-seed, and ESM wiring (CODE-3).

@@ -43,12 +43,15 @@ pub struct SaveData {
 /// to the current directory. A proper OS-appropriate save directory (e.g.
 /// via a `dirs`-style crate) is the correct long-term answer but isn't
 /// worth a new dependency yet — deliberate v1 simplification.
-fn save_path() -> PathBuf {
-    let dir = std::env::current_exe()
+pub(crate) fn data_dir() -> PathBuf {
+    std::env::current_exe()
         .ok()
         .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
-        .unwrap_or_default();
-    dir.join("chronicles-of-slavia-save.toml")
+        .unwrap_or_default()
+}
+
+fn save_path() -> PathBuf {
+    data_dir().join("chronicles-of-slavia-save.toml")
 }
 
 pub fn write(data: &SaveData) -> io::Result<()> {

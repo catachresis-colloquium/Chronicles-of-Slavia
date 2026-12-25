@@ -56,7 +56,12 @@ cargo run -p slavia-zone-a
 
 Opens a window (needs a display — under WSL2 this is WSLg). The game starts on a
 title card, then the menu shell; "Begin" enters play, and "Continue" resumes a
-saved run. Controls also print to the terminal:
+saved run. Settings & Accessibility toggles (reduced motion, high contrast, large
+text, captions) take effect at once and persist in
+`chronicles-of-slavia-settings.toml` beside the save file. Run via `cargo run`
+(or set `BEVY_ASSET_ROOT` to `slavia-zone-a/`) so the bundled fonts are found;
+started bare from `target/debug` the binary draws the scene with no text.
+Controls also print to the terminal:
 
 [cols="1,3",options="header"]
 |===

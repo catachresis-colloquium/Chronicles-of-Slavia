@@ -395,14 +395,10 @@ pub fn despawn(mut commands: Commands, q: Query<Entity, With<BackgroundRoot>>) {
     }
 }
 
-/// Motion-scale factor honoring `UiSettings::reduced_motion` — its first
-/// real consumer.
+/// Motion-scale factor honoring `UiSettings::reduced_motion` — shared with
+/// gameplay (`render::reactive_rig`) through `Prefs::motion_scale`.
 fn motion_scale(settings: &UiSettings) -> f32 {
-    if settings.reduced_motion {
-        0.25
-    } else {
-        1.0
-    }
+    settings.motion_scale()
 }
 
 pub fn animate_rift(

@@ -14,6 +14,9 @@ mod view;
 // in the headless build too, matching how `slavia-core` itself pulls in
 // serde/toml unconditionally for its own SGS loader.
 mod save;
+// Player preferences (accessibility toggles) — engine-agnostic for the same
+// reason, and tested headless.
+mod prefs;
 
 #[cfg(feature = "render")]
 mod menu;

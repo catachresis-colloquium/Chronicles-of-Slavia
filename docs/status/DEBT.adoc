@@ -145,10 +145,15 @@ The original findings, retained for the record:
 | medium
 
 | CODE-4
-| *Accessibility toggles drive nothing.* The menu's settings panel genuinely flips
-  `UiSettings` on click, but no motion/contrast/subtitle system consumes it. A control
-  that appears to work and does nothing is worse than an absent one.
-| medium
+| *Accessibility toggles drive nothing.* Paid 2026-12-25: `UiSettings` now wraps an
+  engine-neutral `prefs::Prefs` saved beside the save file; reduced motion scales the
+  menu animations and the girls' secondary rig motion (never their speed), high
+  contrast maps text to white/black by luminance and makes translucent panels solid,
+  large text scales every `TextFont` by 1.3, captions show a bar with the beat's
+  words and the progress count during play. Verified on screen under Xvfb. Open seam:
+  under high contrast a disabled nav entry (grey) becomes white like an enabled one,
+  so the disabled affordance is colour-only and lost; needs a non-colour marker.
+| resolved
 
 | CODE-5
 | *The save file lives next to the executable* (`chronicles-of-slavia-save.toml`),
@@ -353,11 +358,11 @@ These are open questions, not defects — but they block work and belong in one 
 
 | Licence (all resolved 08-07) | 0 | 0 | 0
 | Documentation | 0 | 2 | 2
-| Code | 3 | 4 | 2
+| Code | 3 | 3 | 2
 | Proof | 4 | 0 | 1
 | CI/CD | 2 | 6 | 2
 | Design/canon | 1 | 2 | 1
-| *Total* | *10* | *14* | *8*
+| *Total* | *10* | *13* | *8*
 |===
 
 The two structural items worth reading twice: *CODE-1 and CODE-2* (no moving camera, no
