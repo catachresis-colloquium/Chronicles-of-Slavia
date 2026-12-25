@@ -41,7 +41,13 @@ fn flip(s: &mut UiSettings, which: Setting) {
     *target = !*target;
 }
 
-fn row(p: &mut ChildBuilder, font: &MenuFont, settings: &UiSettings, which: Setting, label: &str) {
+fn row(
+    p: &mut ChildSpawnerCommands,
+    font: &MenuFont,
+    settings: &UiSettings,
+    which: Setting,
+    label: &str,
+) {
     let on = is_on(settings, which);
     let regular = font.regular.clone();
     p.spawn(Node {
@@ -61,7 +67,7 @@ fn row(p: &mut ChildBuilder, font: &MenuFont, settings: &UiSettings, which: Sett
                 border: UiRect::all(Val::Px(1.0)),
                 ..default()
             },
-            BorderColor(theme::gold()),
+            BorderColor::all(theme::gold()),
             BackgroundColor(if on { theme::gold() } else { Color::NONE }),
         ));
         row.spawn((
@@ -76,7 +82,7 @@ fn row(p: &mut ChildBuilder, font: &MenuFont, settings: &UiSettings, which: Sett
     });
 }
 
-pub fn build(p: &mut ChildBuilder, font: &MenuFont, settings: &UiSettings) {
+pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, settings: &UiSettings) {
     super::heading(p, font, "Settings & Accessibility");
     super::body(
         p,

@@ -51,7 +51,7 @@ fn run() {
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
                 title: "Chronicles of Slavia".into(),
-                resolution: (1180.0_f32, 640.0_f32).into(),
+                resolution: (1180_u32, 640_u32).into(),
                 ..default()
             }),
             ..default()

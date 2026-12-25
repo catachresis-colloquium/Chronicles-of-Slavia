@@ -76,7 +76,7 @@ pub fn spawn_shell(
                 border: UiRect::bottom(Val::Px(1.0)),
                 ..default()
             })
-            .insert(BorderColor(theme::line()))
+            .insert(BorderColor::all(theme::line()))
             .with_children(|top| {
                 top.spawn((
                     Text::new("Chronicles of Slavia"),
@@ -115,7 +115,7 @@ pub fn spawn_shell(
                     border: UiRect::right(Val::Px(1.0)),
                     ..default()
                 })
-                .insert(BorderColor(theme::line()))
+                .insert(BorderColor::all(theme::line()))
                 .with_children(|nav| {
                     for view in NAV_ORDER {
                         let enabled = match view {
@@ -137,7 +137,7 @@ pub fn spawn_shell(
                                 border: UiRect::left(Val::Px(3.0)),
                                 ..default()
                             },
-                            BorderColor(border),
+                            BorderColor::all(border),
                             BackgroundColor(Color::NONE),
                         ))
                         .with_children(|b| {
@@ -210,7 +210,7 @@ pub fn spawn_shell(
                 border: UiRect::top(Val::Px(1.0)),
                 ..default()
             })
-            .insert(BorderColor(theme::line()))
+            .insert(BorderColor::all(theme::line()))
             .with_children(|footer| {
                 footer.spawn((
                     Text::new("Slavia is memory, medicine, folklore and moral choice."),
@@ -227,6 +227,6 @@ pub fn spawn_shell(
 
 pub fn despawn_shell(mut commands: Commands, q: Query<Entity, With<MenuShellRoot>>) {
     for e in &q {
-        commands.entity(e).despawn_recursive();
+        commands.entity(e).despawn();
     }
 }

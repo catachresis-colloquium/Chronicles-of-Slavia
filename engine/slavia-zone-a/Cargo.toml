@@ -32,6 +32,7 @@ bevy = { version = "0.17", default-features = false, features = [
     "bevy_render",
     "bevy_core_pipeline",
     "bevy_sprite",
+    "bevy_sprite_render", # 0.17: Mesh2d materials (ColorMaterial) moved here
     # UI stack for the startup interface (menu/): layout+widgets, text
     # rendering, the app-state machine, and the picking backend UI's
     # Interaction component needs to update on hover/click in 0.15+.

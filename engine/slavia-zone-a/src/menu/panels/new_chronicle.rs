@@ -16,7 +16,7 @@ use bevy::prelude::*;
 #[derive(Component)]
 pub struct BeginChronicleButton;
 
-pub fn build(p: &mut ChildBuilder, font: &MenuFont) {
+pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont) {
     heading(p, font, "Begin a New Chronicle");
     card(
         p,
@@ -36,7 +36,7 @@ pub fn build(p: &mut ChildBuilder, font: &MenuFont) {
             border: UiRect::all(Val::Px(1.0)),
             ..default()
         },
-        BorderColor(theme::gold()),
+        BorderColor::all(theme::gold()),
         BackgroundColor(Color::NONE),
     ))
     .with_children(|b| {

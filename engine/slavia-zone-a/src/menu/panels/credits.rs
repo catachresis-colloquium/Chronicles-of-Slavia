@@ -10,7 +10,7 @@ use super::{body, card, heading};
 use crate::menu::fonts::MenuFont;
 use bevy::prelude::*;
 
-pub fn build(p: &mut ChildBuilder, font: &MenuFont) {
+pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont) {
     heading(p, font, "Credits & Provenance");
     body(
         p,

@@ -123,7 +123,7 @@ pub fn spawn(
 
 pub fn despawn(mut commands: Commands, q: Query<Entity, With<HeroineRoot>>) {
     for e in &q {
-        commands.entity(e).despawn_recursive();
+        commands.entity(e).despawn();
     }
 }
 

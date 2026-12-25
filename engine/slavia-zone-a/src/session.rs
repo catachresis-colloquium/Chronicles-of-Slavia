@@ -11,8 +11,8 @@
 //! future engine choice (M2) because it is engine-agnostic.
 
 use crate::save::{SaveData, SavedPosition};
-use slavia_core::room::{Position, Room};
 use serde::{Deserialize, Serialize};
+use slavia_core::room::{Position, Room};
 use slavia_core::{zone_a, Beat, Character, CrossError, Response, Spec, World};
 use std::collections::HashMap;
 
@@ -122,16 +122,32 @@ impl Session {
     }
 
     fn from_spec(spec: Spec) -> Self {
-        let start_room = spec.rooms.first().expect("a session needs a room").id.clone();
+        let start_room = spec
+            .rooms
+            .first()
+            .expect("a session needs a room")
+            .id
+            .clone();
         let world = World::new(spec);
         let pos = world
             .spec()
             .characters
             .iter()
-            .map(|c| (c.id.clone(), Position { room: start_room.clone(), beat: 0.0 }))
+            .map(|c| {
+                (
+                    c.id.clone(),
+                    Position {
+                        room: start_room.clone(),
+                        beat: 0.0,
+                    },
+                )
+            })
             .collect();
         let mut revealed = vec![false; world.spec().beats.len()];
-        let first = world.spec().beats.iter()
+        let first = world
+            .spec()
+            .beats
+            .iter()
             .position(|b| b.id == world.spec().rooms[0].beats[0])
             .expect("validated room beat");
         revealed[first] = true;
@@ -153,8 +169,11 @@ impl Session {
             crossed: self.world.crossed,
             birds: self.birds,
             beats: self.beats,
-            pos: self.pos.iter().map(|(id, p)|
-                (id.clone(), SavedPosition::Room(p.clone()))).collect(),
+            pos: self
+                .pos
+                .iter()
+                .map(|(id, p)| (id.clone(), SavedPosition::Room(p.clone())))
+                .collect(),
             revealed: self.revealed.clone(),
             summary: format!("{}, at {}", self.active_name(), self.current_beat().title),
         }
@@ -187,14 +206,22 @@ impl Session {
                     beat: *beat,
                 },
             };
-            let room = session.world.spec().rooms.iter().find(|r| r.id == position.room)
+            let room = session
+                .world
+                .spec()
+                .rooms
+                .iter()
+                .find(|r| r.id == position.room)
                 .ok_or_else(|| format!("unknown saved room: {}", position.room))?;
-            if !position.beat.is_finite() || position.beat < 0.0
+            if !position.beat.is_finite()
+                || position.beat < 0.0
                 || position.beat > (room.beats.len() - 1) as f32
             {
                 return Err("saved position is outside its room".into());
             }
-            let dest = session.pos.get_mut(id)
+            let dest = session
+                .pos
+                .get_mut(id)
                 .ok_or_else(|| format!("unknown saved character: {id}"))?;
             *dest = position;
         }
@@ -242,7 +269,11 @@ impl Session {
 
     pub fn active_room(&self) -> &Room {
         let position = &self.pos[self.active_id()];
-        self.world.spec().rooms.iter().find(|r| r.id == position.room)
+        self.world
+            .spec()
+            .rooms
+            .iter()
+            .find(|r| r.id == position.room)
             .expect("session positions reference validated rooms")
     }
 
@@ -266,7 +297,11 @@ impl Session {
     /// Global narrative index for reveal/progress storage. Movement stays local.
     pub fn nearest_beat_index(&self) -> usize {
         let id = &self.active_room().beats[self.local_beat_index()];
-        self.world.spec().beats.iter().position(|b| &b.id == id)
+        self.world
+            .spec()
+            .beats
+            .iter()
+            .position(|b| &b.id == id)
             .expect("validated room beat")
     }
 
@@ -286,8 +321,10 @@ impl Session {
         }
         let max = (self.active_room().beats.len() - 1) as f32;
         let id = self.active_id().to_string();
-        self.pos.get_mut(&id).expect("active character has a position").beat =
-            beat_units.clamp(0.0, max);
+        self.pos
+            .get_mut(&id)
+            .expect("active character has a position")
+            .beat = beat_units.clamp(0.0, max);
         self.reveal_current()
     }
 
@@ -301,12 +338,19 @@ impl Session {
     /// Traverse a declared directed exit at the current beat. The other girl,
     /// birds, cooperation state and Rift consequences are all left untouched.
     pub fn take_exit(&mut self, id: &str) -> Result<(), TravelError> {
-        let exit = self.active_room().exits.iter().find(|e| e.id == id)
+        let exit = self
+            .active_room()
+            .exits
+            .iter()
+            .find(|e| e.id == id)
             .ok_or(TravelError::UnknownExit)?;
         if self.local_beat_index() != exit.at {
             return Err(TravelError::NotHere);
         }
-        let position = Position { room: exit.to.clone(), beat: exit.arrival as f32 };
+        let position = Position {
+            room: exit.to.clone(),
+            beat: exit.arrival as f32,
+        };
         let active = self.active_id().to_string();
         self.pos.insert(active, position);
         self.reveal_current();
@@ -503,14 +547,20 @@ mod room_tests {
                 id: "woods".into(),
                 beats: spec.beats[..3].iter().map(|b| b.id.clone()).collect(),
                 exits: vec![Exit {
-                    id: "crossing".into(), at: 2, to: "river".into(), arrival: 0,
+                    id: "crossing".into(),
+                    at: 2,
+                    to: "river".into(),
+                    arrival: 0,
                 }],
             },
             Room {
                 id: "river".into(),
                 beats: spec.beats[3..].iter().map(|b| b.id.clone()).collect(),
                 exits: vec![Exit {
-                    id: "return".into(), at: 0, to: "woods".into(), arrival: 2,
+                    id: "return".into(),
+                    at: 0,
+                    to: "woods".into(),
+                    arrival: 2,
                 }],
             },
         ];
@@ -582,9 +632,13 @@ mod room_tests {
             assert!(Session::try_restore(&data).is_err());
         }
         let mut data = Session::new().to_save_data();
-        data.pos.insert("anya".into(), SavedPosition::Room(Position {
-            room: "missing".into(), beat: 0.0,
-        }));
+        data.pos.insert(
+            "anya".into(),
+            SavedPosition::Room(Position {
+                room: "missing".into(),
+                beat: 0.0,
+            }),
+        );
         assert!(Session::try_restore(&data).is_err());
         let mut data = Session::new().to_save_data();
         data.revealed.clear();

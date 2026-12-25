@@ -23,7 +23,7 @@ use bevy::prelude::*;
 
 /// Shared small heading widget every panel opens with, so the eight panel
 /// modules don't each re-derive the same `Text`/`TextFont`/`TextColor` bundle.
-pub fn heading(p: &mut ChildBuilder, font: &MenuFont, title: &str) {
+pub fn heading(p: &mut ChildSpawnerCommands, font: &MenuFont, title: &str) {
     p.spawn((
         Text::new(title.to_string()),
         TextFont {
@@ -36,7 +36,7 @@ pub fn heading(p: &mut ChildBuilder, font: &MenuFont, title: &str) {
 }
 
 /// Shared body-text widget for a panel's ordinary paragraphs.
-pub fn body(p: &mut ChildBuilder, font: &MenuFont, text: &str) {
+pub fn body(p: &mut ChildSpawnerCommands, font: &MenuFont, text: &str) {
     p.spawn((
         Text::new(text.to_string()),
         TextFont {
@@ -51,7 +51,7 @@ pub fn body(p: &mut ChildBuilder, font: &MenuFont, text: &str) {
 /// One "pillar"/"tag" style small card: a bold label + a short description,
 /// the shape the mock-up reuses across the World Book, Chapter Map, and
 /// New Chronicle panels.
-pub fn card(p: &mut ChildBuilder, font: &MenuFont, label: &str, desc: &str) {
+pub fn card(p: &mut ChildSpawnerCommands, font: &MenuFont, label: &str, desc: &str) {
     p.spawn(Node {
         flex_direction: FlexDirection::Column,
         padding: UiRect::all(Val::Px(10.0)),
@@ -59,7 +59,7 @@ pub fn card(p: &mut ChildBuilder, font: &MenuFont, label: &str, desc: &str) {
         border: UiRect::all(Val::Px(1.0)),
         ..default()
     })
-    .insert(BorderColor(theme::line()))
+    .insert(BorderColor::all(theme::line()))
     .with_children(|c| {
         c.spawn((
             Text::new(label.to_string()),
@@ -99,7 +99,7 @@ pub fn dispatch(
     };
     if let Ok(kids) = children.get(root_entity) {
         for kid in kids.iter() {
-            commands.entity(*kid).despawn_recursive();
+            commands.entity(kid).despawn();
         }
     }
     let view = current.0;
@@ -121,7 +121,7 @@ pub fn dispatch(
 /// that a real implementation "must not move Slavia-specific ontology into
 /// Universal Modding Studio Core" — UMS is a separate external platform
 /// (`ECOSYSTEM.a2ml` lists it as a prospective-consumer), not integrated here.
-fn ums_panel(p: &mut ChildBuilder, font: &MenuFont) {
+fn ums_panel(p: &mut ChildSpawnerCommands, font: &MenuFont) {
     heading(p, font, "Universal Modding Studio");
     body(
         p,

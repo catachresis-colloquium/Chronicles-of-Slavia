@@ -5,8 +5,8 @@
 //! See ULTRAPLAN-2026-09-27.adoc Phase 4 for the formal properties to prove.
 
 #[test]
-fn placeholder_test_passes() {
-    // This test exists so the test file compiles.
-    // Replace with real invariant tests when the system is built.
-    assert!(true);
+#[ignore = "placeholder: the clothing system is not built yet; counts as ignored, never as green"]
+fn placeholder_not_built() {
+    // This file exists so the test target compiles. Replace with real
+    // invariant tests when the system is built (see docs/status/DEBT.adoc).
 }

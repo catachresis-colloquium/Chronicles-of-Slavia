@@ -8,7 +8,8 @@ pub struct PathView {
 
 impl PathView {
     pub fn new(landmarks: Vec<f32>) -> Result<Self, &'static str> {
-        if landmarks.is_empty() || landmarks.iter().any(|x| !x.is_finite())
+        if landmarks.is_empty()
+            || landmarks.iter().any(|x| !x.is_finite())
             || landmarks.windows(2).any(|p| p[0] >= p[1])
         {
             return Err("landmarks must be nonempty, finite and strictly increasing");

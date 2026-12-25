@@ -22,10 +22,11 @@
 
 use crate::menu::nav::UiSettings;
 use crate::menu::{theme, BondFocus};
+use bevy::asset::RenderAssetUsages;
 use bevy::color::Mix;
+use bevy::mesh::{Indices, PrimitiveTopology};
 use bevy::prelude::*;
-use bevy::render::mesh::{Indices, PrimitiveTopology};
-use bevy::render::render_asset::RenderAssetUsages;
+use bevy::sprite_render::{ColorMaterial, MeshMaterial2d};
 
 /// The reference box the mock-up's CSS percentages are read against —
 /// matches `main.rs`'s window resolution.
@@ -76,7 +77,7 @@ pub(super) fn polygon_mesh(points_pct: &[(f32, f32)], size: Vec2) -> Mesh {
 /// helper so `spawn` below doesn't repeat the `Mesh2d`/`MeshMaterial2d`
 /// bundle shape at every call site.
 pub(super) fn mesh_child(
-    p: &mut ChildBuilder,
+    p: &mut ChildSpawnerCommands,
     meshes: &mut Assets<Mesh>,
     materials: &mut Assets<ColorMaterial>,
     shape: Mesh,
@@ -390,7 +391,7 @@ pub fn spawn(
 
 pub fn despawn(mut commands: Commands, q: Query<Entity, With<BackgroundRoot>>) {
     for e in &q {
-        commands.entity(e).despawn_recursive();
+        commands.entity(e).despawn();
     }
 }
 

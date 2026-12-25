@@ -27,8 +27,8 @@ use crate::save;
 use crate::session::{BirdState, Crossing, Session, Settle};
 use crate::state::AppState;
 use crate::view::RoomView;
-use slavia_renderer::camera::CameraFollow;
 use bevy::prelude::*;
+use slavia_renderer::camera::CameraFollow;
 
 const GROUND_Y: f32 = -140.0; // feet level
 const GROVE_X: f32 = -300.0;
@@ -167,7 +167,15 @@ impl Plugin for ZoneAPlugin {
             .add_systems(OnExit(AppState::Playing), (teardown, reset_camera))
             .add_systems(
                 Update,
-                (input, physics, reactive_rig, sync, follow_camera, announce_progress, quit)
+                (
+                    input,
+                    physics,
+                    reactive_rig,
+                    sync,
+                    follow_camera,
+                    announce_progress,
+                    quit,
+                )
                     .chain()
                     .run_if(in_state(AppState::Playing)),
             );
@@ -485,7 +493,7 @@ fn teardown(
     mut save_slot: ResMut<SaveSlot>,
 ) {
     for e in &q {
-        commands.entity(e).despawn_recursive();
+        commands.entity(e).despawn();
     }
     let data = game.session.to_save_data();
     if let Err(e) = save::write(&data) {
@@ -544,11 +552,24 @@ fn follow_camera(
     };
     let target = [girl.x, girl.y];
     for (projection, mut transform) in &mut cameras {
-        let Projection::Orthographic(projection) = projection else { continue };
-        let half_view = [projection.area.width() * 0.5, projection.area.height() * 0.5];
-        let Game { view, camera_follow, .. } = &mut *game;
+        let Projection::Orthographic(projection) = projection else {
+            continue;
+        };
+        let half_view = [
+            projection.area.width() * 0.5,
+            projection.area.height() * 0.5,
+        ];
+        let Game {
+            view,
+            camera_follow,
+            ..
+        } = &mut *game;
         if let Some(center) = camera_follow.update(
-            target, view.bounds, half_view, view.camera_response, time.delta_secs(),
+            target,
+            view.bounds,
+            half_view,
+            view.camera_response,
+            time.delta_secs(),
         ) {
             transform.translation.x = center[0];
             transform.translation.y = center[1];
