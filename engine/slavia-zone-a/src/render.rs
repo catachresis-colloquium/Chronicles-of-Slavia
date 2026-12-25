@@ -26,7 +26,7 @@ use crate::menu::fonts::MenuFont;
 use crate::menu::nav::UiSettings;
 use crate::menu::{LaunchMode, SaveSlot};
 use crate::save;
-use crate::session::{BirdState, Crossing, Session, Settle};
+use crate::session::{Crossing, Mood, Session, Settle};
 use crate::state::AppState;
 use crate::view::RoomView;
 use bevy::prelude::*;
@@ -126,6 +126,15 @@ struct CaptionBar;
 
 #[derive(Component)]
 struct BirdSprite;
+
+/// The ridge sheepdog (`docs/design/21-manpu-legibility.md`): tinted by its
+/// mood like the birds, with a "Zzz" label that is *shown* when it sleeps.
+/// The label reads the state and never causes it.
+#[derive(Component)]
+struct DogSprite;
+
+#[derive(Component)]
+struct ZzzLabel;
 #[derive(Component)]
 struct RiftSprite;
 #[derive(Component)]
@@ -328,7 +337,7 @@ fn setup(
     for i in 0..5 {
         commands.spawn((
             Sprite {
-                color: bird_color(BirdState::Neutral),
+                color: bird_color(Mood::Neutral),
                 custom_size: Some(Vec2::new(12.0, 12.0)),
                 ..default()
             },
@@ -341,6 +350,44 @@ fn setup(
             ZoneAEntity,
         ));
     }
+
+    // the sheepdog, lying at the ridge fold — a low body and a head, with the
+    // manpu label above, hidden until Donna settles it.
+    let dog_x = view.path.x_for_beat(4.0) + 40.0;
+    commands
+        .spawn((
+            Sprite {
+                color: dog_color(Mood::Neutral),
+                custom_size: Some(Vec2::new(44.0, 18.0)),
+                ..default()
+            },
+            Transform::from_xyz(dog_x, GROUND_Y + 9.0, 0.0),
+            DogSprite,
+            ZoneAEntity,
+        ))
+        .with_children(|d| {
+            d.spawn((
+                Sprite {
+                    color: dog_color(Mood::Neutral),
+                    custom_size: Some(Vec2::new(16.0, 14.0)),
+                    ..default()
+                },
+                Transform::from_xyz(26.0, 6.0, 0.1),
+                DogSprite,
+            ));
+            d.spawn((
+                Text2d::new("Zzz"),
+                TextFont {
+                    font: font.bold.clone(),
+                    font_size: 18.0,
+                    ..default()
+                },
+                TextColor(Color::srgb(0.85, 0.90, 1.0)),
+                Transform::from_xyz(22.0, 34.0, 0.2),
+                Visibility::Hidden,
+                ZzzLabel,
+            ));
+        });
 
     // girls — a paper-doll rig (M2.3): a Girl root (feet-anchor, carries the
     // verve-scaled lean/bounce/facing-flip transform) with body-part sprites
@@ -557,12 +604,21 @@ fn input(keys: Res<ButtonInput<KeyCode>>, mut game: ResMut<Game>) {
         println!("-> now playing {}", game.session.active_name());
     }
     if keys.just_pressed(KeyCode::KeyE) {
-        match game.session.approach_birds() {
-            Some(r) => println!(
-                "{} reaches out to the birds -> {r:?}",
+        match game.session.approach_here() {
+            Some((animal, r)) => println!(
+                "{} reaches out to the {animal} -> {r:?}",
                 game.session.active_name()
             ),
-            None => println!("(no birds here — go to the grove)"),
+            None => println!("(no animal here — the grove has birds, the ridge a dog)"),
+        }
+    }
+    if keys.just_pressed(KeyCode::KeyT) {
+        match game.session.share_journal() {
+            0 => println!("(nothing to tell, or the other girl is not close enough)"),
+            n => println!(
+                "{} tells the other what she knows ({n} thing(s))",
+                game.session.active_name()
+            ),
         }
     }
     if keys.just_pressed(KeyCode::KeyF) {
@@ -578,7 +634,7 @@ fn input(keys: Res<ButtonInput<KeyCode>>, mut game: ResMut<Game>) {
     }
     if keys.just_pressed(KeyCode::KeyR) {
         game.session.awaken_rift();
-        game.session.birds = BirdState::Disrupted;
+        game.session.birds = Mood::Disrupted;
         println!("The Rift awakens. The birds stop answering.");
     }
 }
@@ -857,24 +913,35 @@ fn sync(
         (
             &mut Sprite,
             Option<&BirdSprite>,
+            Option<&DogSprite>,
             Option<&RiftSprite>,
             Option<&PipSprite>,
         ),
         (Without<BodyPart>, Without<HairSprite>),
     >,
+    mut zzz: Query<&mut Visibility, With<ZzzLabel>>,
     mut parts: Query<(&mut Sprite, &BodyPart), Without<HairSprite>>,
     mut hair: Query<(&mut Sprite, &HairSprite), Without<BodyPart>>,
 ) {
     clear.0 = sky(game.session.rift_active());
     let active = active_id(&game);
-    for (mut s, bird, rift, pip) in &mut q {
+    for (mut s, bird, dog, rift, pip) in &mut q {
         if bird.is_some() {
             s.color = bird_color(game.session.birds);
+        } else if dog.is_some() {
+            s.color = dog_color(game.session.dog);
         } else if rift.is_some() {
             s.color = rift_color(game.session.rift_active());
         } else if let Some(p) = pip {
             s.color = pip_color(pip_on(&game, p.0));
         }
+    }
+    for mut v in &mut zzz {
+        *v = if game.session.dog == Mood::Settled {
+            Visibility::Inherited
+        } else {
+            Visibility::Hidden
+        };
     }
     // The inactive girl's whole rig dims together (was one `girl_color` call
     // on the flat block; now every part/hair sprite keeps its own costume
@@ -921,8 +988,14 @@ fn announce_progress(mut game: ResMut<Game>) {
 fn caption_line(session: &Session) -> String {
     let beat = session.current_beat();
     let words = beat.text.as_deref().unwrap_or(&beat.title);
+    let dog = match (beat.id.as_str(), session.dog) {
+        ("ridge-path", Mood::Settled) => " · the sheepdog sleeps",
+        ("ridge-path", Mood::Stirred) => " · the sheepdog is up",
+        ("ridge-path", _) => " · a sheepdog lies at the fold",
+        _ => "",
+    };
     format!(
-        "{} — {}   ({}/5 understood)",
+        "{} — {}{dog}   ({}/5 understood)",
         session.active_name(),
         words,
         session.beats.count()
@@ -1002,12 +1075,23 @@ fn sky(rift: bool) -> Color {
         Color::srgb(0.10, 0.11, 0.16)
     }
 }
-fn bird_color(m: BirdState) -> Color {
+/// The sheepdog's coat: tawny awake, cooler and darker asleep, warm when
+/// stirred, Rift-grey when disrupted.
+fn dog_color(m: Mood) -> Color {
     match m {
-        BirdState::Neutral => Color::srgb(0.62, 0.62, 0.62),
-        BirdState::Stirred => Color::srgb(0.96, 0.72, 0.32),
-        BirdState::Settled => Color::srgb(0.50, 0.76, 0.96),
-        BirdState::Disrupted => Color::srgb(0.30, 0.30, 0.33),
+        Mood::Neutral => Color::srgb(0.58, 0.44, 0.28),
+        Mood::Stirred => Color::srgb(0.90, 0.62, 0.30),
+        Mood::Settled => Color::srgb(0.36, 0.34, 0.40),
+        Mood::Disrupted => Color::srgb(0.30, 0.30, 0.33),
+    }
+}
+
+fn bird_color(m: Mood) -> Color {
+    match m {
+        Mood::Neutral => Color::srgb(0.62, 0.62, 0.62),
+        Mood::Stirred => Color::srgb(0.96, 0.72, 0.32),
+        Mood::Settled => Color::srgb(0.50, 0.76, 0.96),
+        Mood::Disrupted => Color::srgb(0.30, 0.30, 0.33),
     }
 }
 /// Costume palette below is taken directly from the JS prototype's own hex

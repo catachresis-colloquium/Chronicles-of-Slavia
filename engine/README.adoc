@@ -70,7 +70,8 @@ Controls also print to the terminal:
 | `A`/`D` or arrows | Move
 | `Space` / `↑` | Jump
 | `Tab` | Switch girl
-| `E` | Reach out to the birds
+| `E` | Reach out to the animal here (the grove birds, the ridge sheepdog)
+| `T` | Tell the other girl what you know (she must be within a beat)
 | `F` | Settle the crossing (Donna only), then cross it
 | `R` | Awaken the Rift
 | `Esc` | Back to the menu
@@ -80,6 +81,15 @@ Every act the rules core answers, refused or not, is printed to the terminal
 as it happens and saved in order as the core's event log (`slavia_core::event`).
 "Continue" rebuilds the world by replaying that log and refuses a save whose
 flags disagree with it.
+
+Each girl keeps her own journal, folded from that log and from who was near
+enough to notice (`slavia_core::journal`): the one who acted knows it; within a
+beat the other *saw* it; within two and a half she only *heard* something and
+can be told with `T`. The World Book's Journal section shows each girl's page
+from the saved chronicle. The sheepdog at the ridge fold sleeps when Donna
+settles it (the "Zzz" reads the state; it never causes it) and wakes when Anya
+stirs it; the lowered detection threshold the design gives a sleeping dog is not
+modelled yet.
 
 `F` carries both halves of the co-op grammar: it settles an unsettled crossing,
 and crosses a settled one. The birds recolour by response, the crossing solidifies

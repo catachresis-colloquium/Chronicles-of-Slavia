@@ -34,6 +34,16 @@ species = "birds"
 nature = "natural"
 location = "bird-grove"
 
+# The sheepdog at the ridge fold (docs/design/21-manpu-legibility.md). A
+# natural dog: Donna settles it and it sleeps, Anya stirs it and it wakes.
+# Nothing here says "sleep" — that is Settled, read by the renderer as Zzz.
+# The lowered detection threshold the design describes is not modelled yet.
+[[animals]]
+id = "sheepdog"
+species = "dog"
+nature = "natural"
+location = "ridge-path"
+
 # --- Beats ------------------------------------------------------------------
 # The seven beats of Zone A, in order (docs/design/02-zone-a-design.md).
 [[beats]]

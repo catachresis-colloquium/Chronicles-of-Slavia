@@ -93,8 +93,8 @@ Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
 
 | Journal / recollections
 | Per-girl journal, "told/heard/saw" entries, recollection dialog (Y), compare notes.
-| `progression/memory.rs` stub; World Book is four static cards; `Session.revealed` is the only memory.
-| Depends on the core event log above. The sketch's `recollect.knows(id,key)` is a good target API: `World::knows(character, fact)`.
+| `slavia_core::journal` (2026-12-25): `Journal::fold(events, observations)`, `knows`, `open_questions`; `How::{Own, Saw, Heard, Told}` with the sketch's rule that only *heard* is incomplete. Zone-a's `Session` decides witnesses by distance (sight 1 beat, earshot 2.5) and `T` tells the other girl. The World Book shows each girl's lines from the saved chronicle.
+| Done for the four facts the core has. No recollection dialog in play yet (the terminal and the World Book are the readers); no "again" thought text; the panel does not scroll, so Donna's card is below the fold at 720p.
 
 | Advent board
 | 24 stickers, time-gated.
@@ -132,9 +132,14 @@ merely present (rules 3, 8).
   option (a); the core has no randomness, so the seed is the spec._
 . *SGS content*: the sketch's Zone A encounters as data (bees, weaver, keeper,
   magpies, sleeping dog). Add a bestiary entry per animal with `Nature`.
+  _Sleeping dog done 2026-12-25 as the end-to-end experiment: one `[[animals]]`
+  entry at `ridge-path`, no new Rust in core; Donna's Settled is read by the
+  renderer as Zzz (`docs/design/21`). Bees, weaver, keeper and magpies remain._
 . *ADR-0011 i18n*: key-based text in SGS, per-language tables; Ukrainian and
   Bulgarian first (the two girls), Belarusian under cadastre rules.
-. *Journal* on top of the event log; World Book becomes data-driven.
+. *Journal* on top of the event log; World Book becomes data-driven. _Done
+  2026-12-25 for the core's facts; the fold lives in `slavia_core::journal`,
+  witnessing in zone-a's `Session`._
 . *Developer checkpoints* behind a cargo feature, never in player UI (ADR-0005).
 . *wasm build* of zone-a; then the Bevy build, not the sketch, is the demo.
 . *Atlas ADR* and asset provenance; only then the map.

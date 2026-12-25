@@ -5,9 +5,9 @@
 //! needs to resume exactly where a play session left off. Engine-agnostic
 //! (no Bevy types), like `session.rs` itself.
 
-use crate::session::{Beats, BirdState};
+use crate::session::{Beats, Mood};
 use serde::{Deserialize, Serialize};
-use slavia_core::Event;
+use slavia_core::{Event, Observation};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::{fs, io};
@@ -36,7 +36,14 @@ pub struct SaveData {
     /// before the log have none and fall back to the flags.
     #[serde(default)]
     pub events: Vec<Event>,
-    pub birds: BirdState,
+    /// Who witnessed which event, and how; the journal is folded from the
+    /// two lists on load, never stored.
+    #[serde(default)]
+    pub observations: Vec<Observation>,
+    pub birds: Mood,
+    /// Saves from before the sheepdog have no dog; it wakes neutral.
+    #[serde(default = "Mood::neutral")]
+    pub dog: Mood,
     pub beats: Beats,
     pub pos: HashMap<String, SavedPosition>,
     pub revealed: Vec<bool>,
