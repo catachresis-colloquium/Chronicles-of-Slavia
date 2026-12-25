@@ -55,7 +55,7 @@ h1 i{font-size:.6em;font-weight:normal;letter-spacing:-.055em;color:#eacd94}
 #mapnav{position:absolute;top:4.5%;right:3%;display:flex;gap:.55cqw}
 #mapnav button,#bare{font:1.15cqw 'Trebuchet MS',sans-serif;background:#091b24ea;border:1px solid #dcb777b3;padding:.65cqw 1cqw}
 #zoom{position:absolute;right:3%;bottom:6%;display:grid;gap:.5cqw;justify-items:center}
-#zoom button{font:2cqw Arial;background:#0d232a;border:1px solid #dcb777b3;width:3.4cqw;height:3.4cqw}#zoom span{font-size:1.1cqw;text-shadow:0 1px 3px black}
+#zoom button{font:2cqw Arial,sans-serif;background:#0d232a;border:1px solid #dcb777b3;width:3.4cqw;height:3.4cqw}#zoom span{font-size:1.1cqw;text-shadow:0 1px 3px black}
 #folio{position:absolute;left:3%;bottom:5%;width:31%;background:#071c26ed;border:1px solid #d7b376;padding:1.7cqw 2cqw;box-shadow:inset 0 0 0 .36cqw #091c26,inset 0 0 0 .43cqw #a68d61}
 #folio h3{font-size:2.25cqw;font-weight:normal;margin:.42cqw 0}
 #folio p{font-size:1.22cqw;line-height:1.38;color:#eee1c3;margin:.55cqw 0 1.2cqw}
@@ -120,15 +120,15 @@ button:focus-visible{outline:.24cqw solid #ffe190;outline-offset:.18cqw}
 #veil:not([hidden]){background:#061620f5}
 #frame:has(#veil:not([hidden])) :is(#caption,#say,#tangleWords,#hint){visibility:hidden}
 #frame:has(#skip:not([hidden])) #walkMap{display:none}
-#tools12{position:absolute;z-index:6;right:2.65%;top:14%;display:flex;align-items:center;gap:.45cqw;font:1.34cqw Arial}
-#tools12 button,#checks,#testBadge{color:#fff0c1;background:#102637ed;border:1px solid #c7ad78;font:1.4cqw Arial;padding:.6cqw .87cqw;border-radius:.55cqw}
-#readout{position:absolute;right:0;top:110%;white-space:nowrap;padding:.26cqw .55cqw;background:#081a26dd;color:#d9e9db;font:1.2cqw Arial}
-#readout.test,#testBadge{color:#ffce70}#testBadge{position:fixed;z-index:50;top:1%;left:42%;font:16px Arial}
-#checks{display:block;margin:.6cqw 0;width:100%}#summary12,#lastSave{display:block;font:1.22cqw Arial;color:#f9dda4;margin-top:.35cqw}
+#tools12{position:absolute;z-index:6;right:2.65%;top:14%;display:flex;align-items:center;gap:.45cqw;font:1.34cqw Arial,sans-serif}
+#tools12 button,#checks,#testBadge{color:#fff0c1;background:#102637ed;border:1px solid #c7ad78;font:1.4cqw Arial,sans-serif;padding:.6cqw .87cqw;border-radius:.55cqw}
+#readout{position:absolute;right:0;top:110%;white-space:nowrap;padding:.26cqw .55cqw;background:#081a26dd;color:#d9e9db;font:1.2cqw Arial,sans-serif}
+#readout.test,#testBadge{color:#ffce70}#testBadge{position:fixed;z-index:50;top:1%;left:42%;font:16px Arial,sans-serif}
+#checks{display:block;margin:.6cqw 0;width:100%}#summary12,#lastSave{display:block;font:1.22cqw Arial,sans-serif;color:#f9dda4;margin-top:.35cqw}
 #enter:disabled{color:#dae2db;background:#203646;cursor:default}
 #frame:has(#skip:not([hidden])) #tools12{display:none}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.4cqw}
-.steps button{min-width:0;font:1.3cqw Arial;padding:.65cqw .25cqw}
+.steps button{min-width:0;font:1.3cqw Arial,sans-serif;padding:.65cqw .25cqw}
 .steps small{display:block;margin-top:.2cqw;font-size:1.12cqw}
 #veil:has(.steps) .panel{width:65%;padding:1.6cqw 2.5cqw}
 #cover .links button{font-size:1.35cqw;padding:.57cqw}
@@ -142,7 +142,7 @@ button:focus-visible{outline:.24cqw solid #ffe190;outline-offset:.18cqw}
 #reviewDialog{margin:auto;position:fixed;width:min(94vw,600px);max-height:91dvh;overflow:auto;padding:20px;box-sizing:border-box;color:#fff4d8;background:#102931;border:1px solid #aba077;border-radius:14px;text-align:left;font:16px/1.45 system-ui}
 #reviewDialog:not([open]){display:none}
 #reviewDialog::backdrop{background:#07151acc}
-#reviewDialog h2{font:28px Georgia;margin:0 0 10px}
+#reviewDialog h2{font:28px Georgia,serif;margin:0 0 10px}
 #reviewDialog small,#reviewDialog label{display:block;color:#d8dfd4;margin:8px 0}
 #reviewDialog [hidden]{display:none!important}#reviewDialog input{font:16px system-ui;color:#162731;background:#fff6dd;user-select:text}#reviewDialog textarea{display:block;width:100%;margin:6px 0;resize:vertical;min-height:95px;background:#071b24;user-select:text;touch-action:auto}
 #reviewDialog select{max-width:100%}
@@ -190,7 +190,7 @@ button:focus-visible{outline:.24cqw solid #ffe190;outline-offset:.18cqw}
 #careText .thought{font:1.14em/1.36 Georgia,serif;color:#ffedc8}#careText button{margin:.15em .38em .15em 0}#careText canvas{vertical-align:middle}
 #training{font-size:.94em;max-width:640px;margin:auto}#training svg{max-width:100%}
 #careIcon,#onStageCare{font-size:1.63cqw;color:#fbe5ae}#onStageCare{min-width:3cqw}
-#panelCare{position:absolute;top:3.4%;right:1.6%;background:#102631;min-width:3.8cqw;height:3.8cqw;color:#ffc978;font:bold 1.65cqw Georgia;border:1px solid #b2975f;border-radius:50%}
+#panelCare{position:absolute;top:3.4%;right:1.6%;background:#102631;min-width:3.8cqw;height:3.8cqw;color:#ffc978;font:bold 1.65cqw Georgia,serif;border:1px solid #b2975f;border-radius:50%}
 #walkthrough{position:absolute;left:50%;transform:translateX(-50%);top:20%;width:max-content;max-width:68%;z-index:9;box-shadow:0 5px 18px #0004;padding:.44em .5em .44em 1.06em;display:flex;gap:.85em;align-items:center;font:600 clamp(12px,1.27cqw,20px)/1.35 'Trebuchet MS',sans-serif;background:#0b2731f7;color:#ffebbd;border:1px solid #debc79;border-radius:6px}
 #glance{position:absolute;right:2.7%;top:18%;width:27%;background:#0b232df5;padding:.95cqw 1.15cqw;font:1.12cqw/1.46 'Trebuchet MS',sans-serif;white-space:pre-line;border:1px solid #c39e60;color:#ffebbb;z-index:8;border-radius:6px;pointer-events:none}
 @media(max-height:550px),(max-width:700px){#care{font-size:14px;padding:13px 16px}#care nav{padding:.45em 0;margin:.2em 0 .6em;gap:4px}#care button{font-size:13px;padding:.56em .61em}#care h2{font-size:21px}#care footer{font-size:13px;margin-top:.55em;padding-top:.55em}#careText p{margin-bottom:.36em}#careText h3{margin-top:.52em}#careIcon,#panelCare{font-size:2.2cqw}#glance{font-size:1.48cqw;top:21%;width:32%}}
@@ -226,11 +226,11 @@ button:focus-visible{outline:.24cqw solid #ffe190;outline-offset:.18cqw}
 @media(pointer:coarse),(max-width:930px){#field button.objectPin{min-height:4.4cqw;min-width:4.4cqw;font-size:1.64cqw}#field button.objectPin.tiny{font-size:2cqw}}
 #mapnav button{padding:.6cqw .82cqw}#care nav{row-gap:.48em}
 #frame:has(#tale:not([hidden]),#field:not([hidden])) #tools12,#frame:has(#tale:not([hidden])) #walkMap,#frame:has(#field:not([hidden])) #walkMap{display:none}
-#notebookTip{position:absolute;top:118%;left:50%;transform:translate(-50%,0);background:#0f2c33f5;border-radius:.65cqw;box-shadow:0 .21cqw .55cqw #092b3d55;padding:.74cqw 1cqw;font:italic 1.48cqw Georgia;color:#fff0c9}
+#notebookTip{position:absolute;top:118%;left:50%;transform:translate(-50%,0);background:#0f2c33f5;border-radius:.65cqw;box-shadow:0 .21cqw .55cqw #092b3d55;padding:.74cqw 1cqw;font:italic 1.48cqw Georgia,serif;color:#fff0c9}
 #atlas #mapnav button{font-size:1.19cqw}#hint12{color:#f8d184}#cover .links button{font-size:1.29cqw}
 #care .smallHelp{display:flex;gap:.5cqw;align-items:center;margin-top:.65cqw;border-top:1px solid #ffdfa64c;padding-top:.6cqw}
 #care .smallHelp button{border:1px solid #a58552;background:#122c32;color:#ffdd97;font-size:1.28cqw}
-#care .smallHelp span{font:italic 1.35cqw Georgia;color:#ffe4af;margin-right:auto}
+#care .smallHelp span{font:italic 1.35cqw Georgia,serif;color:#ffe4af;margin-right:auto}
 #frame:has(#veil:not([hidden])) #tools12{visibility:hidden}
 #tools12{top:11.48%;right:16.9%;z-index:5}#tools12 button{font-size:1.18cqw;padding:.51cqw .75cqw}#tools12 #readout{right:0;top:109%;font-size:1.04cqw;border-radius:.26cqw}
 #frame:has(#ward[hidden]) #tools12{right:2.7%}
@@ -246,20 +246,20 @@ button:focus-visible{outline:.24cqw solid #ffe190;outline-offset:.18cqw}
 #frame:has(#adventBox) #options{margin-top:1cqw}
 #adventBox{display:grid;grid-template-columns:2.55fr 1fr;gap:2cqw;align-items:center}
 #windows{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.55cqw;padding:.78cqw;border-block:.28cqw double #ab8350;background:radial-gradient(#244047,#112027)}
-#windows button{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;color:#f7deae;font:1.96cqw Georgia;border:1px solid #b08c55;border-radius:47% 47% 8% 8%/32% 32% 6% 6%;background:linear-gradient(108deg,#58312e,#8b443a 44%,#602e31);box-shadow:inset 0 0 0 .23cqw #10232788,inset 0 0 0 .3cqw #ffdf9666,0 .14cqw .35cqw #0007;padding:.34cqw}
+#windows button{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;color:#f7deae;font:1.96cqw Georgia,serif;border:1px solid #b08c55;border-radius:47% 47% 8% 8%/32% 32% 6% 6%;background:linear-gradient(108deg,#58312e,#8b443a 44%,#602e31);box-shadow:inset 0 0 0 .23cqw #10232788,inset 0 0 0 .3cqw #ffdf9666,0 .14cqw .35cqw #0007;padding:.34cqw}
 #windows button:nth-child(3n+1){background:linear-gradient(130deg,#18524b,#24655a 60%,#12413e)}
 #windows button:nth-child(3n){background:linear-gradient(130deg,#172e42,#345166,#1f2c38)}
-#windows button span:before,#windows button span:after{content:'❖';display:block;color:#edc880a1;font:1.17cqw Georgia}
+#windows button span:before,#windows button span:after{content:'❖';display:block;color:#edc880a1;font:1.17cqw Georgia,serif}
 #windows button span:after{font-size:.8cqw}
 #windows button.ready{color:#fff6d3;background:radial-gradient(#ffe39d66,#784a20);border-color:#ffdb82;box-shadow:inset 0 0 0 .25cqw #924922,inset 0 0 0 .37cqw #ffd98d,0 0 .74cqw #ffa43377}
-#windows button.ready i{position:absolute;right:.58cqw;top:.29cqw;font:1.64cqw Georgia;color:#fff8b2}
+#windows button.ready i{position:absolute;right:.58cqw;top:.29cqw;font:1.64cqw Georgia,serif;color:#fff8b2}
 #windows button.found{background:#f5dfac;box-shadow:inset 0 0 1cqw #b17541}
 #windows button[aria-pressed="true"],#windows button:hover{outline:2px solid #ffedbc;outline-offset:1px}
 #windows svg,#seasonCard svg{display:block;width:100%;height:100%}
 #seasonCard{text-align:center;color:#ffedca}
 #seasonCard .art14{width:12.3cqw;height:12.3cqw;background:radial-gradient(#fff2cb,#ead09e);margin:auto;padding:.45cqw;box-shadow:0 0 0 .22cqw #99643d,0 0 0 .37cqw #ffdd9d,0 .55cqw 1.25cqw #0006;border-radius:50%}
-#seasonCard h3{font:2cqw Georgia;margin:1.35cqw 0 .45cqw;color:#ffd483}
-#seasonCard p{font:1.5cqw/1.32 Georgia}
+#seasonCard h3{font:2cqw Georgia,serif;margin:1.35cqw 0 .45cqw;color:#ffd483}
+#seasonCard p{font:1.5cqw/1.32 Georgia,serif}
 #seasonCard small{font:1.26cqw 'Trebuchet MS',sans-serif;color:#9ee4d9}
 #cover #advent,#tools12 #adventPlay{border-color:#daae6e;color:#ffe1a4}
 #cover #advent.lit,#tools12 #adventPlay.lit{color:#402615;background:linear-gradient(#ffeab0,#eaaa56)}
@@ -273,13 +273,13 @@ button:focus-visible{outline:.24cqw solid #ffe190;outline-offset:.18cqw}
 #guest14 span{position:absolute;right:0;top:.64cqw;color:#fff4a7;font-size:1.24cqw}
 #careText .lantern14{background:radial-gradient(#fff0bb,#ffdb9e);color:#392523;padding:.5em 1em;display:flex;align-items:center;gap:1em;border-block:.38em double #a7452c;margin-bottom:.67em;border-radius:.3em}
 .lantern14 svg{width:7.7em;height:7.7em;display:block}
-#careText .lantern14 h3{font:700 1.31em Georgia;color:#752319;margin:.24em 0}
-#careText .lantern14 p{font:1.08em/1.32 Georgia}
+#careText .lantern14 h3{font:700 1.31em Georgia,serif;color:#752319;margin:.24em 0}
+#careText .lantern14 p{font:1.08em/1.32 Georgia,serif}
 #careText .lantern14 small{color:#664523;letter-spacing:.1em;font-weight:bold}
 
 
 
-#think15{display:inline-flex;align-items:center;justify-content:center;gap:.44cqw;white-space:nowrap;touch-action:manipulation;line-height:1;background:#0c262eef;color:#fee6bd;border:1px solid #c7ac7c;border-radius:.56cqw;padding:.45cqw .74cqw;font:700 1.25cqw/1.2 "Trebuchet MS",sans-serif}
+#think15{display:inline-flex;align-items:center;justify-content:center;gap:.44cqw;white-space:nowrap;touch-action:manipulation;background:#0c262eef;color:#fee6bd;border:1px solid #c7ac7c;border-radius:.56cqw;padding:.45cqw .74cqw;font:700 1.25cqw/1.2 "Trebuchet MS",sans-serif}
 #think15 svg{height:1.43em;width:1.55em;flex-shrink:0}
 #think15 kbd{padding:0;border:none;margin:0;opacity:.8;background:none;color:inherit;font:.85em "Trebuchet MS",sans-serif}
 #think15.news{color:#31211b;background:linear-gradient(#ffedb6,#e4ac5b);border-color:#f6d596}
@@ -403,7 +403,7 @@ html:not(:lang(en)) #controls kbd,html:not(:lang(en)) #nav kbd{display:none}
 #atlas input[type=range]{cursor:pointer;accent-color:#efc46d;touch-action:pan-y;pointer-events:auto;width:10cqw}
 #atlas #zoom{left:auto;right:1.55%;bottom:2.1%;display:flex;align-items:center;gap:.55cqw;padding:.45cqw .6cqw}
 #atlas #zoom label{margin-left:.4cqw}#atlas #zoom span{min-width:3cqw;text-align:center;font-size:1.2cqw}
-#atlas #zoom button{width:2.8cqw;height:2.72cqw;padding:0;font:1.9cqw/1 Georgia}
+#atlas #zoom button{width:2.8cqw;height:2.72cqw;padding:0;font:1.9cqw/1 Georgia,serif}
 #atlas #bare{z-index:7;top:1.5%;right:1.5%;bottom:auto;background:#0c262bbf;opacity:.85}
 #atlas #folio{bottom:10.4%;max-height:75%;overflow:auto;pointer-events:auto;padding:1.1cqw 1.36cqw}
 #atlas #folio .primary{flex:1}#atlas #folio .aLine{justify-content:space-between}
@@ -486,7 +486,7 @@ html:not([data-review]) #reviewHome,html:not([data-review]) #homeNotes,html:not(
 <div class="aLine" id="aSize"><span>Width</span><input type="range" min="2" max="18" value="7" id="aWidth" aria-label="Width"><output id="aThick">7</output></div>
 <div class="aLine"><button id="aUndo">Undo</button><button id="aRedo">Redo</button></div>
 <div class="aCut"></div><div class="aLine"><button id="aSavePaper">Save sheet</button><button id="aLoadPaper">Open sheet</button></div>
-<input hidden id="aImport" type="file" accept=".json,application/json">
+<input hidden id="aImport" type="file" accept=".json,application/json" aria-label="Import notes">
 <button id="aPicture">Save picture</button>
 <p>Your picture includes only the layers you can see.</p>
 <p id="aStatus" role="status" aria-live="polite"></p>

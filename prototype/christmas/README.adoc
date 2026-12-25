@@ -27,6 +27,7 @@ All edits are string-exact replacements, each asserted to match once.
 | Tab title | Was `… · Private preview v1.6`; now `Chronicles of Slavia · The Bell Under the River`, with a dictionary entry so the tab translates too.
 | Sound captions | `[Twang!]` and `[They giggle]` (the tangle scene, subtitles on) had no translations. Added for all four languages.
 | Kenneth's colour | One line of Anya's called him "the red dog"; everywhere else he is the golden dog. Line and its four translations now say golden.
+| SonarCloud findings | Generic font families added to the 19 `font:` shorthands that lacked one; a redundant `line-height` that the `font` shorthand overrode removed; the hidden notes-import file input given an `aria-label`. Left as is: `'unsafe-inline'` in the CSP (inherent to a single-file page with no server to serve hashes; every other directive is `'none'`), and headings and a label that are empty in markup because the game fills them at runtime.
 | Reviewer scaffolding | Title buttons "Reviewer mode" and "Feedback", the atlas checkpoint button, and the "Playtest log" settings entry are hidden unless the file is opened with `?review` in the address (e.g. `Slavia-Christmas-v1.7.html?review=1`). Nothing was removed: the recipient sees a gift, the author still has the tools.
 |===
 
