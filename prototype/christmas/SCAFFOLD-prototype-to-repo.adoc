@@ -1,0 +1,168 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Scaffold: from the Christmas web sketch to the proper build
+:toc:
+:toclevels: 2
+
+Status: annotated scaffold, 2026-12-25. Not an ADR and not canon. It records
+what the single-file sketch (`Slavia-Christmas-v1.7.html`) does, what the
+Rust build does at this HEAD, and the gap between them, so the repo can be
+advanced to the sketch's status without the sketch becoming the product.
+Everything marked *measured* was run in this session; everything marked
+*not verified* was not.
+
+== 0. Ground truth at HEAD (measured)
+
+[cols="2,3"]
+|===
+| `cargo test -p slavia-core` | 56 passed, 2 ignored doctests. Six of the passing tests are `assert!(true)` placeholders (abilities, attunement, clothing, determinism, emotional, opposition_rule).
+| `cargo test -p slavia-renderer` | 6 passed.
+| `cargo test -p slavia-zone-a --no-default-features` | 13 passed.
+| `cargo check -p slavia-zone-a` (Bevy feature on) | *fails, 46 errors*: Bevy 0.17 API migration (`ChildBuilder`, `BorderColor`, `despawn_recursive`, `MeshMaterial2d`, `RenderAssetUsages`, `WindowResolution`).
+| `cargo fmt --all --check` | fails, 25 diffs.
+| clippy `-D warnings` on slavia-core | fails on the placeholder tests.
+| `just` | not installed in this container; recipes run by hand.
+| Status docs | STATE.a2ml says Bevy 0%; ROADMAP says L3 "Done". DEBT CODE-1/2 read open though the code landed. ECOSYSTEM still says "not a Bevy project".
+|===
+
+Doctrine consequence (CLAUDE.md rule 1, holes first): the renderer not
+compiling is a hole, and it comes before any feature below. The golden path
+`just test && just quality` does not hold today because of fmt and clippy,
+even though the headless tests are green.
+
+== 1. Feature map
+
+Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
+`engine/slavia-zone-a`, *renderer* = `engine/slavia-renderer`.
+
+[cols="1,2,2,3"]
+|===
+| Sketch feature | What the sketch does | Repo today | Gap and route
+
+| Walk / Zone A
+| Side-view walk on the border path; Anya stirs, Donna settles; bees, plank, rope, weaver, keeper, magpies; thoughts and memories instead of fail states.
+| core: `World`, `Animal::respond`, seven beats in `zone-a.sgs.toml`; zone-a `session.rs` tested headless; `render.rs` is Bevy and does not compile.
+| Closest to parity. The sketch's extra encounters (bees, weaver, keeper, magpie) are *not* in the SGS. Route: add them as `[[animals]]`/`[[beats]]` data first (ADR-0006: if it is content, it is data), then renderer. Keep to Zone A per `00-start-here.md`.
+
+| Emotional grammar
+| Switch girl (Tab); animal answers depend on who is near; same board moves differently under each.
+| core `Taxis::{Raise,Lower}`, `Response` enum; tested in `tests/zone_a.rs` (five beats).
+| Present. The sketch adds *order* and *repeat* sensitivity (asking again yields memory, not repetition). Core has no event log; add a minimal `Vec<Event>` on `World` before anything journal-like.
+
+| The Rift
+| Visible map layer with time slider; breaks the Anya–Donna join; "Lost · uneasy/curious" labels.
+| core `rift_active`, `awaken_rift`, `Disrupted`; `src/rift/*` stubs.
+| Mechanics exist, presentation does not. Lability/"Land & lability" in the sketch has no core analogue; decide whether it is rules (core) or skin (renderer) before writing it.
+
+| Rooms and exits
+| Mill garden, sheepfold, far bank, town as separate scenes; sub-stories loaded in an iframe via `srcdoc`.
+| core `Room`/`Exit`/`Position` with topology validation; renderer `room.rs`, `camera.rs` tested; door visuals and scene replacement listed as remaining.
+| Structure ready, content absent (one room, no exits in loaded spec). The iframe sub-story is a sketch-only trick; its repo form is rooms + exits.
+
+| Save and resume
+| localStorage autosave at checkpoints, manual save, session flags; resume on a shared device is an open seam.
+| zone-a `save.rs`: one TOML beside the executable, native-only (`std::fs`, `current_exe`).
+| ADR-0005 (fail-forward) allows resume on one timeline and forbids player quick-load/undo. The sketch obeys this in play. For wasm a storage backend trait is needed (CODE-5).
+
+| Reviewer / checkpoint mode
+| Jump to any of 11 checkpoints, playtest log, mark-this-spot notes. Hidden in v1.7 unless `?review`.
+| None; per-segment checkpoints are listed as remaining work.
+| ADR-0005 permits developer replay from seed + input log but it must never surface to players. The sketch's gate (`?review`) is the right shape; in the repo it should be a cargo feature or env var, never a UI toggle. Replay-by-seed also makes `tests/determinism.rs` real instead of `assert!(true)`.
+
+| Kenneth's encores
+| Replayable performance scenes; clip export.
+| Zero hits for Kenneth, encore, or any dog entity in data. Design docs 06/07/21 mention dogs answering each girl.
+| Cadastre: Kenneth is a parameter ("magical animal necessary to see whole"; not a player, pet, tool or fourth quad). Replay of a *performance* is a cadastre-level question against ADR-0005; it is a story-time replay, not a state rewind, so it is probably allowed but an ADR note should say so. Data first: a `[[animals]]` entry with a new `Nature` is the smallest step.
+
+| Atlas / relief map
+| 2160×1215 canvas, painted relief (3.1 MB WebP), Natural Earth lines, Terrarium bands, layers, tracing paper, news and local-effects layers, Rift extent slider.
+| None. "Chapter Map" panel is three text cards; `geography.adoc` is a stub. Danube and Black Sea are not named in docs.
+| Largest gap and the least urgent for Zone A. Needs an ADR (map is a new L1 artefact: data + a large asset). Cadastre fixes the Chronicle I frame as Danube, Rhodope, Carpathians, Belarus excluded. Assets tree is empty: a licence/provenance note for Natural Earth and Terrarium belongs in `docs/legal` before any asset lands.
+
+| i18n (5 languages, ~3,250 strings)
+| Runtime dictionary + DOM/canvas text walker; `?lang=`; Belarusian as cadastre language with a deliberate "bad translation" rule.
+| None. English hard-coded in Rust and TOML; no locale fields in `Beat`.
+| Needs ADR-0011. Smallest correct shape: `text` on `Beat` becomes a key, and a `locales/<lang>.toml` table per language; core stays locale-blind, renderer resolves. The Belarusian patterned-departure rule is content policy and belongs in the cadastre, not code. Font: PT Serif covers Cyrillic including ў and ґ; *not verified* for every glyph used.
+
+| Journal / recollections
+| Per-girl journal, "told/heard/saw" entries, recollection dialog (Y), compare notes.
+| `progression/memory.rs` stub; World Book is four static cards; `Session.revealed` is the only memory.
+| Depends on the core event log above. The sketch's `recollect.knows(id,key)` is a good target API: `World::knows(character, fact)`.
+
+| Advent board
+| 24 stickers, time-gated.
+| Zero hits.
+| Seasonal skin. Out of scope for Zone A; keep in sketch only unless the owner rules otherwise.
+
+| Care / accessibility
+| Subtitles, less motion, screen guide, keyboard map, ARIA labels, care dialog ("Pause and understand this moment").
+| Settings panel toggles exist but drive nothing and are not persisted (CODE-4). `slavia-config/defaults/accessibility.toml` keys exist.
+| Contractile *Adjust* (inclusive design) says this is core, not polish. Wire CODE-4 before new features: it is also the cheapest win on the list.
+
+| Audio
+| Procedural humming, bees, bell, giggles synthesised in WebAudio; captions as visual equivalent.
+| No audio code; `assets/audio` empty.
+| Bevy audio is straightforward; the synthesis cannot be ported literally. Decide: baked samples (asset licence) or Rust DSP (same approach as the sketch). Captions must ship with the sound, not after.
+
+| Distribution
+| One HTML file, works offline, strict CSP, no network.
+| Native only; `wasm32-unknown-unknown` claimed for core but *not verified*; no trunk or wasm-bindgen; Pages workflow disabled (CI-9).
+| For the sketch to stop being the only shareable thing, a wasm build of zone-a is the step. Blocked by the Bevy compile errors.
+|===
+
+== 2. Suggested order (smallest sound increments)
+
+Each step ends green under `just test && just quality` and is wired, not
+merely present (rules 3, 8).
+
+. *Hole*: fix the 46 Bevy 0.17 errors; run `cargo fmt`; replace the six
+  `assert!(true)` tests with `#[ignore = "reason"]` so clippy passes without
+  faking coverage. Reconcile STATE / ROADMAP / ECOSYSTEM on Bevy.
+. *Wire CODE-4*: settings toggles persist and act (motion, contrast, captions).
+. *Event log in core*: `World` records ordered events; `tests/determinism.rs`
+  asserts same seed + same inputs gives the same log. This is the foundation
+  for journal, replay-by-seed, and ESM wiring (CODE-3).
+. *SGS content*: the sketch's Zone A encounters as data (bees, weaver, keeper,
+  magpies, sleeping dog). Add a bestiary entry per animal with `Nature`.
+. *ADR-0011 i18n*: key-based text in SGS, per-language tables; Ukrainian and
+  Bulgarian first (the two girls), Belarusian under cadastre rules.
+. *Journal* on top of the event log; World Book becomes data-driven.
+. *Developer checkpoints* behind a cargo feature, never in player UI (ADR-0005).
+. *wasm build* of zone-a; then the Bevy build, not the sketch, is the demo.
+. *Atlas ADR* and asset provenance; only then the map.
+
+Options at each fork, rated as asked (elegant/correct first, then dependable):
+
+* Event log: (a) *elegant* — a typed `Event` enum appended by every `World`
+  mutator, replay by folding; (b) *dependable* — a plain `Vec<String>` log
+  now, typed later. Take (a); the enum doubles as the proof surface for
+  PLASMA/Creusot (ADR-0009).
+* i18n: (a) *elegant* — Fluent-style keys with ICU plurals; (b) *dependable*
+  — flat TOML tables keyed by English source string, exactly what the sketch
+  does and already has 3,250 entries to seed from. Take (b) first; it can be
+  mechanically lifted out of the sketch's dictionary, and (a) can follow.
+* Checkpoints: (a) replay-by-seed from the event log; (b) serialised snapshots.
+  Only (a) is ADR-0005-clean.
+
+== 3. Things that live beyond this repo (for the estate list)
+
+* An estate i18n convention (key format, locale file layout, RTL not needed
+  but Cyrillic yes) belongs in `hyperpolymath/standards`, not here.
+* Map asset provenance (Natural Earth public domain; Mapzen Terrarium
+  CC-BY/ODbL mix) is a legal note the estate should keep once, with the
+  `docs/legal` here pointing at it.
+* The gv-clade-index registration of this clade is still open (STATE).
+* Playwright-based verification of HTML artefacts is useful but Node is
+  estate-denied; if a web-sketch check is wanted in CI, the estate needs a
+  ruling (a Deno/Bun or Rust-driven headless Chromium would keep the policy).
+* The cadastre (`lore-cadastre.llm.json`) is the authority for parameters vs
+  proposals; it is not in this repo. Decide where it lives and whether the
+  `instruction_to_llm` becomes an `.machine_readable` directive here.
+
+== 4. What this scaffold does not decide
+
+Co-op vs switch-only (STATE: high severity, canon contradicts itself); Zone B
+rulings (issue 63); whether the ESM is wired to a scene (ADR-0004); the
+cadastre's open questions (lonely r's animal kind, N A's heritage wording,
+middle-name order, Moldovans). The sketch takes positions on some of these
+by enacting them; that is allowed for a preview and settles nothing.
