@@ -30,6 +30,13 @@ compiling is a hole, and it comes before any feature below. The golden path
 `just test && just quality` does not hold today because of fmt and clippy,
 even though the headless tests are green.
 
+*Update, later on 2026-12-25*: step 1 below landed. The 46 Bevy errors are
+fixed, `cargo fmt` applied, the six `assert!(true)` tests are `#[ignore]`d
+with reasons, and STATE / ROADMAP / engine README now agree. The binary
+links and, under Xvfb with Mesa, draws and animates the opening scene for 30
+seconds without a panic. Not verified: menu text (none appeared within 22
+seconds on the virtual display; not investigated), and any real GPU run.
+
 == 1. Feature map
 
 Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
