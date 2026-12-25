@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Hive reference observations
+
+`bees.psv` records observations from a private Christmas v1.5 browser run.
+Use the committed trace for routine checks. The game file stays outside the
+repositories. No browser, Node dependencies or Elixir are required to read
+the trace or compare it with `cmp`.
+
+== Reading the observations
+
+The first two columns identify each observation in order. The next two
+give the source of each girl's memory. The last four flags concern Donna.
+They distinguish knowing the bees follow, retaining a sound, actually
+visiting the hive and hearing about the hive. A sound alone does not give
+Donna the first fact. Inspecting either journal or walking back together
+must leave the evidence alone. Telling her adds reported knowledge and
+preserves any sound she heard. A nearby witness has her own evidence.
+
+== Optional independent checks
+
+Run from this directory with an actual trace produced by the simulation.
+The Elixir script checks shape and order, then identifies the first differing
+step and column. It takes the first file as the reference. It does not
+derive gameplay rules. Traces use UTF-8, one LF per line, unique case and
+step pairs, nonempty fields and no quoting.
+
+[source,sh]
+----
+cmp bees.psv actual.psv
+elixir compare.exs bees.psv actual.psv
+----
+
+To regenerate observations, supply a trusted local HTML file and a new
+output path outside the repository. Use Node, a locally available
+`playwright-core` and installed Edge. Set `SLAVIA_PLAYWRIGHT` to a local
+module path or `SLAVIA_BROWSER_CHANNEL` to a different installed Chromium
+channel if needed.
+
+[source,sh]
+----
+node capture.cjs "$PRIVATE_BUILD" "$NEW_TRACE"
+elixir compare.exs bees.psv "$NEW_TRACE"
+----
+
+The probe sets initial positions and prerequisites directly and advances
+simulation ticks explicitly. The action, inspection and conversation use
+keyboard and button input. Each distance starts in a fresh offline browser
+context. Only the reload within a case carries its save forwards. A network
+attempt or browser error fails the capture. The script refuses to overwrite
+an existing output. Review any mismatch before updating the reference.
