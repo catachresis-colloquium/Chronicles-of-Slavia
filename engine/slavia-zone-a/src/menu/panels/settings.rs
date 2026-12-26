@@ -7,6 +7,7 @@
 //! caption bar for captions), and the state survives restarts via
 //! `prefs`.
 
+use crate::locale::Locale;
 use crate::menu::a11y::BaseBackground;
 use crate::menu::fonts::MenuFont;
 use crate::menu::nav::UiSettings;
@@ -23,6 +24,12 @@ pub enum Setting {
 
 #[derive(Component)]
 pub struct SettingToggle(pub Setting);
+
+/// The language button: each press moves to the next shipped language
+/// (ADR-0011). The whole menu is respawned in the new words by
+/// `menu::MenuPlugin`, so this button repaints itself for free.
+#[derive(Component)]
+pub struct LanguageButton;
 
 fn is_on(s: &UiSettings, which: Setting) -> bool {
     match which {
@@ -84,21 +91,96 @@ fn row(
     });
 }
 
-pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, settings: &UiSettings) {
-    super::heading(p, font, "Settings & Accessibility");
-    super::body(
+pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale, settings: &UiSettings) {
+    super::heading(p, font, &loc.text("nav.settings.title"));
+    super::body(p, font, &loc.text("settings.intro"));
+    row(
         p,
         font,
-        "Saved on this device. Reduced motion calms the mist, fireflies, \
-         Rift pulse and walking bounce; it never slows the girls. High \
-         contrast renders text in pure white or black on solid panels. \
-         Large text enlarges every line by a third. Captions show the \
-         path's words and progress on screen while you walk.",
+        settings,
+        Setting::ReducedMotion,
+        &loc.text("settings.reduced-motion"),
     );
-    row(p, font, settings, Setting::ReducedMotion, "Reduced motion");
-    row(p, font, settings, Setting::HighContrast, "High contrast");
-    row(p, font, settings, Setting::LargeText, "Large text");
-    row(p, font, settings, Setting::Captions, "Captions");
+    row(
+        p,
+        font,
+        settings,
+        Setting::HighContrast,
+        &loc.text("settings.high-contrast"),
+    );
+    row(
+        p,
+        font,
+        settings,
+        Setting::LargeText,
+        &loc.text("settings.large-text"),
+    );
+    row(
+        p,
+        font,
+        settings,
+        Setting::Captions,
+        &loc.text("settings.captions"),
+    );
+    language_row(p, font, loc);
+}
+
+/// "Language" and a button carrying the current language's own name.
+fn language_row(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale) {
+    p.spawn(Node {
+        flex_direction: FlexDirection::Row,
+        align_items: AlignItems::Center,
+        column_gap: Val::Px(10.0),
+        margin: UiRect::top(Val::Px(14.0)),
+        ..default()
+    })
+    .with_children(|row| {
+        row.spawn((
+            Text::new(loc.text("settings.language")),
+            TextFont {
+                font: font.regular.clone(),
+                font_size: 14.0,
+                ..default()
+            },
+            TextColor(theme::ink()),
+        ));
+        row.spawn((
+            Button,
+            LanguageButton,
+            Node {
+                padding: UiRect::axes(Val::Px(12.0), Val::Px(4.0)),
+                border: UiRect::all(Val::Px(1.0)),
+                ..default()
+            },
+            BorderColor::all(theme::gold()),
+            BackgroundColor(Color::NONE),
+        ))
+        .with_children(|b| {
+            b.spawn((
+                Text::new(loc.name().to_string()),
+                TextFont {
+                    font: font.bold.clone(),
+                    font_size: 14.0,
+                    ..default()
+                },
+                TextColor(theme::gold()),
+            ));
+        });
+    });
+}
+
+/// Moves the settings to the next language; `menu::apply_language` and the
+/// shell respawn do the rest.
+pub fn language_click(
+    q: Query<&Interaction, (Changed<Interaction>, With<LanguageButton>)>,
+    mut settings: ResMut<UiSettings>,
+) {
+    for interaction in &q {
+        if *interaction == Interaction::Pressed {
+            let next = settings.language.next();
+            settings.language = next;
+        }
+    }
 }
 
 /// Flips the backing `UiSettings` bool and repaints the toggle pill.

@@ -10,6 +10,7 @@
 //! the save because preferences belong to the player, not to the chronicle:
 //! starting a new chronicle must not reset them.
 
+use crate::locale::Lang;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::{fs, io};
@@ -21,6 +22,9 @@ pub struct Prefs {
     pub high_contrast: bool,
     pub large_text: bool,
     pub captions: bool,
+    /// The interface language (ADR-0011). A tag this build does not ship
+    /// reads as English rather than discarding the rest of the file.
+    pub language: Lang,
 }
 
 /// Motion factor under reduced motion. Decorative animation (mist, fireflies,
@@ -101,8 +105,10 @@ mod tests {
             high_contrast: false,
             large_text: true,
             captions: true,
+            language: Lang::Uk,
         };
         let text = toml::to_string(&p).unwrap();
+        assert!(text.contains("language = \"uk\""), "{text}");
         let back: Prefs = toml::from_str(&text).unwrap();
         assert_eq!(p, back);
     }

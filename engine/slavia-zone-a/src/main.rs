@@ -17,6 +17,9 @@ mod save;
 // Player preferences (accessibility toggles) — engine-agnostic for the same
 // reason, and tested headless.
 mod prefs;
+// Player-facing text by key (ADR-0011) — engine-agnostic, so the headless
+// build proves every language's table is complete and in the font.
+mod locale;
 
 #[cfg(feature = "render")]
 mod menu;

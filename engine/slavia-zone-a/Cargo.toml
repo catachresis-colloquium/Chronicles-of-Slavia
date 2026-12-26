@@ -46,3 +46,6 @@ bevy = { version = "0.17", default-features = false, features = [
     "x11",
     "multi_threaded",
 ], optional = true }
+
+[dev-dependencies]
+ttf-parser = "0.21"

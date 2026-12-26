@@ -7,6 +7,7 @@
 //! mock-up's misleading "Reflective"/"Exploratory" labels.
 
 use super::{body, card, heading};
+use crate::locale::Locale;
 use crate::menu::fonts::MenuFont;
 use crate::menu::theme;
 use bevy::prelude::*;
@@ -16,16 +17,16 @@ use bevy::prelude::*;
 #[derive(Component)]
 pub struct BeginChronicleButton;
 
-pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont) {
-    heading(p, font, "Begin a New Chronicle");
+pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale) {
+    heading(p, font, &loc.text("nav.new.title"));
     card(
         p,
         font,
-        "Story Chronicle",
-        "The authored journey of Anya, Donna and the first tear.",
+        &loc.text("new.story.title"),
+        &loc.text("new.story.desc"),
     );
-    card(p, font, "Memory Walk - Not implemented", "");
-    card(p, font, "Living World Study - Not implemented", "");
+    card(p, font, &loc.text("new.memory-walk"), "");
+    card(p, font, &loc.text("new.living-world"), "");
 
     p.spawn((
         Button,
@@ -41,7 +42,7 @@ pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont) {
     ))
     .with_children(|b| {
         b.spawn((
-            Text::new("Begin New Chronicle"),
+            Text::new(loc.text("new.begin")),
             TextFont {
                 font: font.bold.clone(),
                 font_size: 15.0,
@@ -51,9 +52,5 @@ pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont) {
         ));
     });
 
-    body(
-        p,
-        font,
-        "Zone A: Border Path. Shrine, birds, unstable bridge.",
-    );
+    body(p, font, &loc.text("new.where"));
 }

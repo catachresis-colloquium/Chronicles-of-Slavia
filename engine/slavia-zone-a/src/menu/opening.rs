@@ -5,7 +5,7 @@
 //! / Enter the Chronicle". Ported from the mock-up's `#opening` section.
 
 use crate::menu::fonts::MenuFont;
-use crate::menu::theme;
+use crate::menu::{theme, UiLocale};
 use crate::state::AppState;
 use bevy::prelude::*;
 
@@ -15,7 +15,7 @@ pub struct OpeningRoot;
 #[derive(Component)]
 pub(super) struct EnterButton;
 
-pub fn spawn_opening(mut commands: Commands, font: Res<MenuFont>) {
+pub fn spawn_opening(mut commands: Commands, font: Res<MenuFont>, loc: Res<UiLocale>) {
     let regular = font.regular.clone();
     commands
         .spawn((
@@ -36,7 +36,7 @@ pub fn spawn_opening(mut commands: Commands, font: Res<MenuFont>) {
         ))
         .with_children(|p| {
             p.spawn((
-                Text::new("Invisible Door presents"),
+                Text::new(loc.text("opening.presents")),
                 TextFont {
                     font: regular.clone(),
                     font_size: 14.0,
@@ -45,7 +45,7 @@ pub fn spawn_opening(mut commands: Commands, font: Res<MenuFont>) {
                 TextColor(theme::muted()),
             ));
             p.spawn((
-                Text::new("Chronicles of Slavia"),
+                Text::new(loc.text("app.title")),
                 TextFont {
                     font: font.bold.clone(),
                     font_size: 48.0,
@@ -54,7 +54,7 @@ pub fn spawn_opening(mut commands: Commands, font: Res<MenuFont>) {
                 TextColor(theme::ink()),
             ));
             p.spawn((
-                Text::new("\"What do you become when the world breaks?\""),
+                Text::new(loc.text("opening.motto")),
                 TextFont {
                     font: regular.clone(),
                     font_size: 16.0,
@@ -76,7 +76,7 @@ pub fn spawn_opening(mut commands: Commands, font: Res<MenuFont>) {
             ))
             .with_children(|b| {
                 b.spawn((
-                    Text::new("Enter the Chronicle"),
+                    Text::new(loc.text("opening.enter")),
                     TextFont {
                         font: regular.clone(),
                         font_size: 16.0,

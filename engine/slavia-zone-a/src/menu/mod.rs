@@ -24,11 +24,60 @@ mod panels;
 mod shell;
 pub mod theme;
 
+use crate::locale::{Lang, Locale};
 use crate::save::SaveData;
 use crate::state::AppState;
 use bevy::prelude::*;
 pub use heroine::BondFocus;
 use nav::{CurrentPanel, UiSettings};
+
+/// The live table of player-facing text (ADR-0011), for the language in
+/// [`UiSettings`]. Replaced by [`apply_language`] when that changes; every
+/// spawn site reads its words from here.
+#[derive(Resource, Clone)]
+pub struct UiLocale(pub Locale);
+
+impl std::ops::Deref for UiLocale {
+    type Target = Locale;
+    fn deref(&self) -> &Locale {
+        &self.0
+    }
+}
+
+fn load_locale(lang: Lang) -> Locale {
+    Locale::load(lang).unwrap_or_else(|e| {
+        eprintln!("(locale {}: {e}; falling back to English)", lang.tag());
+        Locale::source()
+    })
+}
+
+/// Raised by [`apply_language`] when the table is swapped, consumed by the
+/// shell respawn. A flag rather than `resource_changed::<UiLocale>`, which
+/// also reads as "changed" the first time a system sees the resource and
+/// would tear the freshly spawned shell down on entering the menu.
+#[derive(Resource, Default)]
+struct RebuildShell(bool);
+
+/// Swaps the table when the chosen language changes. Only a real change
+/// touches the resource, so nothing rebuilds on an unrelated toggle.
+fn apply_language(
+    settings: Res<UiSettings>,
+    mut locale: ResMut<UiLocale>,
+    mut rebuild: ResMut<RebuildShell>,
+) {
+    if settings.language != locale.lang() {
+        locale.0 = load_locale(settings.language);
+        rebuild.0 = true;
+    }
+}
+
+fn shell_needs_rebuild(flag: Res<RebuildShell>) -> bool {
+    flag.0
+}
+
+fn shell_rebuilt(mut flag: ResMut<RebuildShell>) {
+    flag.0 = false;
+}
 
 /// The last save on disk, read once at startup and refreshed by
 /// `render::teardown` every time gameplay is left. `None` means no save
@@ -56,11 +105,14 @@ impl Plugin for MenuPlugin {
             let assets = app.world().resource::<AssetServer>();
             fonts::load(assets)
         };
+        let prefs = crate::prefs::read();
         app.insert_resource(font)
             .insert_resource(SaveSlot(crate::save::read()))
             .init_resource::<LaunchMode>()
             .init_resource::<CurrentPanel>()
-            .insert_resource(UiSettings(crate::prefs::read()))
+            .insert_resource(UiLocale(load_locale(prefs.language)))
+            .init_resource::<RebuildShell>()
+            .insert_resource(UiSettings(prefs))
             .init_resource::<BondFocus>()
             .add_systems(
                 OnEnter(AppState::Opening),
@@ -94,11 +146,21 @@ impl Plugin for MenuPlugin {
                     nav::keyboard_shortcuts,
                     panels::dispatch,
                     panels::settings::toggle_click,
+                    panels::settings::language_click,
                     panels::begin_chronicle,
                     panels::continue_chronicle,
                 )
                     .chain()
                     .run_if(in_state(AppState::MenuShell)),
+            )
+            // A new language means new words everywhere: the shell is
+            // respawned (which also re-fills the current panel) in the
+            // frame after the table was swapped.
+            .add_systems(
+                Update,
+                (shell::despawn_shell, shell::spawn_shell, shell_rebuilt)
+                    .chain()
+                    .run_if(in_state(AppState::MenuShell).and(shell_needs_rebuild)),
             )
             .add_systems(
                 Update,
@@ -117,6 +179,7 @@ impl Plugin for MenuPlugin {
             .add_systems(
                 Update,
                 (
+                    apply_language.run_if(resource_changed::<UiSettings>),
                     a11y::apply_text,
                     a11y::apply_backgrounds,
                     a11y::persist.run_if(resource_changed::<UiSettings>),

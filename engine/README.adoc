@@ -58,7 +58,12 @@ Opens a window (needs a display — under WSL2 this is WSLg). The game starts on
 title card, then the menu shell; "Begin" enters play, and "Continue" resumes a
 saved run. Settings & Accessibility toggles (reduced motion, high contrast, large
 text, captions) take effect at once and persist in
-`chronicles-of-slavia-settings.toml` beside the save file. Run via `cargo run`
+`chronicles-of-slavia-settings.toml` beside the save file, as does the Language
+row (English, Українська, Български; ADR-0011). Every player-facing string is a
+key in `slavia-zone-a/locales/<tag>.toml`; the Ukrainian and Bulgarian tables
+are machine-assisted drafts marked as such on screen until a translator has
+reviewed them. `cargo test` proves each table complete against the English one
+and every character present in the bundled PT Serif. Run via `cargo run`
 (or set `BEVY_ASSET_ROOT` to `slavia-zone-a/`) so the bundled fonts are found;
 started bare from `target/debug` the binary draws the scene with no text.
 Controls also print to the terminal:

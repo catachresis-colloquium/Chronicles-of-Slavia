@@ -14,10 +14,11 @@ mod new_chronicle;
 pub mod settings;
 mod world_book;
 
+use crate::locale::Locale;
 use crate::menu::fonts::MenuFont;
 use crate::menu::nav::{CurrentPanel, MenuView, UiSettings};
 use crate::menu::shell::ContextPanelRoot;
-use crate::menu::{theme, LaunchMode, SaveSlot};
+use crate::menu::{theme, LaunchMode, SaveSlot, UiLocale};
 use crate::state::AppState;
 use bevy::prelude::*;
 
@@ -82,12 +83,14 @@ pub fn card(p: &mut ChildSpawnerCommands, font: &MenuFont, label: &str, desc: &s
     });
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn dispatch(
     mut commands: Commands,
     current: Res<CurrentPanel>,
     settings: Res<UiSettings>,
     save_slot: Res<SaveSlot>,
     font: Res<MenuFont>,
+    loc: Res<UiLocale>,
     root: Query<Entity, With<ContextPanelRoot>>,
     children: Query<&Children>,
 ) {
@@ -105,15 +108,16 @@ pub fn dispatch(
     let view = current.0;
     let settings = *settings;
     let font = font.clone();
+    let loc: &Locale = &loc;
     commands.entity(root_entity).with_children(|p| match view {
-        MenuView::Continue => continue_chronicle::build(p, &font, save_slot.0.as_ref()),
-        MenuView::NewChronicle => new_chronicle::build(p, &font),
-        MenuView::Chapters => chapters::build(p, &font),
-        MenuView::WorldBook => world_book::build(p, &font, save_slot.0.as_ref()),
-        MenuView::Bond => bond::build(p, &font),
-        MenuView::Ums => ums_panel(p, &font),
-        MenuView::Settings => settings::build(p, &font, &settings),
-        MenuView::Credits => credits::build(p, &font),
+        MenuView::Continue => continue_chronicle::build(p, &font, loc, save_slot.0.as_ref()),
+        MenuView::NewChronicle => new_chronicle::build(p, &font, loc),
+        MenuView::Chapters => chapters::build(p, &font, loc),
+        MenuView::WorldBook => world_book::build(p, &font, loc, save_slot.0.as_ref()),
+        MenuView::Bond => bond::build(p, &font, loc),
+        MenuView::Ums => ums_panel(p, &font, loc),
+        MenuView::Settings => settings::build(p, &font, loc, &settings),
+        MenuView::Credits => credits::build(p, &font, loc),
     });
 }
 
@@ -121,16 +125,9 @@ pub fn dispatch(
 /// that a real implementation "must not move Slavia-specific ontology into
 /// Universal Modding Studio Core" — UMS is a separate external platform
 /// (`ECOSYSTEM.a2ml` lists it as a prospective-consumer), not integrated here.
-fn ums_panel(p: &mut ChildSpawnerCommands, font: &MenuFont) {
-    heading(p, font, "Universal Modding Studio");
-    body(
-        p,
-        font,
-        "Chronicles of Slavia is authored as a profile within the separate \
-         Universal Modding Studio platform. That authoring surface isn't part \
-         of this build - this panel is a placeholder for the portal, not the \
-         portal itself.",
-    );
+fn ums_panel(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale) {
+    heading(p, font, &loc.text("nav.ums.title"));
+    body(p, font, &loc.text("ums.intro"));
 }
 
 /// "Begin New Chronicle" -> [`AppState::Playing`] with a fresh

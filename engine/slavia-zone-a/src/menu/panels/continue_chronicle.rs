@@ -9,7 +9,9 @@
 //! below is a defensive fallback, not a normally-reachable path.
 
 use super::{body, heading};
+use crate::locale::Locale;
 use crate::menu::fonts::MenuFont;
+use crate::menu::shell::summary;
 use crate::menu::theme;
 use crate::save::SaveData;
 use bevy::prelude::*;
@@ -18,17 +20,13 @@ use bevy::prelude::*;
 #[derive(Component)]
 pub struct ContinueButton;
 
-pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, save: Option<&SaveData>) {
-    heading(p, font, "Continue the Chronicle");
+pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale, save: Option<&SaveData>) {
+    heading(p, font, &loc.text("nav.continue.title"));
     let Some(data) = save else {
-        body(
-            p,
-            font,
-            "No saved chronicle yet. Saving isn't built - begin a new one below.",
-        );
+        body(p, font, &loc.text("continue.none"));
         return;
     };
-    body(p, font, &data.summary);
+    body(p, font, &summary(data, loc));
     p.spawn((
         Button,
         ContinueButton,
@@ -43,7 +41,7 @@ pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, save: Option<&SaveDa
     ))
     .with_children(|b| {
         b.spawn((
-            Text::new("Resume"),
+            Text::new(loc.text("continue.resume")),
             TextFont {
                 font: font.bold.clone(),
                 font_size: 15.0,

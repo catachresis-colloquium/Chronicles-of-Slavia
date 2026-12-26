@@ -1,0 +1,115 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= ADR-0011: Player-facing text by stable key, one locale table per language
+:status: accepted
+:date: 2026-12-26
+
+== Context
+
+The Christmas sketch (`prototype/christmas/Slavia-Christmas-v1.7.html`)
+ships five languages (en-GB, uk, bg, be, ru) through a runtime dictionary
+keyed by the English source string, with 3,252 entries, and a DOM walker
+that swaps text in place. The engine, before this decision, had English
+hard-coded in Rust and in the SGS: about 156 player-facing strings across
+the opening, the menu shell, seven panels, the World Book's journal
+sentences, the play caption, the animal mood words and the Zzz manpu.
+
+Measured before deciding: of those ~156 engine strings, exactly three
+occur as keys in the sketch's dictionary ("Anya", "Donna",
+"Chronicles of Slavia"). The sketch's prose and the engine's prose are
+different texts, so the dictionary cannot be lifted mechanically; it is a
+reference for a translator, not a seed. That finding retired the
+scaffold's "dependable" option (tables keyed by English source string):
+with nothing to seed from, a source-string key only adds its known cost,
+that editing the English orphans every translation.
+
+Constraints that bind:
+
+* ADR-0002: the rules core is locale-blind. `slavia-core` must not learn
+  what language the player reads.
+* ADR-0006: the SGS is the authoring schema. Beat titles and text and the
+  girls' names are content, authored there in English.
+* Doctrine 4: a neural draft is not a translation. Anything an LLM wrote
+  must say so until a person has reviewed it.
+* The estate denies Node, so no JavaScript i18n tooling; the table format
+  must be one the engine already parses (TOML).
+
+== Decision
+
+. *Every player-facing string has a stable key.* Interface chrome is
+  authored in `engine/slavia-zone-a/locales/en-GB.toml` under `[strings]`
+  (126 keys: `app.*`, `opening.*`, `shell.*`, `nav.<view>.{title,sub}`,
+  panel keys, `journal.*`, `play.*`, `animal.<id>.<mood>`). Keys name the
+  place and the meaning, never the English words.
+. *Content keys are derived from SGS ids*, not authored twice:
+  `character.<id>.name`, `beat.<id>.title`, `beat.<id>.text`. The source
+  table gets them from the spec at load; every other language's table
+  carries them explicitly. The SGS stays English and unchanged.
+. *One TOML table per language*, `locales/<tag>.toml`, with
+  `[meta] tag, name, status` where `status` is `source`, `provisional` or
+  `reviewed`. Tables are compiled in (`include_str!`); the player's
+  choice is `language = "<tag>"` in the settings file, a tag this build
+  does not ship reading as the source language rather than failing the
+  file.
+. *Lookup falls back visibly*: own table, then the source, then the key
+  in brackets. A hole is seen on screen, never silently English.
+. *Plurals follow CLDR categories* (`one`, `few`, `many`) chosen per
+  language in code and written per key in the tables
+  (`journal.again.{one,few,many}`); placeholders are `{name}` and are
+  filled by the renderer.
+. *A provisional table says so on screen*: while a `provisional` language
+  is active the shell's subtitle carries `locale.draft` ("Чернетка
+  перекладу", "Чернова на превода"). Ukrainian and Bulgarian ship in that
+  state: machine-assisted drafts flagged for a translator, with the
+  dictionary of the sketch as the translator's reference, never claimed
+  exact.
+. *The core is untouched.* The whole of this lives in `slavia-zone-a`:
+  `locale.rs`, a `Lang` on `Prefs`, a `UiLocale` resource, a Language
+  row in Settings, and every spawn site reading words by key.
+. *Tests are the gate*, headless: every shipped table parses and names
+  itself; its key set equals the source key set exactly (no missing, no
+  stale); every SGS animal has its caption and journal words in every
+  language; plural rules match CLDR for en, bg and uk; and, parsing the
+  font with `ttf-parser`, every non-whitespace character of every string
+  in every table has a glyph in PT Serif Regular and Bold. That last test
+  found one hole in the first Bulgarian draft (U+045D, ѝ) and the draft
+  was reworded; "PT Serif covers Cyrillic" was true in general and false
+  for that glyph.
+
+Not decided here, deliberately:
+
+* Belarusian and Russian. The sketch's Belarusian "patterned departure"
+  rule is cadastre content policy, not code; a `be.toml` can follow the
+  same shape once that policy is written. Neither table ships now (DEBT
+  CODE-10).
+* Fluent/ICU message syntax. The key-plus-CLDR-category shape is the
+  subset the game needs today; a Fluent loader could replace `fill` and
+  `count` behind the same keys without touching a call site.
+* The developer console (`println!` controls and hints) stays English.
+
+== Consequences
+
+Positive:
+
+* Editing an English line changes one table entry and orphans nothing.
+* A translator works in one TOML file per language and the test tells
+  them exactly which keys are missing or stale.
+* The save file stores ids, so a chronicle saved in one language resumes
+  correctly in another ("Донна, біля місця «Стежка хребтом»" is built
+  from `character.donna.name` and `beat.ridge-path.title`, not from the
+  English summary the save also keeps).
+* Glyph coverage is proven per string, per weight, at `cargo test`.
+
+Negative:
+
+* Cyrillic runs about a fifth longer; the nav column and the panel cards
+  wrap more, and the Begin button moves down with them. Nothing clips,
+  but the layout was tuned for English.
+* Two draft tables in the repository that are not yet translations. The
+  marker is the mitigation; review is the fix.
+
+Neutral:
+
+* An estate convention (key format, `locales/<tag>.toml`, `status`
+  states, the glyph test) belongs in `hyperpolymath/standards`; this ADR
+  is the first instance, not the convention.

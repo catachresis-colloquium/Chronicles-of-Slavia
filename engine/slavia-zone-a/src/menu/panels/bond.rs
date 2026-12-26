@@ -7,29 +7,23 @@
 //! gameplay already demonstrates the grammar; text only here.
 
 use super::{body, card, heading};
+use crate::locale::Locale;
 use crate::menu::fonts::MenuFont;
 use bevy::prelude::*;
 
-pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont) {
-    heading(p, font, "Anya & Donna");
-    body(
+pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale) {
+    heading(p, font, &loc.text("nav.bond.title"));
+    body(p, font, &loc.text("bond.intro"));
+    card(
         p,
         font,
-        "Two lands, one heart - each girl can only do her own half of the \
-         world's grammar. Neither can do the other's act.",
+        &loc.text("bond.anya.title"),
+        &loc.text("bond.anya.desc"),
     );
     card(
         p,
         font,
-        "Anya - chaos, movement, courage, quickening",
-        "\"It saw her chaos. It needed her chaos.\" She stirs the world; her \
-         chaos is not destructive, it is transformative.",
-    );
-    card(
-        p,
-        font,
-        "Donna - order, care, structure, settling",
-        "\"It saw her order. It needed her order.\" She settles the world; her \
-         order is not rigid, it is protective.",
+        &loc.text("bond.donna.title"),
+        &loc.text("bond.donna.desc"),
     );
 }

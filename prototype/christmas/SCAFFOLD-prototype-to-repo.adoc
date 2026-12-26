@@ -88,8 +88,8 @@ Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
 
 | i18n (5 languages, ~3,250 strings)
 | Runtime dictionary + DOM/canvas text walker; `?lang=`; Belarusian as cadastre language with a deliberate "bad translation" rule.
-| None. English hard-coded in Rust and TOML; no locale fields in `Beat`.
-| Needs ADR-0011. Smallest correct shape: `text` on `Beat` becomes a key, and a `locales/<lang>.toml` table per language; core stays locale-blind, renderer resolves. The Belarusian patterned-departure rule is content policy and belongs in the cadastre, not code. Font: PT Serif covers Cyrillic including ў and ґ; *not verified* for every glyph used.
+| ADR-0011 (2026-12-26): every string has a stable key; chrome in `locales/en-GB.toml`, content keys derived from SGS ids; `uk.toml` and `bg.toml` ship as marked provisional drafts; Language row in Settings; core untouched.
+| Measured first: only 3 of the engine's ~156 strings occur in the sketch's dictionary, so the tables could not be lifted from it and keys replaced source strings. be/ru not shipped (CODE-10); the Belarusian patterned-departure rule stays cadastre policy. Glyph coverage is now a test (ttf-parser over PT Serif): it caught ѝ missing in the first bg draft.
 
 | Journal / recollections
 | Per-girl journal, "told/heard/saw" entries, recollection dialog (Y), compare notes.
@@ -139,7 +139,9 @@ merely present (rules 3, 8).
   draws each species. Weaver and keeper are people: ruled A3's (CAN-5, 2026-12-26);
   in Zone A the keeper is the crossing and the weaver is Zone B._
 . *ADR-0011 i18n*: key-based text in SGS, per-language tables; Ukrainian and
-  Bulgarian first (the two girls), Belarusian under cadastre rules.
+  Bulgarian first (the two girls), Belarusian under cadastre rules. _Done
+  2026-12-26: stable keys, `locales/{en-GB,uk,bg}.toml`, uk and bg marked
+  provisional on screen until a translator reviews them._
 . *Journal* on top of the event log; World Book becomes data-driven. _Done
   2026-12-25 for the core's facts; the fold lives in `slavia_core::journal`,
   witnessing in zone-a's `Session`._
@@ -157,6 +159,9 @@ Options at each fork, rated as asked (elegant/correct first, then dependable):
   — flat TOML tables keyed by English source string, exactly what the sketch
   does and already has 3,250 entries to seed from. Take (b) first; it can be
   mechanically lifted out of the sketch's dictionary, and (a) can follow.
+  _Overturned by measurement 2026-12-26: 3 of ~156 engine strings are in
+  that dictionary, so (b) had nothing to seed from and only its cost; the
+  shipped shape is stable keys with CLDR plural categories, Fluent-ready._
 * Checkpoints: (a) replay-by-seed from the event log; (b) serialised snapshots.
   Only (a) is ADR-0005-clean.
 

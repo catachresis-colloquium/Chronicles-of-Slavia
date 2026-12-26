@@ -22,9 +22,10 @@
 //! single `Camera2d` is spawned once, for the app's whole lifetime, in
 //! `main.rs` — not here — since both the menu and Zone A render through it.
 
+use crate::locale::Locale;
 use crate::menu::fonts::MenuFont;
 use crate::menu::nav::UiSettings;
-use crate::menu::{LaunchMode, SaveSlot};
+use crate::menu::{LaunchMode, SaveSlot, UiLocale};
 use crate::save;
 use crate::session::{self, Crossing, Mood, Session, Settle};
 use crate::state::AppState;
@@ -221,6 +222,7 @@ fn setup(
     launch: Res<LaunchMode>,
     save_slot: Res<SaveSlot>,
     font: Res<MenuFont>,
+    loc: Res<UiLocale>,
 ) {
     // Caption bar, hidden until `caption` shows it.
     commands.spawn((
@@ -349,7 +351,7 @@ fn setup(
             session::MAGPIE => session::MAGPIE,
             _ => continue,
         };
-        spawn_animal(&mut commands, &font, id, x);
+        spawn_animal(&mut commands, &font, &loc, id, x);
     }
 
     // girls — a paper-doll rig (M2.3): a Girl root (feet-anchor, carries the
@@ -944,40 +946,51 @@ fn announce_progress(mut game: ResMut<Game>) {
 }
 
 /// What the caption bar says: the beat's words, then the progress count.
-fn caption_line(session: &Session) -> String {
+/// Every word comes from the locale by key; the beat's text key is derived
+/// from its id (ADR-0011), and a beat without text shows its title.
+fn caption_line(session: &Session, loc: &Locale) -> String {
     let beat = session.current_beat();
-    let words = beat.text.as_deref().unwrap_or(&beat.title);
+    let words = if beat.text.is_some() {
+        loc.text(&format!("beat.{}.text", beat.id))
+    } else {
+        loc.text(&format!("beat.{}.title", beat.id))
+    };
     let animal = session
         .animal_here()
-        .map(|a| format!(" · {}", animal_words(&a.id, session.mood_of(&a.id))))
+        .map(|a| {
+            loc.fill(
+                "play.caption.animal",
+                &[("words", &animal_words(&a.id, session.mood_of(&a.id), loc))],
+            )
+        })
         .unwrap_or_default();
-    format!(
-        "{} — {}{animal}   ({}/5 understood)",
-        session.active_name(),
-        words,
-        session.beats.count()
+    loc.fill(
+        "play.caption",
+        &[
+            (
+                "who",
+                &loc.text(&format!("character.{}.name", session.active_id())),
+            ),
+            ("words", &words),
+            ("animal", &animal),
+            ("n", &session.beats.count().to_string()),
+            ("of", "5"),
+        ],
     )
 }
 
-/// The caption's words for an animal in each mood: what a girl standing here
-/// would see. Skin only; the moods are the session's.
-fn animal_words(id: &str, m: Mood) -> &'static str {
-    match (id, m) {
-        (session::BEES, Mood::Neutral) => "bees circle the tree",
-        (session::BEES, Mood::Stirred) => "the bees swarm",
-        (session::BEES, Mood::Settled) => "the bees hum low",
-        (session::GROVE_BIRDS, Mood::Neutral) => "birds in the grove",
-        (session::GROVE_BIRDS, Mood::Stirred) => "the birds are up",
-        (session::GROVE_BIRDS, Mood::Settled) => "the birds have settled",
-        (session::SHEEPDOG, Mood::Neutral) => "a sheepdog lies at the fold",
-        (session::SHEEPDOG, Mood::Stirred) => "the sheepdog is up",
-        (session::SHEEPDOG, Mood::Settled) => "the sheepdog sleeps",
-        (session::MAGPIE, Mood::Neutral) => "a magpie on a bare branch",
-        (session::MAGPIE, Mood::Unanswering) => "the magpie did not even turn its head",
-        (_, Mood::Disrupted) => "it has stopped answering",
-        (_, Mood::Unanswering) => "it did not answer",
-        _ => "something lives here",
-    }
+/// The caption's words for the animal here, by its mood — the renderer's
+/// reading of core state, never a cause of it. One key per animal and
+/// mood, so each language can phrase each creature its own way.
+fn animal_words(id: &str, m: Mood, loc: &Locale) -> String {
+    let mood = match m {
+        Mood::Neutral => "neutral",
+        Mood::Stirred => "stirred",
+        Mood::Settled => "settled",
+        Mood::Disrupted => "disrupted",
+        Mood::Unanswering => "unanswering",
+    };
+    loc.text(&format!("animal.{id}.{mood}"))
 }
 
 /// Shows or hides the caption bar with `UiSettings::captions`, and keeps
@@ -986,6 +999,7 @@ fn animal_words(id: &str, m: Mood) -> &'static str {
 fn caption(
     game: Res<Game>,
     settings: Res<UiSettings>,
+    loc: Res<UiLocale>,
     mut bar: Query<(&mut Node, &Children), With<CaptionBar>>,
     mut texts: Query<&mut Text>,
 ) {
@@ -1000,7 +1014,7 @@ fn caption(
     if !settings.captions {
         return;
     }
-    let line = caption_line(&game.session);
+    let line = caption_line(&game.session, &loc);
     for kid in kids.iter() {
         if let Ok(mut text) = texts.get_mut(kid) {
             if text.0 != line {
@@ -1055,7 +1069,7 @@ fn sky(rift: bool) -> Color {
 }
 /// One animal's sprites, by species, at the beat's x. Birds and bees are a
 /// handful of dots; the dog lies low with a Zzz label; the magpie perches.
-fn spawn_animal(commands: &mut Commands, font: &MenuFont, id: &'static str, x: f32) {
+fn spawn_animal(commands: &mut Commands, font: &MenuFont, loc: &Locale, id: &'static str, x: f32) {
     match id {
         session::GROVE_BIRDS => {
             for i in 0..5 {
@@ -1117,7 +1131,7 @@ fn spawn_animal(commands: &mut Commands, font: &MenuFont, id: &'static str, x: f
                         AnimalSprite(id),
                     ));
                     d.spawn((
-                        Text2d::new("Zzz"),
+                        Text2d::new(loc.text("play.manpu.sleep")),
                         TextFont {
                             font: font.bold.clone(),
                             font_size: 18.0,
