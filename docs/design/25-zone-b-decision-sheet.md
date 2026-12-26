@@ -281,6 +281,10 @@ the mapping there.
   simultaneous control, Q2 deserves re-opening.
 - **Q8 constrains Zones C, D, and E** — it is the ruling with the longest
   reach, and the cheapest to make now.
+- **Q3 inherits a scene from the Christmas sketch (CAN-5, ruled 2026-12-26):**
+  the weaver's boat with a lamb in it, knocked against the bridge arch by the
+  current, a rope wound round a wheel. It is a water scene and so Zone B's,
+  not A's; whether it survives depends on which girl Q3 puts on which shore.
 
 ## Scope of this doc
 

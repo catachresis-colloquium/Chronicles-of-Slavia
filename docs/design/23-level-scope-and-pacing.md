@@ -195,6 +195,17 @@ can be built against a genuine target instead of an inherited default:
      from "which girl can act at all" to "which girl gets the better/worse
      outcome, or opens a different path entirely." Not yet a spec, but the
      intended weight of the mechanic, not a cosmetic aside.
+
+     > **RULED 2026-12-26 (owner, CAN-5).** People are A3's. Zone A has no
+     > human NPC and no NPC data shape; the SGS stays `[[characters]]` and
+     > `[[animals]]` until A3 is scoped, and the shape is then decided by an
+     > ADR against the ESM (`20`, ADR-0004), not guessed earlier. The
+     > Christmas sketch's two people are A3's first named NPCs: the
+     > **keeper** (a gate that reads the girls differently) and the
+     > **weaver** (the artefact-giver is a plausible fit). In Zone A as
+     > built, the keeper's gate *is* the crossing's passability, already
+     > modelled, and the weaver's boat-and-lamb scene is water, which is
+     > Zone B (`25`, Q3). Neither carries a rule the core lacks today.
    - **A4 — puzzle dynamics.** Mechanical puzzles building on A1-A3's
      systems. Notably: the Little Books
      (`docs/characters/the-little-book-of-{donna,anya}.adoc`) already
