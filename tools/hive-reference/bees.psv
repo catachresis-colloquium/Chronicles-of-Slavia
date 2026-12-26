@@ -1,0 +1,13 @@
+case|step|anya|donna|knows_following|retained_noise|visited_hive|heard_about_hive
+distant|action|own|none|0|0|0|0
+distant|inspect|own|none|0|0|0|0
+distant|rejoin|own|none|0|0|0|0
+distant|tell|own|told|1|0|0|1
+distant|resume|own|told|1|0|0|1
+earshot|action|own|heard|0|1|0|0
+earshot|inspect|own|heard|0|1|0|0
+earshot|rejoin|own|heard|0|1|0|0
+earshot|tell|own|told|1|1|0|1
+earshot|resume|own|told|1|1|0|1
+nearby|action|own|saw|1|0|1|0
+nearby|inspect|own|saw|1|0|1|0
