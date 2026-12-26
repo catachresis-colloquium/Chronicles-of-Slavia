@@ -7,39 +7,26 @@
 //! specific incorporated components (permitted under MPL-2.0 §3.3).
 
 use super::{body, card, heading};
+use crate::locale::Locale;
 use crate::menu::fonts::MenuFont;
 use bevy::prelude::*;
 
-pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont) {
-    heading(p, font, "Credits & Provenance");
-    body(
-        p,
-        font,
-        "Chronicles of Slavia is layered, and each layer is licensed for what it is.",
-    );
-    card(p, font, "Engine & code", "AGPL-3.0-or-later");
+pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale) {
+    heading(p, font, &loc.text("nav.credits.title"));
+    body(p, font, &loc.text("credits.intro"));
+    for which in ["engine", "content", "marks"] {
+        card(
+            p,
+            font,
+            &loc.text(&format!("credits.{which}.title")),
+            &loc.text(&format!("credits.{which}.desc")),
+        );
+    }
+    body(p, font, &loc.text("credits.mpl"));
     card(
         p,
         font,
-        "Content (design notes, lore, writing, worldbuilding, art)",
-        "CC-BY-SA-4.0",
-    );
-    card(
-        p,
-        font,
-        "Names & marks (Chronicles of Slavia, Anya, Donna)",
-        "Reserved",
-    );
-    body(
-        p,
-        font,
-        "Some incorporated components carry MPL-2.0 and keep it - permitted \
-         under MPL-2.0 section 3.3 as part of this Larger Work.",
-    );
-    card(
-        p,
-        font,
-        "Typeface",
-        "PT Serif, copyright ParaType Ltd., under the SIL Open Font License 1.1.",
+        &loc.text("credits.typeface.title"),
+        &loc.text("credits.typeface.desc"),
     );
 }

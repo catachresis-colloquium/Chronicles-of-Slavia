@@ -6,10 +6,34 @@
 //! it. Ported from `docs/design/chronicles-landing-page.html`'s `.topbar`/
 //! `.menu-panel`/`.footer`.
 
+use crate::locale::{Locale, Status};
 use crate::menu::fonts::MenuFont;
 use crate::menu::nav::{label, CurrentPanel, MenuView, NavButton};
-use crate::menu::{theme, SaveSlot};
+use crate::menu::{theme, SaveSlot, UiLocale};
+use crate::save::SaveData;
+use crate::session::Session;
 use bevy::prelude::*;
+
+/// Where a save left off, in the player's language: "{who}, at {where}"
+/// from the save's ids, never from the English line the save also stores.
+pub fn summary(data: &SaveData, loc: &Locale) -> String {
+    match Session::try_restore(data) {
+        Ok(s) => loc.fill(
+            "shell.summary",
+            &[
+                (
+                    "who",
+                    &loc.text(&format!("character.{}.name", s.active_id())),
+                ),
+                (
+                    "where",
+                    &loc.text(&format!("beat.{}.title", s.current_beat().id)),
+                ),
+            ],
+        ),
+        Err(_) => data.summary.clone(),
+    }
+}
 
 /// Everything `spawn_shell` creates — despawned wholesale on `OnExit`.
 #[derive(Component)]
@@ -43,9 +67,21 @@ pub fn spawn_shell(
     mut current: ResMut<CurrentPanel>,
     font: Res<MenuFont>,
     save_slot: Res<SaveSlot>,
+    loc: Res<UiLocale>,
 ) {
     let regular = font.regular.clone();
     let bold = font.bold.clone();
+    let loc = loc.clone();
+    // A provisional table says so beside the title (ADR-0011): a draft is
+    // never passed off as a translation.
+    let subtitle = match loc.status() {
+        Status::Provisional => format!(
+            "{} · {}",
+            loc.text("shell.subtitle"),
+            loc.text("locale.draft")
+        ),
+        Status::Source | Status::Reviewed => loc.text("shell.subtitle"),
+    };
     // Force a change signal even if the panel selection is unchanged from
     // last time — `panels::dispatch` only (re)populates `ContextPanelRoot`
     // on `CurrentPanel::is_changed()`, and re-entering the menu (e.g. Esc
@@ -79,7 +115,7 @@ pub fn spawn_shell(
             .insert(BorderColor::all(theme::line()))
             .with_children(|top| {
                 top.spawn((
-                    Text::new("Chronicles of Slavia"),
+                    Text::new(loc.text("app.title")),
                     TextFont {
                         font: bold.clone(),
                         font_size: 22.0,
@@ -88,7 +124,7 @@ pub fn spawn_shell(
                     TextColor(theme::ink()),
                 ));
                 top.spawn((
-                    Text::new("The First Tear - Border Path"),
+                    Text::new(subtitle),
                     TextFont {
                         font: regular.clone(),
                         font_size: 14.0,
@@ -122,7 +158,9 @@ pub fn spawn_shell(
                             MenuView::Continue => save_slot.0.is_some(),
                             _ => true,
                         };
-                        let (title, sub, key) = label(view);
+                        let (title_key, sub_key, key) = label(view);
+                        let title = loc.text(title_key);
+                        let sub = loc.text(sub_key);
                         let border = if current.0 == view {
                             theme::gold()
                         } else {
@@ -157,15 +195,15 @@ pub fn spawn_shell(
                             ));
                             b.spawn((
                                 Text::new(if !enabled {
-                                    format!("{sub} - no saved chronicle yet")
+                                    loc.fill("shell.no-save", &[("sub", &sub)])
                                 } else if view == MenuView::Continue {
                                     save_slot
                                         .0
                                         .as_ref()
-                                        .map(|d| d.summary.clone())
-                                        .unwrap_or_else(|| sub.to_string())
+                                        .map(|d| summary(d, &loc))
+                                        .unwrap_or_else(|| sub.clone())
                                 } else {
-                                    sub.to_string()
+                                    sub.clone()
                                 }),
                                 TextFont {
                                     font: regular.clone(),
@@ -213,7 +251,7 @@ pub fn spawn_shell(
             .insert(BorderColor::all(theme::line()))
             .with_children(|footer| {
                 footer.spawn((
-                    Text::new("Slavia is memory, medicine, folklore and moral choice."),
+                    Text::new(loc.text("shell.motto")),
                     TextFont {
                         font: regular.clone(),
                         font_size: 12.0,

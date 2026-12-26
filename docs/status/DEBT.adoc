@@ -192,6 +192,17 @@ The original findings, retained for the record:
   gap is visible, not because it is wrong.
 | low
 
+| CODE-10
+| *The Ukrainian and Bulgarian tables are drafts, not translations.* ADR-0011 ships
+  `locales/uk.toml` and `bg.toml` with `status = "provisional"`, machine-assisted and
+  marked as a draft on screen; a translator must review every key (the sketch's
+  dictionary is the reference) and flip the status. Belarusian and Russian have no
+  table yet: `be.toml` waits on the cadastre's patterned-departure policy. Cyrillic
+  runs longer and the nav column and panel cards wrap more than in English; nothing
+  clips at 1280×720 but the layout was tuned for English. *Translator review is
+  OWNER-facing.*
+| low
+
 | CODE-9
 | *The tracked ABI/FFI tree is vestigial and non-conformant.* Project metadata says
   the Rust core deliberately has no FFI seam, but 21 inherited files remain under
@@ -382,11 +393,11 @@ These are open questions, not defects — but they block work and belong in one 
 
 | Licence (all resolved 08-07) | 0 | 0 | 0
 | Documentation | 0 | 2 | 2
-| Code | 3 | 3 | 4
+| Code | 3 | 3 | 5
 | Proof | 4 | 0 | 1
 | CI/CD | 2 | 6 | 2
 | Design/canon | 1 | 2 | 1
-| *Total* | *10* | *13* | *10*
+| *Total* | *10* | *13* | *11*
 |===
 
 The two structural items worth reading twice: *CODE-1 and CODE-2* (no moving camera, no

@@ -38,6 +38,11 @@ adrs = [
   { id = "ADR-0004", title = "Hybrid FSM/ESM mind-body architecture", date = "2026-07-16", file = "docs/decisions/0004-hybrid-fsm-esm-mind-body-architecture.adoc" },
   { id = "ADR-0005", title = "Fail forward — no temporal rollback", date = "2026-07-16", file = "docs/decisions/0005-fail-forward-no-temporal-rollback.adoc" },
   { id = "ADR-0006", title = "The SGS is the public authoring schema", date = "2026-07-16", file = "docs/decisions/0006-sgs-is-the-public-authoring-schema.adoc" },
+  { id = "ADR-0007", title = "Validate the Slavia UMS profile before adding a runtime loader", date = "2026-07-27", file = "docs/decisions/0007-ums-profile-before-runtime-integration.adoc" },
+  { id = "ADR-0008", title = "Licence position", date = "2026-07-27", file = "docs/decisions/0008-licence-position.adoc" },
+  { id = "ADR-0009", title = "Slim proof infrastructure to Creusot + TLA+", date = "2026-09-27", file = "docs/decisions/0009-proof-infrastructure-slimming.adoc" },
+  { id = "ADR-0010", title = "Integration surface follows the cleave spectrum", date = "2026-09-27", file = "docs/decisions/0010-integration-surface-strategy.adoc" },
+  { id = "ADR-0011", title = "Player-facing text by stable key, one locale table per language", date = "2026-12-26", file = "docs/decisions/0011-i18n-keys-and-locale-tables.adoc" },
 ]
 
 [known-gaps]

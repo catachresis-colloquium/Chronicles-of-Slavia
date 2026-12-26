@@ -62,36 +62,19 @@ pub struct NavButton {
     pub enabled: bool,
 }
 
+/// The locale keys of a nav entry's title and subtitle, and its shortcut.
+/// The shortcut letters are the mock-up's and do not translate: they are
+/// keys on the keyboard, shown in brackets after the title.
 pub fn label(view: MenuView) -> (&'static str, &'static str, char) {
     match view {
-        MenuView::Continue => (
-            "Continue the Chronicle",
-            "Return to the unstable bridge",
-            'C',
-        ),
-        MenuView::NewChronicle => (
-            "Begin a New Chronicle",
-            "Start again at the first tear",
-            'N',
-        ),
-        MenuView::Chapters => ("Chapter Map", "Places, memories and unfinished paths", 'M'),
-        MenuView::WorldBook => (
-            "The World Book",
-            "Folklore, remedies and remembered choices",
-            'W',
-        ),
-        MenuView::Bond => ("Anya & Donna", "The bond that lets the world answer", 'B'),
-        MenuView::Ums => (
-            "Universal Modding Studio",
-            "Open this world for authoring",
-            'U',
-        ),
-        MenuView::Settings => (
-            "Settings & Accessibility",
-            "Motion, reading, sound and assistance",
-            'S',
-        ),
-        MenuView::Credits => ("Credits & Provenance", "People, sources and licences", 'I'),
+        MenuView::Continue => ("nav.continue.title", "nav.continue.sub", 'C'),
+        MenuView::NewChronicle => ("nav.new.title", "nav.new.sub", 'N'),
+        MenuView::Chapters => ("nav.chapters.title", "nav.chapters.sub", 'M'),
+        MenuView::WorldBook => ("nav.world-book.title", "nav.world-book.sub", 'W'),
+        MenuView::Bond => ("nav.bond.title", "nav.bond.sub", 'B'),
+        MenuView::Ums => ("nav.ums.title", "nav.ums.sub", 'U'),
+        MenuView::Settings => ("nav.settings.title", "nav.settings.sub", 'S'),
+        MenuView::Credits => ("nav.credits.title", "nav.credits.sub", 'I'),
     }
 }
 
