@@ -29,8 +29,8 @@ attunement = "lower"
 # Natural animals answer the girls. A non-natural nature is a diagnostic
 # signal (docs/design/03): the one such animal here, the magpie past the
 # bridge, is deliberate — it is the first thing in Zone A that does not answer.
-# People (the weaver, the keeper of the sketch) are not animals and have no
-# data shape yet; see docs/status/DEBT.adoc CAN-5.
+# People (the weaver, the keeper of the sketch) are not animals and belong
+# to segment A3; Zone A has none (CAN-5, ruled 2026-12-26, docs/design/23).
 
 # Bees at the tree by the forest entrance. Donna hums and they settle; Anya
 # sets them swarming. The loose comb of the sketch is an item, not modelled.
