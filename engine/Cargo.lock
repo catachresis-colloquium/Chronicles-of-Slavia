@@ -3333,6 +3333,7 @@ dependencies = [
  "slavia-core",
  "slavia-renderer",
  "toml",
+ "ttf-parser 0.21.1",
 ]
 
 [[package]]
