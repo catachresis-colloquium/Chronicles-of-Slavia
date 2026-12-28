@@ -68,6 +68,13 @@ and every character present in the bundled PT Serif. Run via `cargo run`
 started bare from `target/debug` the binary draws the scene with no text.
 Controls also print to the terminal.
 
+The web build (ADR-0013) is `just web`, which needs the `wasm32-unknown-unknown`
+target and `wasm-bindgen-cli` at the version `Cargo.lock` pins, and writes
+`engine/dist/web` (page, glue, wasm, fonts). `just web-serve` serves it with
+`miniserve` on port 8787. On the web the save and the settings live in the
+page's URL fragment: the address bar is the save, a bookmark is a save slot,
+and nothing is written to the device. Reviewer mode is desktop-only.
+
 Developer checkpoints (ADR-0012) need two things: a build with the `dev`
 feature and `SLAVIA_REVIEW` set in the environment. Then
 `cargo run --features dev -- --checkpoint fracture` starts play at the

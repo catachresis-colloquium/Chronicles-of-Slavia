@@ -50,5 +50,12 @@ bevy = { version = "0.17", default-features = false, features = [
     "multi_threaded",
 ], optional = true }
 
+# The web build (ADR-0013): WebGL2 for the renderer, and the page's
+# `window.location` for the save and settings store.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+bevy = { version = "0.17", default-features = false, features = ["webgl2"], optional = true }
+wasm-bindgen = "0.2"
+web-sys = { version = "0.3", features = ["Window", "Location", "History"] }
+
 [dev-dependencies]
 ttf-parser = "0.21"

@@ -1,0 +1,92 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= ADR-0013: The web build is a static page, and the link is the save
+:status: accepted
+:date: 2026-12-28
+
+== Context
+
+Until now the only thing that could be shared was the Christmas sketch.
+The scaffold's step 7 is a web build of Zone A, so that the Bevy build,
+not the sketch, is the demo. Three questions were open:
+
+. *Where the save and the settings live on the web.* They were two TOML
+  files beside the executable, written with `std::fs`, which a browser does
+  not have (CODE-5 asked for a storage trait). The options were a storage
+  trait with a `localStorage` backend, no persistence at all, or the page's
+  own URL.
+. *What builds and serves the page.* The estate denies Node and npm, so a
+  JavaScript bundler is out. The Rust options were `trunk`, `wasm-server-
+  runner`, or `wasm-bindgen-cli` with a hand-written page.
+. *How the build is proven.* Compile only; load it in a browser; or also
+  re-enable the Pages deploy.
+
+Compiling for `wasm32-unknown-unknown` needed no change: Bevy 0.17 with the
+features the game uses already builds for the target. Running needed the
+`webgl2` feature, a canvas the page owns, and somewhere for the save to go.
+
+== Decision
+
+. *The link is the save.* A `store` module owns where TOML text is kept,
+  with two slots, `save` and `settings`. Native keeps the two files where
+  they were. The web keeps both in the page's URL fragment, `#save=…&
+  settings=…`, each value the TOML in unpadded URL-safe base64, rewritten
+  with `history.replaceState` so a save adds no history entry. The fragment
+  never reaches a server and nothing is written to the device; copying the
+  address bar carries the chronicle, and a bookmark is a save slot. The
+  grammar is pure and tested headless, including that a pair the build does
+  not know survives a write. The base64 is forty lines of our own rather
+  than a dependency. The proof also showed the save's position table
+  serialising in hash order, so the same state could write two different
+  URLs; it is now ordered by id, and a test holds it.
+. *wasm-bindgen-cli and one page.* `just web` runs `cargo build` for the
+  target, `wasm-bindgen --target web` for the glue, and copies
+  `engine/web/index.html` and the assets into `engine/dist/web`. The page is
+  a canvas and a module script; it carries no text beyond the title, so
+  every player-facing word stays in the locale tables (ADR-0011). `just
+  web-serve` serves it with `miniserve`. No bundler, no configuration file,
+  every step visible in the recipe.
+. *Proven in a browser, not deployed.* The build is loaded in headless
+  Chromium under Playwright: the title card, the shell, play, a beat, the
+  fragment carrying the save, a reload on that link offering Continue, and
+  the settings panel. Screenshots and console output are recorded in the
+  pull request. The Pages workflow stays as it is (CI-9 is an owner call)
+  and no built artefact is committed; `dist/` was already ignored.
+
+Not done, deliberately: a `localStorage` backend (the trait is there if a
+device-resident save is ever wanted); a size guard on the fragment; the
+sketch's `?review` reviewer page on the web, since ADR-0012's reviewer mode
+is gated on the environment and a browser has none, so review stays a
+desktop affair.
+
+== Consequences
+
+Positive:
+
+* The engine is shareable as a link, and so is any run of it. A reviewer
+  can be sent a chronicle mid-way without a file, and a player can keep two
+  by keeping two bookmarks.
+* Nothing is stored on the device, so there is nothing to clear and nothing
+  for a shared machine to leak. Privacy is a property of the design, not a
+  policy.
+* CODE-5 closes at source: one module decides where text lives; the save
+  and the settings do not know.
+
+Negative:
+
+* The event log grows the URL without bound. Zone A's complete log encodes
+  to a few kilobytes, inside every browser's comfort, but a long game would
+  need a size guard or a compressed encoding.
+* A shared link shares the settings too, so a recipient inherits the
+  sender's language and accessibility toggles until they change them.
+* The settings travel with the chronicle on the web, where on the desktop
+  they are deliberately separate (a new chronicle must not reset them). On
+  the web a new chronicle keeps the settings pair in the fragment, so the
+  rule still holds, but a fresh link starts from defaults.
+
+Neutral:
+
+* `wasm-bindgen-cli` must match the `wasm-bindgen` crate the lockfile pins;
+  the recipe says so and the mismatch fails loudly.
+* Reviewer mode is not on the web, and should not be: a URL parameter would
+  be a player affordance, which ADR-0005 forbids.

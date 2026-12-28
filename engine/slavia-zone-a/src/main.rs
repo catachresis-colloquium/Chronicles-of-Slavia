@@ -17,6 +17,9 @@ mod save;
 // Player preferences (accessibility toggles) — engine-agnostic for the same
 // reason, and tested headless.
 mod prefs;
+// Where the save and the settings are kept: files on the desktop, the URL
+// fragment on the web (ADR-0013). Engine-neutral; the grammar is tested here.
+mod store;
 // Player-facing text by key (ADR-0011) — engine-agnostic, so the headless
 // build proves every language's table is complete and in the font.
 mod locale;
@@ -87,6 +90,11 @@ fn run() {
             primary_window: Some(Window {
                 title: "Chronicles of Slavia".into(),
                 resolution: (1180_u32, 640_u32).into(),
+                // On the web the page supplies the canvas (web/index.html).
+                #[cfg(target_arch = "wasm32")]
+                canvas: Some("#slavia".into()),
+                #[cfg(target_arch = "wasm32")]
+                fit_canvas_to_parent: true,
                 ..default()
             }),
             ..default()

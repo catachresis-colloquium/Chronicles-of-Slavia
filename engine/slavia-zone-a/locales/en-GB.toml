@@ -113,7 +113,10 @@ status = "source"
 
 "ums.intro" = "Chronicles of Slavia is authored as a profile within the separate Universal Modding Studio platform. That authoring surface isn't part of this build - this panel is a placeholder for the portal, not the portal itself."
 
-"settings.intro" = "Saved on this device. Reduced motion calms the mist, fireflies, Rift pulse and walking bounce; it never slows the girls. High contrast renders text in pure white or black on solid panels. Large text enlarges every line by a third. Captions show the path's words and progress on screen while you walk. Language changes every word of the interface at once."
+"settings.kept.desktop" = "Saved on this device."
+# The web build keeps both slots in the page's URL fragment (ADR-0013).
+"settings.kept.web" = "Kept in this page's link, not on this device: copy the address to carry the chronicle."
+"settings.intro" = "Reduced motion calms the mist, fireflies, Rift pulse and walking bounce; it never slows the girls. High contrast renders text in pure white or black on solid panels. Large text enlarges every line by a third. Captions show the path's words and progress on screen while you walk. Language changes every word of the interface at once."
 "settings.reduced-motion" = "Reduced motion"
 "settings.high-contrast" = "High contrast"
 "settings.large-text" = "Large text"

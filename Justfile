@@ -261,6 +261,20 @@ lint:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 # Run the application
+# Web build (ADR-0013): wasm32 + wasm-bindgen glue + web/index.html + assets,
+# into engine/dist/web. Needs `rustup target add wasm32-unknown-unknown` and
+# `cargo install wasm-bindgen-cli` at the version engine/Cargo.lock pins.
+web:
+    cd engine && cargo build --release -p slavia-zone-a --target wasm32-unknown-unknown
+    cd engine && wasm-bindgen --target web --no-typescript --out-dir dist/web --out-name slavia-zone-a "${CARGO_TARGET_DIR:-target}/wasm32-unknown-unknown/release/slavia-zone-a.wasm"
+    cp engine/web/index.html engine/dist/web/index.html
+    rm -rf engine/dist/web/assets && cp -r engine/slavia-zone-a/assets engine/dist/web/assets
+    @ls -la engine/dist/web
+
+# Serve the web build locally (`cargo install miniserve`), then open the URL it prints
+web-serve: web
+    miniserve engine/dist/web --index index.html --port 8787
+
 run *args: build
     cd engine && cargo run -p slavia-zone-a -- {{args}}
 

@@ -1086,6 +1086,20 @@ mod room_tests {
     }
 
     #[test]
+    fn the_same_session_always_saves_the_same_bytes() {
+        // On the web the save is the page's URL (ADR-0013); it must not
+        // change between two writes of one state. The position table is
+        // keyed by girl, so it has to come out in one order every time.
+        let texts: Vec<String> = (0..8)
+            .map(|_| toml::to_string(&Session::new().to_save_data()).unwrap())
+            .collect();
+        assert!(texts.iter().all(|t| t == &texts[0]), "{}", texts[0]);
+        let anya = texts[0].find("[pos.anya]").expect("anya's position");
+        let donna = texts[0].find("[pos.donna]").expect("donna's position");
+        assert!(anya < donna, "ordered by id:\n{}", texts[0]);
+    }
+
+    #[test]
     fn a_save_whose_observations_outrun_its_log_is_refused() {
         let mut s = steadied();
         s.set_active_pos(4.0);

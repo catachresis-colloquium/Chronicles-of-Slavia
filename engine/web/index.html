@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk> -->
+<!--
+  The web page for Zone A (ADR-0013). Hand-written and this small on
+  purpose: `just web` builds the wasm, wasm-bindgen writes the two files
+  it loads, and this file carries no text of its own beyond the title, so
+  every player-facing word stays in the locale tables (ADR-0011).
+
+  The save and the settings live in this page's URL fragment, so the
+  address bar IS the save: copy the link to carry a chronicle somewhere
+  else, and nothing is written to the device.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chronicles of Slavia</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #221a2b; overflow: hidden; }
+    #stage { position: fixed; inset: 0; }
+    #slavia { display: block; width: 100%; height: 100%; }
+    #slavia:focus { outline: none; }
+  </style>
+</head>
+<body>
+  <div id="stage"><canvas id="slavia" tabindex="0"></canvas></div>
+  <script type="module">
+    import init from "./slavia-zone-a.js";
+    // Bevy's winit backend exits by throwing a control-flow exception once
+    // the event loop is handed to the browser; that is not an error.
+    init().catch((error) => {
+      if (!String(error).includes("Using exceptions for control flow")) {
+        throw error;
+      }
+    });
+    document.getElementById("slavia").focus();
+  </script>
+</body>
+</html>

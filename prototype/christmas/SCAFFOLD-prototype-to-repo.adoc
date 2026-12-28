@@ -113,8 +113,8 @@ Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
 
 | Distribution
 | One HTML file, works offline, strict CSP, no network.
-| Native only; `wasm32-unknown-unknown` claimed for core but *not verified*; no trunk or wasm-bindgen; Pages workflow disabled (CI-9).
-| For the sketch to stop being the only shareable thing, a wasm build of zone-a is the step. Blocked by the Bevy compile errors.
+| ADR-0013 (2026-12-28): `just web` builds zone-a for `wasm32-unknown-unknown`, `wasm-bindgen` writes the glue, a hand-written `engine/web/index.html` loads it; proven in headless Chromium. The save and the settings live in the page's URL fragment, so the link is the save. Pages workflow still disabled (CI-9, owner call).
+| The sketch's "one HTML file" becomes "one folder": page, glue, wasm, fonts. No network either; the fragment never reaches a server.
 |===
 
 == 2. Suggested order (smallest sound increments)
@@ -150,6 +150,8 @@ merely present (rules 3, 8).
   required; `--checkpoint <id>` and a Review panel; authored in the SGS,
   derived set as the proof._
 . *wasm build* of zone-a; then the Bevy build, not the sketch, is the demo.
+  _Done 2026-12-28 (ADR-0013): `just web` and `just web-serve`; the link is
+  the save; proven in a browser; not deployed._
 . *Atlas ADR* and asset provenance; only then the map.
 
 Options at each fork, rated as asked (elegant/correct first, then dependable):
