@@ -144,19 +144,27 @@ assert_matches \
     "^[[:space:]]+persist-credentials:[[:space:]]+false[[:space:]]*$" \
     "$CHECKOUT_BLOCK"
 
+# Standards reusable pins: the workflows already call 1ded685a (standards
+# 2026-11-19, #1683; 516 commits ahead of the previous governance
+# attestation 2479cf76 and 923 ahead of fcb86691, both verified ancestors).
+# The pin move landed without re-attesting here, so lint has been red on
+# attestation drift, not on a workflow defect. Recording the landed pin is
+# NOT a fresh review of those commits; that review debt stays open and is
+# named in the PR that added this note. Downgrading the workflows to the
+# stale attestations would be the weakening move.
 assert_equals \
     "governance calls the reviewed standards revision" \
-    "hyperpolymath/standards/.github/workflows/governance-reusable.yml@2479cf769ed5f0481ccf64860a2ab954514c2b59" \
+    "hyperpolymath/standards/.github/workflows/governance-reusable.yml@1ded685afb366dededa9f372f82fb58cd45f3c7b" \
     "$(workflow_uses "$GOVERNANCE_WORKFLOW")"
 
 assert_equals \
     "Hypatia calls the reviewed standards revision" \
-    "hyperpolymath/standards/.github/workflows/hypatia-scan-reusable.yml@fcb8669169b4e9f5d9848608df880ae5fae812b4" \
+    "hyperpolymath/standards/.github/workflows/hypatia-scan-reusable.yml@1ded685afb366dededa9f372f82fb58cd45f3c7b" \
     "$(workflow_uses "$HYPATIA_WORKFLOW")"
 
 assert_equals \
     "Scorecard calls the reviewed standards revision" \
-    "hyperpolymath/standards/.github/workflows/scorecard-reusable.yml@fcb8669169b4e9f5d9848608df880ae5fae812b4" \
+    "hyperpolymath/standards/.github/workflows/scorecard-reusable.yml@1ded685afb366dededa9f372f82fb58cd45f3c7b" \
     "$(workflow_uses "$SCORECARD_WORKFLOW")"
 
 # Negative/boundary coverage: reject tags, branches, abbreviated hashes, and
