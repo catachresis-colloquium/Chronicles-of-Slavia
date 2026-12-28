@@ -89,3 +89,4 @@ chronicles-of-slavia.launcher.a2ml # launcher config manifest
 engine/                    # Rust workspace (slavia-core, slavia-zone-a)
 mise.toml                  # mise (asdf-compatible) toolchain pins
 prototype/                 # JS prototype the Bevy renderer's rig was ported from
+contracts/                 # contract schemas (contracts/slavia/v1); surfaced at root, root-allow missed it, estate-rules red from then on

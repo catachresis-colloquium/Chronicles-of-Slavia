@@ -32,13 +32,20 @@ jobs:
           mode: report
           path: .
           output: results.sarif
-          # v0.1.1's default digest was never published and fails with
-          # `manifest unknown`. This is the immutable digest currently
-          # published by ghcr.io/hyperpolymath/oikos (verified 2026-08-28).
-          image: ghcr.io/hyperpolymath/oikos@sha256:35eb0aca8dd4baee3fdba9967c323ab17afc3911fda2b369ce61ac1aa75da03c
+          # The legacy ghcr.io/hyperpolymath/oikos package now denies
+          # anonymous pull (token HTTP 403, verified 2026-12-28), so the
+          # previous override died at docker run exit 125 and the upload
+          # step masked it as a missing results.sarif. This paretobot
+          # digest resolves anonymously (OCI revision 3becb85, entrypoint
+          # oikosbot; hyperpolymath/paretobot#135). Drop the override once
+          # the uses: pin moves past that fix.
+          image: ghcr.io/hyperpolymath/paretobot@sha256:8f210ca489a70d6703bb3bb46216d8c92d22450632d2bb6e94d3cf8960f530e4
 
       - name: Upload SARIF to GitHub Security
-        if: always()
+        # Only when the scanner produced the file; with always() a scanner
+        # failure was masked by "Path does not exist: results.sarif". A
+        # failed scanner step still fails the job on its own.
+        if: ${{ !cancelled() && hashFiles('results.sarif') != '' }}
         uses: github/codeql-action/upload-sarif@v4.38.2
         with:
           sarif_file: results.sarif
