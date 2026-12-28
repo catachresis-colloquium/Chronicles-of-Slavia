@@ -43,6 +43,7 @@ adrs = [
   { id = "ADR-0009", title = "Slim proof infrastructure to Creusot + TLA+", date = "2026-09-27", file = "docs/decisions/0009-proof-infrastructure-slimming.adoc" },
   { id = "ADR-0010", title = "Integration surface follows the cleave spectrum", date = "2026-09-27", file = "docs/decisions/0010-integration-surface-strategy.adoc" },
   { id = "ADR-0011", title = "Player-facing text by stable key, one locale table per language", date = "2026-12-26", file = "docs/decisions/0011-i18n-keys-and-locale-tables.adoc" },
+  { id = "ADR-0012", title = "Developer checkpoints are replays, gated twice, authored in the SGS", date = "2026-12-28", file = "docs/decisions/0012-reviewer-mode-gate.adoc" },
 ]
 
 [known-gaps]

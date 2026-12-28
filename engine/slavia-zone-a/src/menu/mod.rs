@@ -88,11 +88,31 @@ pub struct SaveSlot(pub Option<SaveData>);
 /// Which session `render::setup` should build on the next
 /// `OnEnter(AppState::Playing)` — set by whichever menu button makes the
 /// transition into gameplay.
-#[derive(Resource, Default, Clone, Copy, PartialEq, Eq)]
+#[derive(Resource, Default, Clone, PartialEq, Eq)]
 pub enum LaunchMode {
     #[default]
     New,
     Continue,
+    /// A developer checkpoint by id (ADR-0012); the session is replayed to
+    /// it and the player's save is left alone.
+    Checkpoint(String),
+}
+
+/// A checkpoint named on the command line (`--checkpoint <id>`), to start
+/// in straight away. `main.rs` inserts it; only a `dev` build parses it.
+#[derive(Resource, Default)]
+pub struct ReviewLaunch(pub Option<String>);
+
+/// Skip the title card and the shell when a checkpoint was asked for.
+fn launch_review(
+    review: Res<ReviewLaunch>,
+    mut launch: ResMut<LaunchMode>,
+    mut next: ResMut<NextState<AppState>>,
+) {
+    if let Some(id) = &review.0 {
+        *launch = LaunchMode::Checkpoint(id.clone());
+        next.set(AppState::Playing);
+    }
 }
 
 pub struct MenuPlugin;
@@ -109,6 +129,8 @@ impl Plugin for MenuPlugin {
         app.insert_resource(font)
             .insert_resource(SaveSlot(crate::save::read()))
             .init_resource::<LaunchMode>()
+            .init_resource::<ReviewLaunch>()
+            .add_systems(Startup, launch_review)
             .init_resource::<CurrentPanel>()
             .insert_resource(UiLocale(load_locale(prefs.language)))
             .init_resource::<RebuildShell>()
@@ -149,6 +171,7 @@ impl Plugin for MenuPlugin {
                     panels::settings::language_click,
                     panels::begin_chronicle,
                     panels::continue_chronicle,
+                    panels::review::start_checkpoint,
                 )
                     .chain()
                     .run_if(in_state(AppState::MenuShell)),

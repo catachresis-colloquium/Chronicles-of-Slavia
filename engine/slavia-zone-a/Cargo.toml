@@ -15,6 +15,9 @@ publish = false
 [features]
 default = ["render"]
 render = ["dep:bevy"]
+# Reviewer mode (ADR-0012): the Review panel and `--checkpoint`. Compiled in
+# only here, and switched on per launch by SLAVIA_REVIEW in the environment.
+dev = []
 
 [dependencies]
 slavia-core = { path = "../slavia-core" }

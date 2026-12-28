@@ -66,7 +66,15 @@ reviewed them. `cargo test` proves each table complete against the English one
 and every character present in the bundled PT Serif. Run via `cargo run`
 (or set `BEVY_ASSET_ROOT` to `slavia-zone-a/`) so the bundled fonts are found;
 started bare from `target/debug` the binary draws the scene with no text.
-Controls also print to the terminal:
+Controls also print to the terminal.
+
+Developer checkpoints (ADR-0012) need two things: a build with the `dev`
+feature and `SLAVIA_REVIEW` set in the environment. Then
+`cargo run --features dev -- --checkpoint fracture` starts play at the
+fracture with no menu, and the menu gains a Review entry [V] listing every
+checkpoint the SGS authors (`[[checkpoints]]` in `zone-a.sgs.toml`). A review
+run never writes the player's save. Without the feature, or without the
+variable, `--checkpoint` refuses with exit code 2. Controls:
 
 [cols="1,3",options="header"]
 |===

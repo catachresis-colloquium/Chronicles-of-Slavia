@@ -42,6 +42,11 @@ status = "source"
 "nav.settings.sub" = "Motion, reading, sound and assistance"
 "nav.credits.title" = "Credits & Provenance"
 "nav.credits.sub" = "People, sources and licences"
+# Developer UI (ADR-0012): shown only in a `dev` build with SLAVIA_REVIEW set.
+# Not translated on purpose; reviewer text stays English like the console.
+"nav.review.title" = "Review"
+"nav.review.sub" = "Developer checkpoints (dev build only)"
+"review.intro" = "Replay from the start to a named spot (ADR-0005). The player's save is not written on leaving. Authored in the SGS; derived from the beats when it authors none."
 
 "continue.none" = "No saved chronicle yet. Saving isn't built - begin a new one below."
 "continue.resume" = "Resume"

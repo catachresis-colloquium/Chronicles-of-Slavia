@@ -73,6 +73,8 @@ struct Game {
     last_beat_count: usize,
     /// How many core events have been narrated to the terminal.
     narrated_events: usize,
+    /// A reviewer's replay (ADR-0012): never written over the player's save.
+    review: bool,
 }
 
 #[derive(Component)]
@@ -250,13 +252,32 @@ fn setup(
         )],
     ));
 
-    let session = match *launch {
+    let mut review = false;
+    let session = match &*launch {
         LaunchMode::Continue => save_slot
             .0
             .as_ref()
             .map(Session::restore)
             .unwrap_or_default(),
         LaunchMode::New => Session::new(),
+        LaunchMode::Checkpoint(id) => {
+            review = true;
+            let spec = slavia_core::zone_a();
+            match crate::checkpoint::find(&spec, id).map(|c| Session::at_checkpoint(&c)) {
+                Some(Ok(s)) => {
+                    println!("(review: at checkpoint {id})");
+                    s
+                }
+                Some(Err(e)) => {
+                    eprintln!("(review: checkpoint {id} does not arrive: {e:?}; starting fresh)");
+                    Session::new()
+                }
+                None => {
+                    eprintln!("(review: no checkpoint {id}; starting fresh)");
+                    Session::new()
+                }
+            }
+        }
     };
 
     let view = RoomView::border_path(session.active_room());
@@ -535,6 +556,7 @@ fn setup(
         camera_follow: CameraFollow::default(),
         last_beat_count: 0,
         narrated_events: 0,
+        review,
     });
 }
 
@@ -551,11 +573,15 @@ fn teardown(
     for e in &q {
         commands.entity(e).despawn();
     }
-    let data = game.session.to_save_data();
-    if let Err(e) = save::write(&data) {
-        eprintln!("(could not save: {e})");
+    if game.review {
+        println!("(review: not saved)");
+    } else {
+        let data = game.session.to_save_data();
+        if let Err(e) = save::write(&data) {
+            eprintln!("(could not save: {e})");
+        }
+        save_slot.0 = Some(data);
     }
-    save_slot.0 = Some(data);
     commands.remove_resource::<Game>();
 }
 
@@ -933,7 +959,9 @@ fn announce_progress(mut game: ResMut<Game>) {
         return;
     }
     game.last_beat_count = count;
-    if let Err(e) = save::write(&game.session.to_save_data()) {
+    if game.review {
+        println!("(review: progress not saved)");
+    } else if let Err(e) = save::write(&game.session.to_save_data()) {
         eprintln!("(could not save: {e})");
     }
     if game.session.beats.all() {

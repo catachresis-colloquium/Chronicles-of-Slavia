@@ -39,6 +39,7 @@
 // ── Existing modules (Zone A, proven by 52 tests) ──────────────────────
 pub mod animal;
 pub mod character;
+pub mod checkpoint;
 pub mod error;
 pub mod esm;
 pub mod event;
@@ -64,6 +65,7 @@ pub mod spirits;
 
 pub use animal::{Animal, Nature, Response};
 pub use character::{Character, Taxis};
+pub use checkpoint::Checkpoint;
 pub use error::{CrossError, SpecError};
 pub use event::{Event, Input};
 pub use journal::{Fact, How, Journal, Observation};

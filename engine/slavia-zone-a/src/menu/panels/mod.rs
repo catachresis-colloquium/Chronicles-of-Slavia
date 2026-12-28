@@ -11,6 +11,7 @@ mod chapters;
 mod continue_chronicle;
 mod credits;
 mod new_chronicle;
+pub mod review;
 pub mod settings;
 mod world_book;
 
@@ -118,6 +119,7 @@ pub fn dispatch(
         MenuView::Ums => ums_panel(p, &font, loc),
         MenuView::Settings => settings::build(p, &font, loc, &settings),
         MenuView::Credits => credits::build(p, &font, loc),
+        MenuView::Review => review::build(p, &font, loc),
     });
 }
 

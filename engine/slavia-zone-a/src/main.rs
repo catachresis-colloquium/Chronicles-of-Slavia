@@ -20,6 +20,9 @@ mod prefs;
 // Player-facing text by key (ADR-0011) — engine-agnostic, so the headless
 // build proves every language's table is complete and in the font.
 mod locale;
+// Developer checkpoints (ADR-0005 replay, ADR-0012 gate) — engine-agnostic,
+// so the headless build proves every beat is reachable by play.
+mod checkpoint;
 
 #[cfg(feature = "render")]
 mod menu;
@@ -48,11 +51,37 @@ fn main() {
 /// gameplay (`render::ZoneAPlugin`) render through it, so it's spawned once
 /// here rather than by either plugin, and survives every state transition.
 #[cfg(feature = "render")]
+/// `--checkpoint <id>`: start at a developer checkpoint (ADR-0012). Parsed
+/// only in a `dev` build, and honoured only with SLAVIA_REVIEW set; any
+/// other build or launch refuses it out loud rather than ignoring it.
+fn review_launch() -> Option<String> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let i = args.iter().position(|a| a == "--checkpoint")?;
+    let id = args.get(i + 1).cloned().unwrap_or_default();
+    if id.is_empty() {
+        eprintln!("--checkpoint needs an id");
+        std::process::exit(2);
+    }
+    if !cfg!(feature = "dev") {
+        eprintln!("--checkpoint is only in a dev build (cargo run --features dev)");
+        std::process::exit(2);
+    }
+    if !checkpoint::review_enabled() {
+        eprintln!("--checkpoint needs SLAVIA_REVIEW set in the environment");
+        std::process::exit(2);
+    }
+    Some(id)
+}
+
+#[cfg(feature = "render")]
 fn run() {
     use bevy::prelude::*;
     use state::AppState;
 
+    let review = review_launch();
+
     App::new()
+        .insert_resource(menu::ReviewLaunch(review))
         .insert_resource(ClearColor(menu::theme::night()))
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {

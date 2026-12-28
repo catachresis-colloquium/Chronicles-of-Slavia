@@ -254,6 +254,7 @@ lint:
     cd engine && cargo clippy -p slavia-core --all-targets -- -D warnings
     cd engine && cargo clippy -p slavia-renderer --all-targets -- -D warnings
     cd engine && cargo clippy -p slavia-zone-a --no-default-features --all-targets -- -D warnings -A dead_code
+    cd engine && cargo clippy -p slavia-zone-a --no-default-features --features dev --all-targets -- -D warnings -A dead_code
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # RUN & EXECUTE

@@ -73,8 +73,8 @@ Legend for the "repo" column: *core* = `engine/slavia-core`, *zone-a* =
 
 | Reviewer / checkpoint mode
 | Jump to any of 11 checkpoints, playtest log, mark-this-spot notes. Hidden in v1.7 unless `?review`.
-| None; per-segment checkpoints are listed as remaining work.
-| ADR-0005 permits developer replay from seed + input log but it must never surface to players. The sketch's gate (`?review`) is the right shape; in the repo it should be a cargo feature or env var, never a UI toggle. Replay-by-seed also makes `tests/determinism.rs` real instead of `assert!(true)`.
+| ADR-0012 (2026-12-28): seven `[[checkpoints]]` in the SGS, each a beat plus the core inputs that reach it, replayed through the session; `--checkpoint <id>` and a Review panel, both only in a `dev` build with `SLAVIA_REVIEW` set; a review run never writes the save. Playtest log and mark-this-spot notes: not built.
+| Derivation by search was tried first and kept as the reachability proof: it reaches every beat but cannot say "after the magpie". Doing it exposed that the crossing gate lived only in the renderer's water; the session now owns it.
 
 | Kenneth's encores
 | Replayable performance scenes; clip export.
@@ -146,6 +146,9 @@ merely present (rules 3, 8).
   2026-12-25 for the core's facts; the fold lives in `slavia_core::journal`,
   witnessing in zone-a's `Session`._
 . *Developer checkpoints* behind a cargo feature, never in player UI (ADR-0005).
+  _Done 2026-12-28 (ADR-0012): feature `dev` and `SLAVIA_REVIEW`, both
+  required; `--checkpoint <id>` and a Review panel; authored in the SGS,
+  derived set as the proof._
 . *wasm build* of zone-a; then the Bevy build, not the sketch, is the demo.
 . *Atlas ADR* and asset provenance; only then the map.
 
@@ -163,7 +166,11 @@ Options at each fork, rated as asked (elegant/correct first, then dependable):
   that dictionary, so (b) had nothing to seed from and only its cost; the
   shipped shape is stable keys with CLDR plural categories, Fluent-ready._
 * Checkpoints: (a) replay-by-seed from the event log; (b) serialised snapshots.
-  Only (a) is ADR-0005-clean.
+  Only (a) is ADR-0005-clean. _Taken (a), 2026-12-28. The further option,
+  deriving every checkpoint from the beats with no authored data, was run as
+  an experiment: minimal and complete, but blind to what happened on the way,
+  so authored SGS checkpoints carry the reviewer's spots and derivation
+  proves reachability._
 
 == 3. Things that live beyond this repo (for the estate list)
 
