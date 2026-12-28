@@ -264,12 +264,18 @@ lint:
 # Web build (ADR-0013): wasm32 + wasm-bindgen glue + web/index.html + assets,
 # into engine/dist/web. Needs `rustup target add wasm32-unknown-unknown` and
 # `cargo install wasm-bindgen-cli` at the version engine/Cargo.lock pins.
+# Builds with the `web` cargo profile (ADR-0014) and fails if the wasm grows
+# past the budget below, so size cannot creep back unnoticed.
+web_wasm_budget_bytes := "16000000"
+
 web:
-    cd engine && cargo build --release -p slavia-zone-a --target wasm32-unknown-unknown
-    cd engine && wasm-bindgen --target web --no-typescript --out-dir dist/web --out-name slavia-zone-a "${CARGO_TARGET_DIR:-target}/wasm32-unknown-unknown/release/slavia-zone-a.wasm"
+    cd engine && cargo build --profile web -p slavia-zone-a --target wasm32-unknown-unknown
+    cd engine && wasm-bindgen --target web --no-typescript --out-dir dist/web --out-name slavia-zone-a "${CARGO_TARGET_DIR:-target}/wasm32-unknown-unknown/web/slavia-zone-a.wasm"
     cp engine/web/index.html engine/dist/web/index.html
     rm -rf engine/dist/web/assets && cp -r engine/slavia-zone-a/assets engine/dist/web/assets
     @ls -la engine/dist/web
+    @size=$(stat -c %s engine/dist/web/slavia-zone-a_bg.wasm); echo "wasm: $size bytes (budget {{ web_wasm_budget_bytes }})"; \
+      if [ "$size" -gt {{ web_wasm_budget_bytes }} ]; then echo "FAIL: web wasm exceeds its budget; see ADR-0014 before raising it"; exit 1; fi
 
 # Serve the web build locally (`cargo install miniserve`), then open the URL it prints
 web-serve: web

@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Prepared, not enabled (ADR-0014). To enable: move into .github/workflows/,
+# pin the two actions to reviewed commit SHAs as the estate's lint demands,
+# and regenerate actions.lock. Until the inherited workflow failures are
+# fixed at the owner level this would be one more red check, so it waits.
+name: Web build size
+
+on:
+  pull_request:
+    paths: ["engine/**", "Justfile"]
+
+permissions:
+  contents: read
+
+jobs:
+  web-size:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@<pin>
+      - uses: dtolnay/rust-toolchain@<pin>
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Tools at the versions engine/Cargo.lock pins
+        run: |
+          cargo install just --locked
+          cargo install wasm-bindgen-cli --locked --version "$(grep -A1 '^name = "wasm-bindgen"$' engine/Cargo.lock | tail -1 | cut -d'"' -f2)"
+      - name: Build the page and hold the budget
+        run: just web
