@@ -6,11 +6,11 @@
 //! (no Bevy types), like `session.rs` itself.
 
 use crate::session::{Beats, Mood};
+use crate::store::{self, Slot};
 use serde::{Deserialize, Serialize};
 use slavia_core::{Event, Observation};
-use std::collections::{BTreeMap, HashMap};
-use std::path::PathBuf;
-use std::{fs, io};
+use std::collections::BTreeMap;
+use std::io;
 
 /// Read old scalar A1 saves as well as room-aware snapshots. New saves always
 /// write the room form; a legacy scalar is migrated to the SGS's first room.
@@ -47,7 +47,10 @@ pub struct SaveData {
     #[serde(default)]
     pub moods: BTreeMap<String, Mood>,
     pub beats: Beats,
-    pub pos: HashMap<String, SavedPosition>,
+    /// Ordered, so the same session always writes the same bytes: on the
+    /// web the save is a URL, and a URL that changes for no reason is a
+    /// reason to doubt it (ADR-0013). Found on screen, not by inspection.
+    pub pos: BTreeMap<String, SavedPosition>,
     pub revealed: Vec<bool>,
     /// A human-readable line describing where this save left off (e.g.
     /// "Anya, at the grove"), computed once at save time so the menu never
@@ -55,30 +58,17 @@ pub struct SaveData {
     pub summary: String,
 }
 
-/// Where the save file lives: next to the running executable, falling back
-/// to the current directory. A proper OS-appropriate save directory (e.g.
-/// via a `dirs`-style crate) is the correct long-term answer but isn't
-/// worth a new dependency yet — deliberate v1 simplification.
-pub(crate) fn data_dir() -> PathBuf {
-    std::env::current_exe()
-        .ok()
-        .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
-        .unwrap_or_default()
-}
-
-fn save_path() -> PathBuf {
-    data_dir().join("chronicles-of-slavia-save.toml")
-}
-
+/// Where the save lives is `store`'s business (a file beside the executable,
+/// or the page's URL fragment on the web); this module only shapes the text.
 pub fn write(data: &SaveData) -> io::Result<()> {
     let text = toml::to_string(data).map_err(io::Error::other)?;
-    fs::write(save_path(), text)
+    store::write(Slot::Save, &text)
 }
 
-/// Reads back the last save, if any. A missing file and an unparseable one
+/// Reads back the last save, if any. A missing save and an unparseable one
 /// are both treated as "no save" — not worth distinguishing yet.
 pub fn read() -> Option<SaveData> {
-    let text = fs::read_to_string(save_path()).ok()?;
+    let text = store::read(Slot::Save)?;
     let data = toml::from_str(&text).ok()?;
     if let Err(error) = crate::session::Session::try_restore(&data) {
         eprintln!("Cannot continue from this save: {error}");

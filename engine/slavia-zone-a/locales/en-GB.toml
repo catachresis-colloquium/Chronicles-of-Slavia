@@ -42,6 +42,11 @@ status = "source"
 "nav.settings.sub" = "Motion, reading, sound and assistance"
 "nav.credits.title" = "Credits & Provenance"
 "nav.credits.sub" = "People, sources and licences"
+# Developer UI (ADR-0012): shown only in a `dev` build with SLAVIA_REVIEW set.
+# Not translated on purpose; reviewer text stays English like the console.
+"nav.review.title" = "Review"
+"nav.review.sub" = "Developer checkpoints (dev build only)"
+"review.intro" = "Replay from the start to a named spot (ADR-0005). The player's save is not written on leaving. Authored in the SGS; derived from the beats when it authors none."
 
 "continue.none" = "No saved chronicle yet. Saving isn't built - begin a new one below."
 "continue.resume" = "Resume"
@@ -108,7 +113,10 @@ status = "source"
 
 "ums.intro" = "Chronicles of Slavia is authored as a profile within the separate Universal Modding Studio platform. That authoring surface isn't part of this build - this panel is a placeholder for the portal, not the portal itself."
 
-"settings.intro" = "Saved on this device. Reduced motion calms the mist, fireflies, Rift pulse and walking bounce; it never slows the girls. High contrast renders text in pure white or black on solid panels. Large text enlarges every line by a third. Captions show the path's words and progress on screen while you walk. Language changes every word of the interface at once."
+"settings.kept.desktop" = "Saved on this device."
+# The web build keeps both slots in the page's URL fragment (ADR-0013).
+"settings.kept.web" = "Kept in this page's link, not on this device: copy the address to carry the chronicle."
+"settings.intro" = "Reduced motion calms the mist, fireflies, Rift pulse and walking bounce; it never slows the girls. High contrast renders text in pure white or black on solid panels. Large text enlarges every line by a third. Captions show the path's words and progress on screen while you walk. Language changes every word of the interface at once."
 "settings.reduced-motion" = "Reduced motion"
 "settings.high-contrast" = "High contrast"
 "settings.large-text" = "Large text"

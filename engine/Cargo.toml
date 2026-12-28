@@ -26,3 +26,14 @@ members = [
     "slavia-zone-d",      # Zone D — Donna's Order Zone (L3, stub)
     "slavia-zone-e",      # Zone E — Rift Node Chamber (L3, stub)
 ]
+
+# The web build (ADR-0014). Measured 2026-12-28 on zone-a, each row proven in
+# a browser: release 61.8 MB; strip 33.5; strip + opt-level z 23.7; this
+# profile 14.3; wasm-opt -Oz on top would give 12.1 and is left for a deploy.
+# panic = "abort" changed nothing on wasm32 and is not set.
+[profile.web]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true

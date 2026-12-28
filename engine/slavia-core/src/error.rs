@@ -30,6 +30,7 @@ impl std::error::Error for CrossError {}
 pub enum SpecError {
     Parse(toml::de::Error),
     Rooms(String),
+    Checkpoints(String),
 }
 
 impl fmt::Display for SpecError {
@@ -37,6 +38,7 @@ impl fmt::Display for SpecError {
         match self {
             Self::Parse(error) => write!(f, "invalid Slavia Game Spec: {error}"),
             Self::Rooms(error) => write!(f, "invalid SGS room topology: {error}"),
+            Self::Checkpoints(error) => write!(f, "invalid SGS checkpoint: {error}"),
         }
     }
 }
@@ -45,7 +47,7 @@ impl std::error::Error for SpecError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Parse(error) => Some(error),
-            Self::Rooms(_) => None,
+            Self::Rooms(_) | Self::Checkpoints(_) => None,
         }
     }
 }

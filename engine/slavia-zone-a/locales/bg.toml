@@ -40,6 +40,11 @@ status = "provisional"
 "nav.settings.sub" = "Движение, четене, звук и помощ"
 "nav.credits.title" = "Автори и произход"
 "nav.credits.sub" = "Хора, източници и лицензи"
+# Developer UI (ADR-0012): shown only in a `dev` build with SLAVIA_REVIEW set.
+# Not translated on purpose; reviewer text stays English like the console.
+"nav.review.title" = "Review"
+"nav.review.sub" = "Developer checkpoints (dev build only)"
+"review.intro" = "Replay from the start to a named spot (ADR-0005). The player's save is not written on leaving. Authored in the SGS; derived from the beats when it authors none."
 
 "continue.none" = "Още няма записана хроника. Записването не е изградено - започни нова по-долу."
 "continue.resume" = "Продължи"
@@ -106,7 +111,10 @@ status = "provisional"
 
 "ums.intro" = "„Хроники на Славия“ е създадена като профил в отделната платформа Universal Modding Studio. Тази авторска среда не е част от тази версия - панелът само отбелязва мястото на портала, а не е самият портал."
 
-"settings.intro" = "Записва се на това устройство. По-малко движение успокоява мъглата, светулките, пулса на Разлома и подскачането при ходене; то никога не забавя момичетата. Високият контраст показва текста в чисто бяло или черно върху плътни панели. Едрият текст уголемява всеки ред с една трета. Надписите показват думите на пътеката и напредъка на екрана, докато вървите. Езикът сменя всяка дума в интерфейса наведнъж."
+"settings.kept.desktop" = "Записва се на това устройство."
+# The web build keeps both slots in the page's URL fragment (ADR-0013).
+"settings.kept.web" = "Записва се във връзката на тази страница, а не на устройството: копирайте адреса, за да пренесете хрониката."
+"settings.intro" = "По-малко движение успокоява мъглата, светулките, пулса на Разлома и подскачането при ходене; то никога не забавя момичетата. Високият контраст показва текста в чисто бяло или черно върху плътни панели. Едрият текст уголемява всеки ред с една трета. Надписите показват думите на пътеката и напредъка на екрана, докато вървите. Езикът сменя всяка дума в интерфейса наведнъж."
 "settings.reduced-motion" = "По-малко движение"
 "settings.high-contrast" = "Висок контраст"
 "settings.large-text" = "Едър текст"

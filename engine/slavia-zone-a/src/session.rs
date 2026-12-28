@@ -14,8 +14,8 @@ use crate::save::{SaveData, SavedPosition};
 use serde::{Deserialize, Serialize};
 use slavia_core::room::{Position, Room};
 use slavia_core::{
-    zone_a, Animal, Beat, Character, CrossError, Event, How, Journal, Observation, Response, Spec,
-    World,
+    zone_a, Animal, Beat, Character, Checkpoint, CrossError, Event, How, Input, Journal,
+    Observation, Response, Spec, World,
 };
 use std::collections::{BTreeMap, HashMap};
 
@@ -38,7 +38,7 @@ pub const EARSHOT: f32 = 2.5;
 /// the sheepdog `Settled` is sleep: the Zzz is how the renderer reads it
 /// (`docs/design/21-manpu-legibility.md`). `Unanswering` is the diagnostic
 /// signal of `docs/design/03`: the animal did not answer naturally.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Mood {
     Neutral,
     Stirred,
@@ -122,6 +122,18 @@ pub enum Crossing {
 pub enum TravelError {
     UnknownExit,
     NotHere,
+}
+
+/// Why [`Session::drive`] could not carry out an input: the world refused
+/// it, or the active girl could not get to where it is done.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Refused {
+    /// The input names nothing in this spec, or the world said no (the
+    /// wrong gift at the bridge, crossing before it is steadied).
+    ByWorld(Input),
+    /// The spot the input needs is past the gorge and the crossing is not
+    /// yet passable.
+    OutOfReach { beat: String },
 }
 
 /// A live Zone A play session.
@@ -390,19 +402,127 @@ impl Session {
         self.set_active_pos(self.active_pos() + dx)
     }
 
-    /// Clamp within this room. Crossing a boundary requires an explicit exit.
-    /// Non-finite renderer input is rejected without changing session state.
+    /// How far along this room a girl may stand: the whole path once the
+    /// crossing is passable, the near bank of the gorge until then. The
+    /// renderer draws the same rule as water (its abyss), but the rule is
+    /// the session's, so a headless walk cannot teleport past the crossing.
+    pub fn reach_limit(&self) -> f32 {
+        let room = self.active_room();
+        let max = (room.beats.len() - 1) as f32;
+        if self.world.bridge_stable {
+            return max;
+        }
+        room.beats
+            .iter()
+            .position(|b| b == STREAM_BRIDGE)
+            .map_or(max, |i| i as f32)
+    }
+
+    /// Whether the active girl may stand at this local beat right now.
+    pub fn can_stand_at(&self, local_index: usize) -> bool {
+        (local_index as f32) <= self.reach_limit()
+    }
+
+    /// Clamp within this room and within reach. Crossing a boundary requires
+    /// an explicit exit. Non-finite renderer input is rejected without
+    /// changing session state.
     pub fn set_active_pos(&mut self, beat_units: f32) -> Option<usize> {
         if !beat_units.is_finite() {
             return None;
         }
-        let max = (self.active_room().beats.len() - 1) as f32;
+        let max = self.reach_limit();
         let id = self.active_id().to_string();
         self.pos
             .get_mut(&id)
             .expect("active character has a position")
             .beat = beat_units.clamp(0.0, max);
         self.reveal_current()
+    }
+
+    // --- replay (ADR-0005: for development, never a player affordance) ----
+
+    /// Carry out one core input as a player would: walk the active girl to
+    /// where it is done, then do it. Refusals are reported, never hidden, so
+    /// a replayed checkpoint that no longer works is seen to fail.
+    pub fn drive(&mut self, input: &Input) -> Result<(), Refused> {
+        match input {
+            Input::SwitchTo { id } => {
+                if self.switch(id) {
+                    Ok(())
+                } else {
+                    Err(Refused::ByWorld(input.clone()))
+                }
+            }
+            Input::Approach { animal } => {
+                let beat = self
+                    .animals()
+                    .iter()
+                    .find(|a| &a.id == animal)
+                    .and_then(|a| a.location.clone())
+                    .ok_or_else(|| Refused::ByWorld(input.clone()))?;
+                self.walk_to(&beat)?;
+                match self.approach_here() {
+                    Some(_) => Ok(()),
+                    None => Err(Refused::ByWorld(input.clone())),
+                }
+            }
+            Input::StabilizeBridge => {
+                self.walk_to(STREAM_BRIDGE)?;
+                match self.settle_crossing() {
+                    Settle::Settled => Ok(()),
+                    _ => Err(Refused::ByWorld(input.clone())),
+                }
+            }
+            Input::Cross => {
+                self.walk_to(STREAM_BRIDGE)?;
+                match self.cross() {
+                    Crossing::Crossed => Ok(()),
+                    _ => Err(Refused::ByWorld(input.clone())),
+                }
+            }
+            Input::AwakenRift => {
+                self.awaken_rift();
+                Ok(())
+            }
+        }
+    }
+
+    /// Walk the active girl to a beat of this room, or say why she cannot.
+    fn walk_to(&mut self, beat: &str) -> Result<(), Refused> {
+        let index = self.beat_index(beat).ok_or_else(|| Refused::OutOfReach {
+            beat: beat.to_string(),
+        })?;
+        if !self.can_stand_at(index) {
+            return Err(Refused::OutOfReach {
+                beat: beat.to_string(),
+            });
+        }
+        self.set_active_pos(index as f32);
+        Ok(())
+    }
+
+    /// A session at an authored checkpoint: every input driven in order,
+    /// then the active girl placed at its beat. Any refusal, or a beat she
+    /// cannot stand at, fails the whole checkpoint.
+    pub fn at_checkpoint(checkpoint: &Checkpoint) -> Result<Session, Refused> {
+        let mut s = Session::new();
+        for input in &checkpoint.inputs {
+            s.drive(input)?;
+        }
+        s.walk_to(&checkpoint.beat)?;
+        Ok(s)
+    }
+
+    /// The world's flags and the active girl, as one comparable value: what
+    /// a search over inputs needs to tell two sessions apart.
+    pub fn signature(&self) -> (String, bool, bool, bool, Vec<(String, Mood)>) {
+        (
+            self.active_id().to_string(),
+            self.world.rift_active,
+            self.world.bridge_stable,
+            self.world.crossed,
+            self.moods.iter().map(|(k, v)| (k.clone(), *v)).collect(),
+        )
     }
 
     fn reveal_current(&mut self) -> Option<usize> {
@@ -739,6 +859,19 @@ mod room_tests {
     use super::*;
     use slavia_core::room::Exit;
 
+    /// The gorge is passable only once Donna has steadied it (the session's
+    /// own rule, not just the renderer's water): Donna walks to the bridge,
+    /// settles it, walks back, and Anya is active again at the entrance.
+    fn steadied() -> Session {
+        let mut s = Session::new();
+        s.toggle_character();
+        s.set_active_pos(3.0);
+        assert_eq!(s.settle_crossing(), Settle::Settled);
+        s.set_active_pos(0.0);
+        s.toggle_character();
+        s
+    }
+
     // Synthetic topology over the unchanged A1 vocabulary. This is a test
     // fixture, not authored A2 content or a ruling about future zone layout.
     fn split_spec() -> Spec {
@@ -863,7 +996,7 @@ mod room_tests {
 
     #[test]
     fn donna_settles_the_sheepdog_and_anya_only_hears_it_from_the_overlook() {
-        let mut s = Session::new();
+        let mut s = steadied();
         // Anya walks to the far end (beat 6); Donna to the ridge (beat 4).
         s.set_active_pos(6.0);
         s.toggle_character();
@@ -891,9 +1024,10 @@ mod room_tests {
         assert_eq!(j.open_questions("anya").count(), 1);
         assert_eq!(s.share_journal(), 0, "too far apart to tell");
 
-        // Donna walks over and tells her; the open question closes.
+        // Donna walks over and tells her: the dog, and the steadying Anya
+        // never heard of at all; the open question closes.
         s.set_active_pos(5.5);
-        assert_eq!(s.share_journal(), 1);
+        assert_eq!(s.share_journal(), 2);
         let j = s.journal();
         assert!(j.knows("anya", &dog_slept));
         assert_eq!(j.open_questions("anya").count(), 0);
@@ -912,7 +1046,7 @@ mod room_tests {
 
     #[test]
     fn anya_wakes_the_sheepdog_and_nothing_here_counts_toward_the_five_beats() {
-        let mut s = Session::new();
+        let mut s = steadied();
         s.set_active_pos(4.0);
         let (_, r) = s.approach_here().unwrap();
         assert_eq!(r, Response::Stirred);
@@ -924,7 +1058,7 @@ mod room_tests {
 
     #[test]
     fn observations_and_the_dog_survive_a_save_and_the_journal_refolds_the_same() {
-        let mut s = Session::new();
+        let mut s = steadied();
         s.set_active_pos(4.0);
         s.toggle_character();
         s.set_active_pos(4.0);
@@ -935,7 +1069,7 @@ mod room_tests {
         assert_eq!(
             data.observations.len(),
             3,
-            "Anya saw the dog; both felt the Rift"
+            "Anya saw the dog; both felt the Rift (Donna's own acts need no witness)"
         );
         let text = toml::to_string(&data).unwrap();
         let back: SaveData = toml::from_str(&text).unwrap();
@@ -952,8 +1086,22 @@ mod room_tests {
     }
 
     #[test]
+    fn the_same_session_always_saves_the_same_bytes() {
+        // On the web the save is the page's URL (ADR-0013); it must not
+        // change between two writes of one state. The position table is
+        // keyed by girl, so it has to come out in one order every time.
+        let texts: Vec<String> = (0..8)
+            .map(|_| toml::to_string(&Session::new().to_save_data()).unwrap())
+            .collect();
+        assert!(texts.iter().all(|t| t == &texts[0]), "{}", texts[0]);
+        let anya = texts[0].find("[pos.anya]").expect("anya's position");
+        let donna = texts[0].find("[pos.donna]").expect("donna's position");
+        assert!(anya < donna, "ordered by id:\n{}", texts[0]);
+    }
+
+    #[test]
     fn a_save_whose_observations_outrun_its_log_is_refused() {
-        let mut s = Session::new();
+        let mut s = steadied();
         s.set_active_pos(4.0);
         s.approach_here();
         let mut data = s.to_save_data();
@@ -967,7 +1115,7 @@ mod room_tests {
 
     #[test]
     fn the_bees_at_the_entrance_answer_and_the_magpie_at_the_overlook_does_not() {
-        let mut s = Session::new();
+        let mut s = steadied();
         assert_eq!(s.animal_here().map(|a| a.id.as_str()), Some(BEES));
         let (_, r) = s.approach_here().unwrap();
         assert_eq!(r, Response::Stirred);
@@ -989,11 +1137,11 @@ mod room_tests {
             Response::Unnatural(slavia_core::Nature::RiftTouched)
         );
         let j = s.journal();
-        assert_eq!(j.entries.len(), 4);
-        assert_eq!(j.entries[0].view.len(), 2, "both at the entrance");
-        assert_eq!(j.entries[2].view.len(), 1, "Donna was five beats behind");
+        assert_eq!(j.entries.len(), 5, "the steadying is an entry too");
+        assert_eq!(j.entries[1].view.len(), 2, "both at the entrance");
+        assert_eq!(j.entries[3].view.len(), 1, "Donna was five beats behind");
         assert_eq!(
-            j.entries[3].view.len(),
+            j.entries[4].view.len(),
             2,
             "then beside her at the overlook"
         );
@@ -1001,7 +1149,7 @@ mod room_tests {
 
     #[test]
     fn the_rift_disrupts_every_animal_a_girl_has_reached() {
-        let mut s = Session::new();
+        let mut s = steadied();
         s.approach_here();
         s.set_active_pos(4.0);
         s.approach_here();

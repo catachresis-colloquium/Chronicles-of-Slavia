@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= ADR-0012: Developer checkpoints are replays, gated twice, authored in the SGS
+:status: accepted
+:date: 2026-12-28
+
+== Context
+
+ADR-0005 forbids temporal rollback as a game primitive and allows replay
+from the input log for development, provided it never surfaces to players.
+The Christmas sketch has a reviewer page (eleven checkpoints, a playtest
+log, mark-this-spot notes) behind a `?review` query string. The engine had
+nothing: a reviewer wanting the fracture played the whole of Zone A.
+
+Three questions were open, and one was answered by experiment:
+
+. *Where a checkpoint is defined.* The elegant option was to derive every
+  checkpoint from the beats by search over the pure core, with no authored
+  data at all. Tried first (`checkpoint::derived`): breadth-first search
+  over the core's inputs, through the session, until a girl can stand at
+  the beat. It reaches every beat of Zone A and is minimal, and that is its
+  limit. The near bank needs no input; every far-bank beat needs exactly
+  `switch-to donna, stabilize-bridge`. The fracture arrives without the
+  Rift awake; the overlook without the magpie met. "Stand here" is all the
+  core can be asked, and a reviewer wants "here, after this happened".
+. *How reviewer mode is kept from players.* A cargo feature alone means a
+  developer build shows it to anyone who runs it; an environment variable
+  alone means the code ships in every binary.
+. *How a reviewer gets to a spot.* The sketch's page is UI; ADR-0005 says a
+  UI toggle is the wrong shape for players, and a script under Xvfb cannot
+  click.
+
+Doing the experiment exposed a hole: the only thing stopping a girl
+standing past the gorge was the renderer's water. The session, which is
+the rules layer the renderer skins, let `set_active_pos` go anywhere, so a
+headless walk could reach the overlook with nothing steadied.
+
+== Decision
+
+. *The session owns the crossing rule.* `Session::reach_limit` is the
+  bridge until the crossing is passable and the whole path after;
+  `set_active_pos` clamps to it and `can_stand_at` reports it. The renderer's
+  water draws the same rule and no longer holds it alone. Five tests that
+  had teleported past the gorge now steady it first.
+. *A checkpoint is a core input list and a beat, replayed through the
+  session.* `Session::drive` carries out one input as a player would, walking
+  the active girl to where it is done and reporting any refusal;
+  `Session::at_checkpoint` drives the list and places the girl. Nothing is
+  snapshotted.
+. *Checkpoints are authored in the SGS* as `[[checkpoints]]` with `id`,
+  `beat` and `inputs` (ADR-0006: the SGS is the authoring schema). The core
+  validates every reference at load; zone-a's tests replay every authored
+  checkpoint and fail on one that no longer arrives. Zone A authors seven.
+  The derived set stays as the reachability proof (every beat reachable by
+  play, deterministic) and as the fallback for a spec that authors none.
+. *Two gates, both required.* The `dev` cargo feature compiles reviewer mode
+  in; `SLAVIA_REVIEW` in the environment switches it on for a launch. A
+  release binary cannot contain it and a dev binary does not show it by
+  accident. A player build given `--checkpoint` refuses out loud with exit
+  code 2, as does a dev build without the variable.
+. *Two entries.* `--checkpoint <id>` starts play at the checkpoint with no
+  menu, for scripts and screenshot runs. A Review nav entry and panel, listed
+  only while both gates are open, offers the same checkpoints as buttons with
+  their inputs shown.
+. *A review run never writes the player's save.* Both save paths (the
+  per-beat autosave and the autosave on leaving play) are skipped while a
+  checkpoint session is live. Found on screen, not by inspection: the first
+  run overwrote the save through the per-beat path after the teardown guard
+  was in place.
+
+Not done, deliberately: the sketch's playtest log and mark-this-spot notes
+(a reviewer's notebook is a separate concern from reaching a spot); a `be`
+or Zone B checkpoint set (no content yet).
+
+== Consequences
+
+Positive:
+
+* A reviewer reaches the fracture in one command; the gate is proven by
+  replay and by test, not by trust.
+* The crossing rule now lives where the rules live. A headless player
+  cannot cheat the gorge, and the derivation proves every beat is reachable
+  by honest play.
+* `tests/determinism.rs` and the checkpoint replay rest on the same event
+  log, so a change that breaks one breaks both.
+
+Negative:
+
+* Authored checkpoints repeat their shared prefix in the SGS; there is no
+  "after" reference between them. Cheap to read, more to edit.
+* The nav column grows a ninth entry in review mode; the Cyrillic tables
+  carry three English keys for it, marked as developer text.
+
+Neutral:
+
+* `just lint` now also lints the headless `dev` build, so the gate covers
+  the reviewer code.

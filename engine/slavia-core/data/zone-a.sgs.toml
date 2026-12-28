@@ -106,3 +106,77 @@ text = "The Rift awakens. The birds stop answering normally."
 [[rooms]]
 id = "border-path"
 beats = ["forest-entrance", "bird-grove", "shrine", "stream-bridge", "ridge-path", "overlook", "fracture"]
+
+# Developer checkpoints (ADR-0005: replay from inputs; ADR-0012: reviewer
+# mode is compiled in with the `dev` feature and switched on with
+# SLAVIA_REVIEW, never a player affordance). Each names the beat a reviewer
+# stands at and the core inputs that put the world there; zone-a's tests
+# replay every one and refuse a checkpoint that no longer arrives. The
+# shortest path to each beat is derived by search, not written here; these
+# are the spots that a shortest path does not describe.
+[[checkpoints]]
+id = "entrance"
+beat = "forest-entrance"
+
+[[checkpoints]]
+id = "grove-birds-answered"
+beat = "bird-grove"
+inputs = [
+  { input = "approach", animal = "grove-birds" },
+  { input = "switch-to", id = "donna" },
+  { input = "approach", animal = "grove-birds" },
+]
+
+[[checkpoints]]
+id = "shrine"
+beat = "shrine"
+inputs = [{ input = "approach", animal = "grove-birds" }]
+
+[[checkpoints]]
+id = "bridge-steadied"
+beat = "stream-bridge"
+inputs = [
+  { input = "approach", animal = "grove-birds" },
+  { input = "switch-to", id = "donna" },
+  { input = "approach", animal = "grove-birds" },
+  { input = "stabilize-bridge" },
+]
+
+[[checkpoints]]
+id = "ridge-dog-asleep"
+beat = "ridge-path"
+inputs = [
+  { input = "approach", animal = "grove-birds" },
+  { input = "switch-to", id = "donna" },
+  { input = "approach", animal = "grove-birds" },
+  { input = "stabilize-bridge" },
+  { input = "cross" },
+  { input = "approach", animal = "sheepdog" },
+]
+
+[[checkpoints]]
+id = "overlook-magpie"
+beat = "overlook"
+inputs = [
+  { input = "approach", animal = "grove-birds" },
+  { input = "switch-to", id = "donna" },
+  { input = "approach", animal = "grove-birds" },
+  { input = "stabilize-bridge" },
+  { input = "cross" },
+  { input = "approach", animal = "sheepdog" },
+  { input = "approach", animal = "magpie" },
+]
+
+[[checkpoints]]
+id = "fracture"
+beat = "fracture"
+inputs = [
+  { input = "approach", animal = "grove-birds" },
+  { input = "switch-to", id = "donna" },
+  { input = "approach", animal = "grove-birds" },
+  { input = "stabilize-bridge" },
+  { input = "cross" },
+  { input = "approach", animal = "sheepdog" },
+  { input = "approach", animal = "magpie" },
+  { input = "awaken-rift" },
+]

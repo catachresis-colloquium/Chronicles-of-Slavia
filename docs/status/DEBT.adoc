@@ -171,7 +171,9 @@ The original findings, retained for the record:
 | CODE-5
 | *The save file lives next to the executable* (`chronicles-of-slavia-save.toml`),
   not an OS-appropriate save directory. Deliberate v1 simplification, flagged in
-  `save.rs` itself.
+  `store.rs` itself. _Narrowed 2026-12-28 (ADR-0013): where text lives is now one
+  module's business, and the web keeps it in the URL fragment; only the desktop
+  location is still the v1 one._
 | medium
 
 | CODE-6

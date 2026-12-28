@@ -5,15 +5,15 @@
 //! `session` and `save`, so the headless build can test the round trip and
 //! the scale rules without Bevy.
 //!
-//! The file is `chronicles-of-slavia-settings.toml`, beside the save file
-//! (same deliberate v1 location, see `save::data_dir`). It is separate from
-//! the save because preferences belong to the player, not to the chronicle:
+//! Kept in the settings slot of `store` (a file beside the save on the
+//! desktop, the page's URL fragment on the web). It is separate from the
+//! save because preferences belong to the player, not to the chronicle:
 //! starting a new chronicle must not reset them.
 
 use crate::locale::Lang;
+use crate::store::{self, Slot};
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
-use std::{fs, io};
+use std::io;
 
 #[derive(Serialize, Deserialize, Clone, Copy, Default, PartialEq, Eq, Debug)]
 #[serde(default)]
@@ -68,30 +68,23 @@ pub fn contrast_level(r: f32, g: f32, b: f32) -> f32 {
     }
 }
 
-fn path() -> PathBuf {
-    crate::save::data_dir().join("chronicles-of-slavia-settings.toml")
-}
-
-/// Missing or unreadable file means defaults: a broken settings file must
-/// never stop the game from starting.
+/// Missing or unreadable settings mean defaults: a broken settings store
+/// must never stop the game from starting.
 pub fn read() -> Prefs {
-    read_from(&path())
+    parse(store::read(Slot::Settings))
 }
 
 pub fn write(prefs: &Prefs) -> io::Result<()> {
-    write_to(&path(), prefs)
+    store::write(Slot::Settings, &render(prefs)?)
 }
 
-fn read_from(p: &std::path::Path) -> Prefs {
-    fs::read_to_string(p)
-        .ok()
-        .and_then(|text| toml::from_str(&text).ok())
+fn parse(text: Option<String>) -> Prefs {
+    text.and_then(|t| toml::from_str(&t).ok())
         .unwrap_or_default()
 }
 
-fn write_to(p: &std::path::Path, prefs: &Prefs) -> io::Result<()> {
-    let text = toml::to_string(prefs).map_err(io::Error::other)?;
-    fs::write(p, text)
+fn render(prefs: &Prefs) -> io::Result<String> {
+    toml::to_string(prefs).map_err(io::Error::other)
 }
 
 #[cfg(test)]
@@ -126,20 +119,17 @@ mod tests {
     }
 
     #[test]
-    fn unreadable_file_means_defaults() {
-        let dir = std::env::temp_dir().join(format!("slavia-prefs-{}", std::process::id()));
-        fs::create_dir_all(&dir).unwrap();
-        let p = dir.join("settings.toml");
-        assert_eq!(read_from(&p), Prefs::default());
-        fs::write(&p, "this is not toml = = =").unwrap();
-        assert_eq!(read_from(&p), Prefs::default());
+    fn unreadable_settings_mean_defaults() {
+        assert_eq!(parse(None), Prefs::default());
+        assert_eq!(
+            parse(Some("this is not toml = = =".into())),
+            Prefs::default()
+        );
         let want = Prefs {
             high_contrast: true,
             ..Prefs::default()
         };
-        write_to(&p, &want).unwrap();
-        assert_eq!(read_from(&p), want);
-        fs::remove_dir_all(&dir).unwrap();
+        assert_eq!(parse(Some(render(&want).unwrap())), want);
     }
 
     #[test]

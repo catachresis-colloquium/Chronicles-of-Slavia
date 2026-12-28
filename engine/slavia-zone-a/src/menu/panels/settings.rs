@@ -93,7 +93,15 @@ fn row(
 
 pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale, settings: &UiSettings) {
     super::heading(p, font, &loc.text("nav.settings.title"));
-    super::body(p, font, &loc.text("settings.intro"));
+    // Where the settings live differs by build (ADR-0013): a file on the
+    // desktop, the page's link on the web. Say the true one.
+    let kept = if cfg!(target_arch = "wasm32") {
+        "settings.kept.web"
+    } else {
+        "settings.kept.desktop"
+    };
+    let intro = format!("{} {}", loc.text(kept), loc.text("settings.intro"));
+    super::body(p, font, &intro);
     row(
         p,
         font,

@@ -21,6 +21,8 @@ pub enum MenuView {
     Ums,
     Settings,
     Credits,
+    /// Developer checkpoints; offered only while reviewer mode is on.
+    Review,
 }
 
 /// Which panel the centre pane currently shows. Defaults to `NewChronicle`,
@@ -75,6 +77,7 @@ pub fn label(view: MenuView) -> (&'static str, &'static str, char) {
         MenuView::Ums => ("nav.ums.title", "nav.ums.sub", 'U'),
         MenuView::Settings => ("nav.settings.title", "nav.settings.sub", 'S'),
         MenuView::Credits => ("nav.credits.title", "nav.credits.sub", 'I'),
+        MenuView::Review => ("nav.review.title", "nav.review.sub", 'V'),
     }
 }
 
@@ -128,6 +131,7 @@ pub fn keyboard_shortcuts(
             'U' => KeyCode::KeyU,
             'S' => KeyCode::KeyS,
             'I' => KeyCode::KeyI,
+            'V' => KeyCode::KeyV,
             _ => continue,
         };
         if keys.just_pressed(code) {

@@ -62,6 +62,16 @@ const NAV_ORDER: [MenuView; 8] = [
     MenuView::Credits,
 ];
 
+/// The nav as offered: the eight views, and Review only while reviewer
+/// mode is on (ADR-0012), so a player build never lists it.
+fn nav_order() -> Vec<MenuView> {
+    let mut order = NAV_ORDER.to_vec();
+    if crate::checkpoint::review_enabled() {
+        order.push(MenuView::Review);
+    }
+    order
+}
+
 pub fn spawn_shell(
     mut commands: Commands,
     mut current: ResMut<CurrentPanel>,
@@ -153,7 +163,7 @@ pub fn spawn_shell(
                 })
                 .insert(BorderColor::all(theme::line()))
                 .with_children(|nav| {
-                    for view in NAV_ORDER {
+                    for view in nav_order() {
                         let enabled = match view {
                             MenuView::Continue => save_slot.0.is_some(),
                             _ => true,

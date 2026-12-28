@@ -66,7 +66,24 @@ reviewed them. `cargo test` proves each table complete against the English one
 and every character present in the bundled PT Serif. Run via `cargo run`
 (or set `BEVY_ASSET_ROOT` to `slavia-zone-a/`) so the bundled fonts are found;
 started bare from `target/debug` the binary draws the scene with no text.
-Controls also print to the terminal:
+Controls also print to the terminal.
+
+The web build (ADR-0013) is `just web`, which needs the `wasm32-unknown-unknown`
+target and `wasm-bindgen-cli` at the version `Cargo.lock` pins, builds with
+the `web` cargo profile (ADR-0014: about 14 MB, four minutes), fails if the
+wasm passes the budget in the Justfile, and writes `engine/dist/web` (page,
+glue, wasm, fonts). `just web-serve` serves it with
+`miniserve` on port 8787. On the web the save and the settings live in the
+page's URL fragment: the address bar is the save, a bookmark is a save slot,
+and nothing is written to the device. Reviewer mode is desktop-only.
+
+Developer checkpoints (ADR-0012) need two things: a build with the `dev`
+feature and `SLAVIA_REVIEW` set in the environment. Then
+`cargo run --features dev -- --checkpoint fracture` starts play at the
+fracture with no menu, and the menu gains a Review entry [V] listing every
+checkpoint the SGS authors (`[[checkpoints]]` in `zone-a.sgs.toml`). A review
+run never writes the player's save. Without the feature, or without the
+variable, `--checkpoint` refuses with exit code 2. Controls:
 
 [cols="1,3",options="header"]
 |===

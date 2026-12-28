@@ -45,6 +45,9 @@ pub struct Spec {
     /// Spatial grouping and directed traversal links, authored in the SGS.
     #[serde(default)]
     pub rooms: Vec<crate::room::Room>,
+    /// Developer checkpoints: named replays to a beat (ADR-0005, dev only).
+    #[serde(default)]
+    pub checkpoints: Vec<crate::checkpoint::Checkpoint>,
 }
 
 impl Spec {
@@ -52,6 +55,7 @@ impl Spec {
     pub fn from_toml(source: &str) -> Result<Self, SpecError> {
         let mut spec: Self = toml::from_str(source).map_err(SpecError::from)?;
         crate::room::prepare(&mut spec).map_err(SpecError::Rooms)?;
+        crate::checkpoint::validate(&spec).map_err(SpecError::Checkpoints)?;
         Ok(spec)
     }
 
