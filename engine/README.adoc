@@ -99,6 +99,10 @@ variable, `--checkpoint` refuses with exit code 2. Controls:
 | `Esc` | Back to the menu
 |===
 
+On the menu the nav and the panel scroll: the wheel over either, and on the
+panel `↑`/`↓` a step, `PageUp`/`PageDown` a screen, `Home`/`End` the whole
+way. A thin gold thumb beside a column shows while there is more below.
+
 Every act the rules core answers, refused or not, is printed to the terminal
 as it happens and saved in order as the core's event log (`slavia_core::event`).
 "Continue" rebuilds the world by replaying that log and refuses a save whose

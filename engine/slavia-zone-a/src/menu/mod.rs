@@ -21,6 +21,7 @@ mod heroine;
 pub mod nav;
 mod opening;
 mod panels;
+pub mod scroll;
 mod shell;
 pub mod theme;
 
@@ -172,6 +173,10 @@ impl Plugin for MenuPlugin {
                     panels::begin_chronicle,
                     panels::continue_chronicle,
                     panels::review::start_checkpoint,
+                    scroll::reset,
+                    scroll::wheel,
+                    scroll::keys,
+                    scroll::draw_thumb,
                 )
                     .chain()
                     .run_if(in_state(AppState::MenuShell)),

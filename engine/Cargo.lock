@@ -3443,7 +3443,7 @@ dependencies = [
  "slavia-core",
  "slavia-renderer",
  "toml",
- "ttf-parser 0.21.1",
+ "ttf-parser 0.25.1",
  "wasm-bindgen",
  "web-sys",
 ]
