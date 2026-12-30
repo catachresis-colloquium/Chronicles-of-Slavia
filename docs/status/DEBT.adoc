@@ -227,11 +227,22 @@ The original findings, retained for the record:
   it layer by layer. First layer done 2026-12-30: land polygons (Natural Earth) through
   the tool, parchment over a cooled sea in the painter, lines in ink on it. Second
   layer done the same day: Terrarium heights through the tool, hillshade and
-  hypsometric tint in the painter. Next: region names, contour bands, then the
+  hypsometric tint in the painter. Region names lettered the same day as UI text
+  over the picture (CODE-13 for the sheet). Next: contour bands, then the
   illustrated style if ever.
   Until then any change of frame or place means repainting by hand. 3.1 MB joins the
   web page's assets (not the wasm); the web build was not re-measured.
 | medium
+
+| CODE-13
+| *The painted sheet carries no lettering.* Region names are Bevy text nodes over
+  the Chapter Map (localised, crisp, anchored by each region's `lat`/`lon`/`tilt`/
+  `paint` in the SGS), which is right for the screen. The painter's own sheet
+  (`menu::map::paint`, the PPM dump) has no glyphs, so it is not a printable map.
+  When one is wanted: a pure-Rust glyph rasteriser over the bundled PT Serif in the
+  renderer, taking the same anchors and the locale's strings, as a sheet-export
+  step. Owner's decision of 2026-12-30: UI text now, sheet later.
+| low
 
 | CODE-11
 | *(resolved 2026-12-30 by the heights layer; kept for the record)* The atlas has

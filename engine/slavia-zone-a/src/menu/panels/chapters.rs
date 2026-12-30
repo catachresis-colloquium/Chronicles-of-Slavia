@@ -6,7 +6,9 @@
 //! 08-level1-five-zone-map.md` and `23-level-scope-and-pacing.md`: only
 //! Zone A is built). The picture is the painted relief where the SGS has
 //! one, with the atlas's lines showing until it loads; the story places
-//! are marks over it at their painted positions. The caption says where
+//! are marks over it at their painted positions, and the regions' names
+//! are lettered over it at theirs, light with a shadow so they read on
+//! the dark painting. The caption says where
 //! the picture comes from. The places' cards follow, then the chapters.
 
 use super::{body, card, heading};
@@ -51,8 +53,41 @@ pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale, map: &
         pic.spawn((ImageNode::new(map.handle.clone()), full.clone()));
         if let Some(r) = &map.relief {
             pic.spawn((ImageNode::new(r.handle.clone()), full));
-            // Marks at the painted positions, crisp at any panel width.
+            // Region names lettered over the picture at their anchors,
+            // turned to follow a range or a river; UI text, so the locale
+            // and the panel's width both apply.
             if let Some(atlas) = atlas {
+                for region in &atlas.regions {
+                    let Some(pos) = region.paint else { continue };
+                    pic.spawn((
+                        Text::new(loc.text(&format!("atlas.region.{}", region.id))),
+                        TextFont {
+                            font: font.regular.clone(),
+                            font_size: 12.0,
+                            ..default()
+                        },
+                        // Light on the dark painting, with a shadow so it
+                        // reads over the ranges; the painter's own sheet,
+                        // when it takes over, will want the map ink instead.
+                        TextColor(theme::ink()),
+                        TextShadow {
+                            offset: Vec2::splat(1.0),
+                            color: theme::night(),
+                        },
+                        Node {
+                            position_type: PositionType::Absolute,
+                            left: Val::Percent(pos.x as f32 * 100.0),
+                            top: Val::Percent(pos.y as f32 * 100.0),
+                            ..default()
+                        },
+                        UiTransform {
+                            translation: Val2::new(Val::Percent(-50.0), Val::Percent(-50.0)),
+                            rotation: Rot2::degrees(region.tilt as f32),
+                            ..default()
+                        },
+                    ));
+                }
+                // Marks at the painted positions, crisp at any panel width.
                 for place in &atlas.places {
                     let Some(pos) = place.paint else { continue };
                     let visited = place.zone.is_some();

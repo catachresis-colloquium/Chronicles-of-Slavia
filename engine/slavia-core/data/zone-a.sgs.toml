@@ -205,7 +205,10 @@ west = 17.5
 east = 35.5
 sha256 = "058ad603e501ed05b8ba0e12b47e063cf68d599ef01119b3c2a46cc276547a4e"
 
-# Regions are the map's labels (text key atlas.region.<id>). Story places are
+# Regions are the map's labels (text key atlas.region.<id>): each is lettered
+# at lat/lon (the label's anchor, set clear of the marks, not the feature's
+# centre), turned `tilt` degrees clockwise to follow a range or a river, and
+# carries its `paint` position on the relief like a place. Story places are
 # real coordinates and imagined sites, from the sketch's cards (text keys
 # atlas.<id>.name and atlas.<id>.note); `kind` is the card's icon. Coordinates
 # locate regions, not a claim that the places or their architecture exist.
@@ -213,38 +216,68 @@ sha256 = "058ad603e501ed05b8ba0e12b47e063cf68d599ef01119b3c2a46cc276547a4e"
 [[atlas.regions]]
 id = "ukrainian-carpathians"
 name = "Ukrainian Carpathians"
+lat = 47.9
+lon = 23.4
+tilt = 28
+paint = { x = 0.3278, y = 0.1843 }
 
 [[atlas.regions]]
 id = "southern-carpathians"
 name = "Southern Carpathians"
+lat = 44.9
+lon = 25.8
+paint = { x = 0.4611, y = 0.4822 }
 
 [[atlas.regions]]
 id = "danube-gorge"
 name = "Danube gorge"
+lat = 44.0
+lon = 21.0
+paint = { x = 0.1944, y = 0.5716 }
 
 [[atlas.regions]]
 id = "rila-mountains"
 name = "Rila mountains"
+lat = 41.4
+lon = 23.2
+paint = { x = 0.3167, y = 0.8298 }
 
 [[atlas.regions]]
 id = "balkan-mountains"
 name = "Balkan mountains"
+lat = 43.4
+lon = 25.3
+paint = { x = 0.4333, y = 0.6312 }
 
 [[atlas.regions]]
 id = "dobruja"
 name = "Dobruja"
+lat = 43.75
+lon = 29.1
+paint = { x = 0.6444, y = 0.5964 }
 
 [[atlas.regions]]
 id = "danube-delta"
 name = "Danube delta"
+lat = 44.5
+lon = 30.3
+paint = { x = 0.7111, y = 0.5220 }
 
 [[atlas.regions]]
 id = "black-sea-coast"
 name = "Black Sea coast"
+lat = 46.4
+lon = 32.3
+tilt = 32
+paint = { x = 0.8222, y = 0.3333 }
 
 [[atlas.regions]]
 id = "dniester-valley"
 name = "Dniester valley"
+lat = 47.0
+lon = 28.9
+tilt = 40
+paint = { x = 0.6333, y = 0.2737 }
 
 [[atlas.places]]
 id = "border-path"

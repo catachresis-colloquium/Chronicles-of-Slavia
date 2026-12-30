@@ -57,11 +57,18 @@ pub struct PaintPos {
 }
 
 /// A region the map labels. `name` is the source text; the locale key is
-/// `atlas.region.<id>` (ADR-0011).
+/// `atlas.region.<id>` (ADR-0011). The label sits at `lat`, `lon`, turned
+/// `tilt` degrees clockwise so lettering can follow a range or a river;
+/// `paint` is its place on the painted relief, like a place's.
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct Region {
     pub id: String,
     pub name: String,
+    pub lat: f64,
+    pub lon: f64,
+    #[serde(default)]
+    pub tilt: f64,
+    pub paint: Option<PaintPos>,
 }
 
 /// A story site: a real coordinate, an imagined place. `name` and `note`
@@ -132,6 +139,12 @@ impl Atlas {
             if !seen.insert(&r.id) {
                 out.push(format!("region {} is listed twice", r.id));
             }
+            if !self.bounds.contains(r.lon, r.lat) {
+                out.push(format!("region {} is labelled outside the frame", r.id));
+            }
+            if let Some(problem) = Self::paint_problem(&self.relief, r.paint) {
+                out.push(format!("region {} {problem}", r.id));
+            }
         }
         let mut seen = std::collections::BTreeSet::new();
         for p in &self.places {
@@ -144,17 +157,23 @@ impl Atlas {
             if !self.bounds.contains(p.lon, p.lat) {
                 out.push(format!("place {} is outside the frame", p.id));
             }
-            match (&self.relief, p.paint) {
-                (Some(_), None) => out.push(format!("place {} has no paint position", p.id)),
-                (_, Some(pos))
-                    if !(0.0..=1.0).contains(&pos.x) || !(0.0..=1.0).contains(&pos.y) =>
-                {
-                    out.push(format!("place {} is painted off the picture", p.id))
-                }
-                _ => {}
+            if let Some(problem) = Self::paint_problem(&self.relief, p.paint) {
+                out.push(format!("place {} {problem}", p.id));
             }
         }
         out
+    }
+
+    /// With a relief, everything drawn over it needs a position on it, and
+    /// that position must be on the picture.
+    fn paint_problem(relief: &Option<Relief>, paint: Option<PaintPos>) -> Option<&'static str> {
+        match (relief, paint) {
+            (Some(_), None) => Some("has no paint position"),
+            (_, Some(pos)) if !(0.0..=1.0).contains(&pos.x) || !(0.0..=1.0).contains(&pos.y) => {
+                Some("is painted off the picture")
+            }
+            _ => None,
+        }
     }
 
     pub fn region(&self, id: &str) -> Option<&Region> {

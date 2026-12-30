@@ -141,6 +141,11 @@ chronicle, not a second record of it.
   column, as the sketch did, so the Crimea line is an admin line and is
   drawn faint. The picture is a plain map and nothing in the game draws
   the data yet; relief and contours remain.
+* _2026-12-30, region names:_ each region in the SGS carries a label anchor
+  (`lat`, `lon`, a `tilt` in degrees to follow a range or a river, and its
+  `paint` position on the relief, checked like a place's). The Chapter Map
+  letters them as UI text in PT Serif over the picture, so the locale and
+  the panel's width apply; the painted sheet stays unlettered (CODE-13).
 * _2026-12-30, the painter's second layer, heights:_ the tool fetches the
   Terrarium tiles under the frame (zoom 8, 99 tiles, each named by hash in
   the manifest with the registry's citation line), decodes them and

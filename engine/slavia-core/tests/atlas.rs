@@ -154,6 +154,8 @@ bounds = { west = 20.0, east = 34.0, south = 41.0, north = 49.5 }
 [[atlas.regions]]
 id = "rila"
 name = "Rila mountains"
+lat = 42.1
+lon = 23.5
 
 [[atlas.places]]
 id = "painted-cloister"
@@ -207,6 +209,9 @@ relief = { file = "x.webp", width = 10, height = 10, west = 17.5, east = 35.5, s
 [[atlas.regions]]
 id = "rila"
 name = "Rila"
+lat = 42.1
+lon = 23.5
+paint = { x = 0.3, y = 0.8 }
 
 [[atlas.places]]
 id = "a"
@@ -260,4 +265,69 @@ fn the_bundled_lines_cover_the_frame_with_the_five_layers() {
     assert!(l.layer("land").unwrap().lines.iter().all(|x| x.closed));
     assert!(l.layer("water").unwrap().lines.len() > 20);
     assert!(l.layer("nope").is_none());
+}
+
+#[test]
+fn every_region_is_lettered_in_the_frame_and_on_the_picture() {
+    let atlas = slavia_core::zone_a().atlas.unwrap();
+    assert_eq!(atlas.regions.len(), 9);
+    for r in &atlas.regions {
+        assert!(
+            atlas.bounds.contains(r.lon, r.lat),
+            "{} off the frame",
+            r.id
+        );
+        let p = r
+            .paint
+            .unwrap_or_else(|| panic!("{} has no paint position", r.id));
+        assert!(
+            (0.0..=1.0).contains(&p.x) && (0.0..=1.0).contains(&p.y),
+            "{}",
+            r.id
+        );
+        assert!(
+            r.tilt.abs() <= 60.0,
+            "{} is tilted past reading: {}",
+            r.id,
+            r.tilt
+        );
+        // Longitude runs linearly across the painting (17.5..35.5 E).
+        let x = (r.lon - 17.5) / 18.0;
+        assert!((p.x - x).abs() < 0.002, "{}: paint x {} vs {x}", r.id, p.x);
+    }
+}
+
+#[test]
+fn a_region_lettered_off_the_frame_or_without_a_paint_position_is_a_problem() {
+    let toml = r#"
+[meta]
+level = "L"
+zone = "Z"
+name = "N"
+
+[atlas]
+frame = "f"
+bounds = { west = 20.0, east = 34.0, south = 41.0, north = 49.5 }
+relief = { file = "x.webp", width = 10, height = 10, west = 17.5, east = 35.5, sha256 = "0" }
+
+[[atlas.regions]]
+id = "far"
+name = "Far"
+lat = 55.0
+lon = 25.0
+"#;
+    let spec = Spec::from_toml(toml).unwrap();
+    let problems = spec.atlas.unwrap().problems();
+    assert!(
+        problems
+            .iter()
+            .any(|p| p == "region far is labelled outside the frame"),
+        "{problems:?}"
+    );
+    assert!(
+        problems
+            .iter()
+            .any(|p| p == "region far has no paint position"),
+        "{problems:?}"
+    );
 }
