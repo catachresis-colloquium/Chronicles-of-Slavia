@@ -220,12 +220,14 @@ The original findings, retained for the record:
 | low
 
 | CODE-11
-| *The atlas has no tool and no raster.* ADR-0015 rules the relief as derived data
-  produced by a Rust tool (`slavia-atlas`: fetch Terrarium tiles and Natural Earth
-  lines, band, paint, write a manifest) and refuses the sketch's 3.1 MB WebP because
-  its recipe (`terrain/ink.cjs`, Node) is not in the repo. Until the tool exists the
-  Chapter Map stays three text cards. First milestone: the vector layers alone.
-  The `[atlas]` SGS section has no parser yet either; add it with the tool.
+| *The atlas has no relief and nothing draws it.* ADR-0015 rules the relief as derived
+  data produced by a Rust tool and refuses the sketch's 3.1 MB WebP because its
+  recipe (`terrain/ink.cjs`, Node) is not in the repo. Milestone one is done
+  (2026-12-30): `slavia-atlas` writes the vector layers, the vendored clipped sources,
+  a picture and a manifest, held by tests. Remaining: Terrarium contours and the
+  painted relief (fetch, band, paint, manifest); a consumer in the game (the Chapter
+  Map still shows three text cards; `layers.toml` is read by tests only); the
+  `[[atlas.places]]` list is empty and its text keys do not exist yet.
 | medium
 
 | CODE-9

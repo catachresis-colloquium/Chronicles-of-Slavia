@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
+
+[package]
+name = "slavia-atlas"
+version = "0.0.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "The atlas tool (ADR-0015): fetches reference data for the Chronicle I frame and writes the map's data, a picture of it, and a manifest naming every source."
+publish = false
+
+[dependencies]
+slavia-core = { path = "../slavia-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1.1"
+sha2 = "0.10"
+ureq = "3"

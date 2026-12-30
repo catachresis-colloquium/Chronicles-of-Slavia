@@ -180,3 +180,16 @@ inputs = [
   { input = "approach", animal = "magpie" },
   { input = "awaken-rift" },
 ]
+
+# --- Atlas (ADR-0015) --------------------------------------------------------
+# The frame is the cadastre's: the Danube in relation to the Rhodopes and the
+# Carpathians, the western Black Sea at the edge; Belarus deliberately not yet
+# in it. Reference lines and relief are derived by `slavia-atlas` from sources
+# its manifest names (data/atlas/manifest.toml); only what is authored is here.
+[atlas]
+frame = "chronicle-i"
+bounds = { west = 20.0, east = 34.0, south = 41.0, north = 49.5 }
+contours_m = [800, 1400]
+
+# Story places: real coordinates, imagined sites. Text keys atlas.<id>.name
+# and .note; the sketch's cards are the reference. None authored yet.

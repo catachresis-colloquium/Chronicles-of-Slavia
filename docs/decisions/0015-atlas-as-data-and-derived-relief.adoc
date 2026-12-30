@@ -120,6 +120,15 @@ chronicle, not a second record of it.
 
 == Consequences
 
+* _2026-12-30, milestone one landed:_ `slavia-atlas` fetches the four Natural
+  Earth files pinned at v5.1.2, clips them to the SGS frame and writes
+  `layers.toml`, the vendored clipped sources, `chronicle-i.svg` and the
+  manifest; `cargo test -p slavia-atlas` holds the outputs to the manifest's
+  hashes and the frame. Borders use Natural Earth's Ukraine point-of-view
+  column, as the sketch did, so the Crimea line is an admin line and is
+  drawn faint. The picture is a plain map and nothing in the game draws
+  the data yet; relief and contours remain.
+
 * No map lands until the tool exists; the Chapter Map panel keeps its
   honest text cards. This is the cost of refusing a binary with no recipe.
 * The sketch's relief is not lost: it stays in the prototype file as a

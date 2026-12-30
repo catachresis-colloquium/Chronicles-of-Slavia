@@ -129,6 +129,22 @@ leaving play.
 Build note: uses Bevy's `x11` backend only (no `wayland`), so it builds without
 `libwayland-dev`. Add the `wayland` feature back if that dev lib is installed.
 
+== The atlas tool
+
+`slavia-atlas` (ADR-0015) turns reference data into the map's data. It reads
+the frame from the SGS (`[atlas]` in `zone-a.sgs.toml`), fetches the pinned
+Natural Earth 1:10m files into a cache outside the repo (`~/.cache/slavia-atlas`
+or `$SLAVIA_ATLAS_CACHE`), clips and simplifies them to half a pixel of a
+2160-wide picture, and writes `slavia-core/data/atlas/`: `layers.toml` (the
+lines the renderer will draw), `sources/` (the frame-clipped upstream,
+vendored), `chronicle-i.svg` (the picture, for eyes) and `manifest.toml`
+(every source with URL, version, licence, attribution and SHA-256; every
+output with its hash). Run it with `just atlas`; `cargo test -p slavia-atlas`
+fails if an output was edited by hand or is stale against the frame. Borders
+follow Natural Earth's Ukraine point-of-view column, as the sketch did. Relief
+and contours (Terrarium) are the next milestone; nothing draws `layers.toml`
+in the game yet.
+
 == Status
 
 Milestone *M2* — Bevy selected as the production renderer over the tested core.

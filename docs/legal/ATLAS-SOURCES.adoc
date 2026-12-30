@@ -13,9 +13,12 @@ re-checked against each source's own page when a fetch is first made
 |===
 | Source | What | Licence | Attribution
 
-| Natural Earth, 1:10m cultural and physical vectors (`naturalearthdata.com`)
-| Coastline, Admin 0 land boundaries (Ukraine point of view), rivers and lake
-  centrelines, former reservoir outlines
+| Natural Earth, 1:10m cultural and physical vectors (`naturalearthdata.com`),
+  pinned at release v5.1.2 as published in the `nvkelso/natural-earth-vector`
+  repository (GeoJSON); hashes in `engine/slavia-core/data/atlas/manifest.toml`
+| Coastline, Admin 0 land boundary lines (drawn under Natural Earth's Ukraine
+  point-of-view column, `FCLASS_UA`, as the sketch did), rivers and lake
+  centrelines, lakes and reservoirs
 | Public domain. No permission needed, no attribution required.
 | Courtesy line used anyway: "Made with Natural Earth."
 

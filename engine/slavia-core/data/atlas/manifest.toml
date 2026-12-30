@@ -1,0 +1,84 @@
+# Written by slavia-atlas (ADR-0015). Do not edit: regenerate.
+# Human-readable twin: docs/legal/ATLAS-SOURCES.adoc
+
+tool = "slavia-atlas 0.0.0"
+adr = "ADR-0015"
+fetched = "2026-12-30"
+frame = "chronicle-i"
+bounds = [20.0, 34.0, 41.0, 49.5]
+tolerance_deg = 0.003240740740740741
+border_point_of_view = "UA"
+
+[[sources]]
+layer = "coast"
+url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_coastline.geojson"
+version = "v5.1.2"
+licence = "Public domain (Natural Earth, naturalearthdata.com)"
+attribution = "Made with Natural Earth."
+sha256 = "6f75ae0e0de157b14946e2255eb1f5486d9a13819032e26d4610852d296788f6"
+bytes = 10110735
+features_in = 4133
+features_in_frame = 5
+
+[[sources]]
+layer = "water"
+url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson"
+version = "v5.1.2"
+licence = "Public domain (Natural Earth, naturalearthdata.com)"
+attribution = "Made with Natural Earth."
+sha256 = "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a"
+bytes = 7307743
+features_in = 1454
+features_in_frame = 24
+
+[[sources]]
+layer = "borders"
+url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_boundary_lines_land.geojson"
+version = "v5.1.2"
+licence = "Public domain (Natural Earth, naturalearthdata.com)"
+attribution = "Made with Natural Earth."
+sha256 = "74d9c16229c095fde65943a9919e337682f044bcebccb120764f38edf3b70f4a"
+bytes = 2284669
+features_in = 515
+features_in_frame = 28
+
+[[sources]]
+layer = "lakes"
+url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson"
+version = "v5.1.2"
+licence = "Public domain (Natural Earth, naturalearthdata.com)"
+attribution = "Made with Natural Earth."
+sha256 = "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9"
+bytes = 5043554
+features_in = 1355
+features_in_frame = 8
+
+[[outputs]]
+path = "sources/ne_10m_coastline.geojson"
+sha256 = "fd1133792232be032296aeddf85fb7d1b174488303974d664432b3d5bfe871fe"
+bytes = 31727
+
+[[outputs]]
+path = "sources/ne_10m_rivers_lake_centerlines.geojson"
+sha256 = "acb74a9103145579933dd2c6add7bb41b1812a2c7149bc0e97a947a21c95275e"
+bytes = 81372
+
+[[outputs]]
+path = "sources/ne_10m_admin_0_boundary_lines_land.geojson"
+sha256 = "69e56ab23d0e90674fe53a5be947a353dcd43ee174cd0b512d0fa9baa2178308"
+bytes = 78385
+
+[[outputs]]
+path = "sources/ne_10m_lakes.geojson"
+sha256 = "baceb318eaf0422a8cf39219afb2a8758b75bf0d76660afb1c1a8eb3ba73290d"
+bytes = 10808
+
+[[outputs]]
+path = "layers.toml"
+sha256 = "d56d3bb68eb02f10a1bbbbeb1f9ee1d47ef710de86f31cb67144301016c3aa20"
+bytes = 166725
+
+[[outputs]]
+path = "chronicle-i.svg"
+sha256 = "d175d0d653978f14b7b7c8426802048178838a474900c6168c7b2107cbf66dfe"
+bytes = 114096

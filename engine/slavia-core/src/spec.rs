@@ -48,6 +48,9 @@ pub struct Spec {
     /// Developer checkpoints: named replays to a beat (ADR-0005, dev only).
     #[serde(default)]
     pub checkpoints: Vec<crate::checkpoint::Checkpoint>,
+    /// The map's frame, contours and story places (ADR-0015).
+    #[serde(default)]
+    pub atlas: Option<crate::atlas::Atlas>,
 }
 
 impl Spec {
