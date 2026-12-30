@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Atlas sources and attribution
+
+The atlas (ADR-0015) is drawn from reference data that is not ours. This
+note names every source the atlas tool may use, with its licence and the
+attribution it requires. The tool writes a manifest beside each raster it
+produces; that manifest must agree with this note, and this note must be
+re-checked against each source's own page when a fetch is first made
+(DOC-7). Nothing here is edited by automation.
+
+[cols="1,2,2,3"]
+|===
+| Source | What | Licence | Attribution
+
+| Natural Earth, 1:10m cultural and physical vectors (`naturalearthdata.com`)
+| Coastline, Admin 0 land boundaries (Ukraine point of view), rivers and lake
+  centrelines, former reservoir outlines
+| Public domain. No permission needed, no attribution required.
+| Courtesy line used anyway: "Made with Natural Earth."
+
+| Terrain Tiles on AWS Open Data, Terrarium encoding, zoom 8
+  (`registry.opendata.aws/terrain-tiles`)
+| Elevation, from which the two contour bands and the painted relief are
+  derived
+| The tiles are free to use. They are composed from several national and
+  global elevation models (among them SRTM, GMTED2010, ETOPO1 and European
+  and national DEMs) whose own terms require attribution; the registry page
+  carries the current list and wording.
+| The registry page's attribution block, copied verbatim into the tool's
+  manifest at fetch time. Until a fetch has been made, that block is not
+  reproduced here, so that this note never carries a wording that has
+  drifted from the source.
+
+| The Christmas sketch's painted relief (`prototype/christmas/`)
+| Reference for the painter's look only
+| Part of the sketch, CC-BY-SA-4.0 as prose and design
+| Not used as an asset: its recipe is not in the repo (ADR-0015).
+|===
+
+Story sites on the map are imagined; their coordinates are real places and
+their names are the game's, keyed and translated under ADR-0011.

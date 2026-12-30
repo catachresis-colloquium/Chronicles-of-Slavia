@@ -110,6 +110,14 @@ The original findings, retained for the record:
   `docs/design/` rather than letting it become a third source of truth.
 | resolved
 
+| DOC-7
+| *Terrarium attribution is cited, not copied.* `docs/legal/ATLAS-SOURCES.adoc` points at
+  the AWS Open Data registry page for the tile sources' attribution block instead of
+  reproducing it, so that the note never carries drifted wording. When the atlas tool
+  makes its first fetch, the block must be copied verbatim into the tool's manifest
+  and this note re-checked against the page. *Licence text is OWNER-only.*
+| low
+
 | DOC-6
 | *Unverified compliance badges removed.* The README displayed SOC 3, ISO 27001 and
   CIAQ "Compliant" badges linked to a private org settings page, with no attestation
@@ -210,6 +218,15 @@ The original findings, retained for the record:
   clips at 1280×720 but the layout was tuned for English. *Translator review is
   OWNER-facing.*
 | low
+
+| CODE-11
+| *The atlas has no tool and no raster.* ADR-0015 rules the relief as derived data
+  produced by a Rust tool (`slavia-atlas`: fetch Terrarium tiles and Natural Earth
+  lines, band, paint, write a manifest) and refuses the sketch's 3.1 MB WebP because
+  its recipe (`terrain/ink.cjs`, Node) is not in the repo. Until the tool exists the
+  Chapter Map stays three text cards. First milestone: the vector layers alone.
+  The `[atlas]` SGS section has no parser yet either; add it with the tool.
+| medium
 
 | CODE-9
 | *The tracked ABI/FFI tree is vestigial and non-conformant.* Project metadata says

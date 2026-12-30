@@ -1,0 +1,135 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= ADR-0015: The atlas is SGS data over a derived relief
+:status: accepted
+:date: 2026-12-30
+
+== Context
+
+The Christmas sketch has an atlas: a 2160×1215 canvas with a painted relief
+of the Carpathians, Danube and western Black Sea, Natural Earth coast,
+river and border lines, two elevation bands, story places with cards, and
+twelve toggleable layers. The repo has none of it: the Chapter Map panel is
+three text cards and `docs/encyclopedia/world/geography.adoc` was a stub.
+The scaffold lists the atlas as the largest gap and the least urgent for
+Zone A, and asks for an ADR and asset provenance before any map.
+
+Three facts shape the decision.
+
+. *The relief cannot be regenerated here.* The 3.1 MB WebP was painted by a
+  script (`terrain/ink.cjs`) that is not in the repo and is written in a
+  language the estate denies (Node). Its sources were Mapzen Terrarium
+  elevation tiles at zoom 8 and Natural Earth 1:10m linework. A binary
+  whose recipe is lost is a reproducibility hole, and admitting it would
+  patch the symptom (no map) rather than the source (no pipeline).
+. *The frame is already ruled.* The cadastre anchors the Chronicle I map by
+  the Danube in relation to the Rhodope forests and the Carpathian
+  Mountains, covers the known world of Chronicle I, and deliberately does
+  not yet extend to Belarus; completeness is frame-relative and must say
+  its cuts. Moldova is passed through, not excised.
+. *The map is a new Layer 1 artefact.* It is authored content (places,
+  notes, the Rift's reach) over reference data (terrain, water, borders)
+  and belongs with the rest of the game as data (ADR-0002, ADR-0006), with
+  every string keyed (ADR-0011).
+
+Options considered, rated elegant and correct first, then dependable:
+
+* *Relief.* (a) Rebuild in Rust: a workspace tool fetches the tiles and
+  lines, bands and paints them, recipe and sources pinned; no raster until
+  it exists. (b) Ship the sketch's WebP with a provenance note and mark the
+  hole as debt. (c) Vector only: coast, rivers and two contours drawn
+  procedurally, no painted relief. Take (a): the only one that is a
+  solution at source; (c) stays as the first milestone of (a)'s pipeline,
+  since lines and bands are what the painter needs anyway.
+* *Data.* (a) An `atlas` section in the SGS. (b) A world-level
+  `atlas.toml`, since the map spans Chronicle I, not one zone. (c) Code
+  constants until a second consumer exists. Take (a); if a second zone's
+  SGS needs the same places the section moves to a world file, and the
+  loader is the same either way.
+* *Scope.* Rule the frame and places only, or rule every layer now. Rule
+  every layer: the sketch's twelve are small and their sources are known,
+  and a fixed list keeps the next person from inventing a thirteenth
+  without an ADR note.
+
+== Decision
+
+. *The relief is derived data, produced by a Rust tool in the workspace.*
+  `slavia-atlas` (to be written; not part of this ADR) fetches Terrarium
+  tiles and Natural Earth linework for the frame, decodes elevation, bands
+  it, paints the relief, and writes the raster plus a manifest naming every
+  source, its licence, its version or fetch date, and the tool's own
+  version. The raster is committed only with its manifest and only once
+  the tool produced it. Until then the atlas has no raster, and the Chapter
+  Map stays a text panel. The painter's first milestone is the vector
+  layers alone (coast, rivers, borders, two contours), which is a complete
+  if plain map.
+. *Places and the Rift are SGS data.* The Zone A SGS gains an `[atlas]`
+  section:
++
+[source,toml]
+----
+[atlas]
+frame = "chronicle-i"            # the cadastre's frame; Belarus excluded
+bounds = { west = 20.0, east = 33.0, south = 40.5, north = 50.5 }  # to be fixed by the tool
+contours_m = [800, 1400]
+
+[[atlas.places]]
+id = "painted-cloister"           # text keys atlas.<id>.name / .note (ADR-0011)
+lat = 42.13
+lon = 23.34
+region = "rila"                   # text key atlas.region.<region>
+kind = "monastery"                # one of: monastery | gate | steps | bridge | town | river | path
+zone = "B"                        # or absent for places the game does not visit
+----
++
+Coordinates are real places on the real map; the story sites are
+imagined, and the card says so. The Rift's reach is `[atlas.rift]` with a
+`t` from 0 to 100 and a polygon per keyframe, which the sketch's Time
+slider walked; what it draws is a sketch and is labelled as one.
+. *The layers are a fixed set of twelve*, each with one source:
++
+[cols="1,2,2"]
+|===
+| Layer | Draws | Source
+
+| `relief` | the painted terrain | the derived raster
+| `heights` | two elevation bands, 800 m and 1 400 m | Terrarium via the tool
+| `water` | rivers, lake centrelines, former reservoir outlines | Natural Earth 1:10m
+| `borders` | Admin 0 land lines, Ukraine view | Natural Earth 1:10m
+| `rift` | the Rift's reach at time `t` | `[atlas.rift]`
+| `news` | an envelope where word has arrived | the journal (fold of `Told`/`Heard`)
+| `effects` | strokes for a local effect's strength | the session's emotional grammar
+| `places` | story sites as marks | `[[atlas.places]]`
+| `names` | place and region names | locale keys for the places
+| `card` | the selected place's note | locale keys for the places
+| `paper` | tracing paper over the map | none (a treatment)
+| `contrast` | the high-contrast variant | `UiSettings.high_contrast` (menu a11y)
+|===
++
+`news` and `effects` are not atlas data: they read the same journal and
+session state the World Book reads, so the map is a third reader of the
+chronicle, not a second record of it.
+. *Provenance is written before any asset.* `docs/legal/ATLAS-SOURCES.adoc`
+  names each source, its licence and its attribution text, and is the
+  place the tool's manifest must agree with. Natural Earth is public
+  domain; Terrarium tiles are free to use but composed from several
+  national and global DEMs whose attribution is required and listed on the
+  AWS Open Data registry page, which the note cites and the tool's manifest
+  must copy at fetch time. Licence text itself is never edited by
+  automation (estate rule).
+
+== Consequences
+
+* No map lands until the tool exists; the Chapter Map panel keeps its
+  honest text cards. This is the cost of refusing a binary with no recipe.
+* The sketch's relief is not lost: it stays in the prototype file as a
+  reference for the painter's look, and the painter is judged against it.
+* The web build budget (ADR-0014) is unaffected: the raster is an asset the
+  page fetches, not bytes in the wasm, and its size is the tool's output
+  to measure when it exists.
+* The atlas section is parsed by `slavia-core` like every other section, so
+  places get the same round-trip and glyph-coverage tests the rest of the
+  SGS has; the map's text is translator work under CODE-10.
+* Debt recorded as CODE-11 (the tool and the raster) and DOC-7 (the
+  provenance note must be re-checked against the registry page when the
+  first tile is fetched).
