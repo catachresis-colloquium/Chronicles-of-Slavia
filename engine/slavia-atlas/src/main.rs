@@ -178,6 +178,11 @@ fn run() -> Result<(), String> {
     })
     .map_err(|e| e.to_string())?;
     outputs.push(write(&out, "layers.toml", layers_toml.as_bytes())?);
+    outputs.push(write(
+        &out,
+        "lines.bin",
+        &slavia_core::atlas::encode_points(&layers),
+    )?);
 
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)

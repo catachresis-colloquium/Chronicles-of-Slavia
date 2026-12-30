@@ -73,6 +73,7 @@ pub fn build_layer(id: &str, feats: &[Feature], b: &Bounds, tol: f64) -> Layer {
                     continue;
                 }
                 lines.push(LayerLine {
+                    points: pts.len(),
                     name: name.clone(),
                     class: class.clone(),
                     rank,

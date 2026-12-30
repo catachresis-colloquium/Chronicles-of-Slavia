@@ -141,6 +141,12 @@ chronicle, not a second record of it.
   column, as the sketch did, so the Crimea line is an admin line and is
   drawn faint. The picture is a plain map and nothing in the game draws
   the data yet; relief and contours remain.
+* _2026-12-30, the lines' encoding:_ the points left `layers.toml` for
+  `lines.bin` (each coordinate a millionth of a degree, each line's first
+  point absolute and the rest as differences, zigzag varints), with the
+  TOML keeping every line's metadata and point count. The codec lives in
+  the core, written by the tool and read back exactly; 540 KB of TOML
+  became 101 KB of TOML and 106 KB of binary (ADR-0014).
 * _2026-12-30, contours:_ the tool traces isolines from the height grid at
   the SGS's `contours_m` tiers (marching squares, chains joined on shared
   grid edges, simplified like every layer) and writes them as the

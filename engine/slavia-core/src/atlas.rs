@@ -182,8 +182,14 @@ impl Atlas {
 }
 
 /// The reference lines `slavia-atlas` derives (ADR-0015): one layer per
-/// source, clipped to the frame. Written by the tool, read by renderers;
-/// the tool's tests hold the file to its manifest.
+/// source, clipped to the frame, plus the contours. Written by the tool,
+/// read by renderers; the tool's tests hold the files to its manifest.
+///
+/// Two files: `layers.toml` carries every line's metadata and its point
+/// count; `lines.bin` carries the points, in the same order, as
+/// delta-coded zigzag varints of millionths of a degree (see
+/// [`encode_points`]). TOML text was the heaviest way to carry a few
+/// hundred thousand coordinates into the wasm (ADR-0014).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Layers {
     pub frame: String,
@@ -211,8 +217,90 @@ pub struct LayerLine {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rank: Option<u8>,
     pub closed: bool,
-    /// (lon, lat) pairs, six decimals.
+    /// How many points the line has in `lines.bin`.
+    pub points: usize,
+    /// (lon, lat) pairs, six decimals: from `lines.bin`, not the TOML.
+    #[serde(skip)]
     pub pts: Vec<[f64; 2]>,
+}
+
+/// Points of every line, in layer and line order, as `lines.bin` holds
+/// them: each coordinate rounded to a millionth of a degree, each line's
+/// first point absolute and the rest as differences from the point
+/// before, every integer zigzag-folded and written as an LEB128 varint.
+/// Round-trips exactly for six-decimal coordinates.
+pub fn encode_points(layers: &[Layer]) -> Vec<u8> {
+    let mut out = Vec::new();
+    for layer in layers {
+        for line in &layer.lines {
+            let (mut px, mut py) = (0i64, 0i64);
+            for p in &line.pts {
+                let (x, y) = (micro(p[0]), micro(p[1]));
+                varint(&mut out, x - px);
+                varint(&mut out, y - py);
+                (px, py) = (x, y);
+            }
+        }
+    }
+    out
+}
+
+/// Fill every line's `pts` from `lines.bin`, by its `points` count.
+pub fn decode_points(layers: &mut [Layer], bytes: &[u8]) -> Result<(), String> {
+    let mut at = 0usize;
+    for layer in layers.iter_mut() {
+        for line in &mut layer.lines {
+            let (mut px, mut py) = (0i64, 0i64);
+            line.pts = Vec::with_capacity(line.points);
+            for _ in 0..line.points {
+                px += unvarint(bytes, &mut at)?;
+                py += unvarint(bytes, &mut at)?;
+                line.pts.push([px as f64 / 1e6, py as f64 / 1e6]);
+            }
+        }
+    }
+    if at != bytes.len() {
+        return Err(format!(
+            "lines.bin has {} bytes past the last line",
+            bytes.len() - at
+        ));
+    }
+    Ok(())
+}
+
+fn micro(v: f64) -> i64 {
+    (v * 1e6).round() as i64
+}
+
+fn varint(out: &mut Vec<u8>, v: i64) {
+    let mut z = ((v << 1) ^ (v >> 63)) as u64;
+    loop {
+        let byte = (z & 0x7f) as u8;
+        z >>= 7;
+        if z == 0 {
+            out.push(byte);
+            return;
+        }
+        out.push(byte | 0x80);
+    }
+}
+
+fn unvarint(bytes: &[u8], at: &mut usize) -> Result<i64, String> {
+    let mut z = 0u64;
+    let mut shift = 0;
+    loop {
+        let byte = *bytes.get(*at).ok_or("lines.bin ends inside a point")?;
+        *at += 1;
+        z |= ((byte & 0x7f) as u64) << shift;
+        if byte & 0x80 == 0 {
+            break;
+        }
+        shift += 7;
+        if shift > 63 {
+            return Err("lines.bin has a varint too long".into());
+        }
+    }
+    Ok(((z >> 1) as i64) ^ -((z & 1) as i64))
 }
 
 impl Layers {
@@ -305,7 +393,19 @@ pub fn heights() -> Heights {
     }
 }
 
+impl Layers {
+    /// The lines from their two files, as the tool wrote them.
+    pub fn load(toml_text: &str, points: &[u8]) -> Result<Layers, String> {
+        let mut layers: Layers = toml::from_str(toml_text).map_err(|e| e.to_string())?;
+        decode_points(&mut layers.layer, points)?;
+        Ok(layers)
+    }
+}
+
 pub fn layers() -> Layers {
-    toml::from_str(include_str!("../data/atlas/layers.toml"))
-        .expect("bundled data/atlas/layers.toml was written by slavia-atlas")
+    Layers::load(
+        include_str!("../data/atlas/layers.toml"),
+        include_bytes!("../data/atlas/lines.bin"),
+    )
+    .expect("bundled data/atlas/{layers.toml,lines.bin} were written by slavia-atlas")
 }

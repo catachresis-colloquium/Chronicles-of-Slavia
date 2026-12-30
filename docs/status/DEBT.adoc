@@ -230,7 +230,8 @@ The original findings, retained for the record:
   hypsometric tint in the painter. Region names lettered the same day as UI text
   over the picture (CODE-13 for the sheet). Contours at the SGS's tiers traced
   from the heights by the tool and drawn by the SVG and the painter as a layer
-  (871 lines; layers.toml grew from 187 KB to 540 KB, bundled in the core). Next:
+  (871 lines; layers.toml grew from 187 KB to 540 KB, then the points moved to
+  lines.bin: 207 KB for the pair). Next:
   retire the raster for the painted sheet, then the illustrated style if ever.
   Until then any change of frame or place means repainting by hand. 3.1 MB joins the
   web page's assets (not the wasm). Web build re-measured 2026-12-30 (ADR-0014):

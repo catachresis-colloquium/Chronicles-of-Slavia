@@ -119,6 +119,7 @@ mod tests {
         let layers = vec![Layer {
             id: "lakes".into(),
             lines: vec![LayerLine {
+                points: 3,
                 name: Some("A & B".into()),
                 class: "Lake".into(),
                 rank: Some(1),

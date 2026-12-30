@@ -85,3 +85,12 @@ trips it, which is what the ratchet is for. The owner's choices then are
 the recorded wasm-opt knob, a compact encoding for the lines (TOML text
 is the heaviest way to carry 871 polylines), or a raised budget with a
 reason written here.
+
+_Owner's choice, the same day: the compact encoding._ The points moved
+out of `layers.toml` into `lines.bin` (delta-coded zigzag varints of
+millionths of a degree, ADR-0015); 540 KB of data became 207 KB. The
+wasm after it: 15.41 MB (15 413 175 bytes), 335 KB less, 587 KB of
+headroom; the browser proof passed again with no console errors. What
+remains is code: the painter, the hillshade and the heights are small
+beside Bevy itself, which is the next place to look when the ratchet
+trips.

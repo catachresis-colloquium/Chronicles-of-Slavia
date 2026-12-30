@@ -353,3 +353,70 @@ lon = 25.0
         "{problems:?}"
     );
 }
+
+#[test]
+fn the_points_round_trip_through_lines_bin_exactly() {
+    use slavia_core::atlas::{decode_points, encode_points, Layer, LayerLine};
+    let line = |pts: Vec<[f64; 2]>, closed: bool| LayerLine {
+        name: None,
+        class: "c".into(),
+        rank: None,
+        closed,
+        points: pts.len(),
+        pts,
+    };
+    let layers = vec![
+        Layer {
+            id: "a".into(),
+            lines: vec![
+                line(
+                    vec![[20.0, 41.0], [20.000001, 41.5], [-0.5, -89.999999]],
+                    false,
+                ),
+                line(vec![], false),
+                line(
+                    vec![
+                        [179.999999, 89.999999],
+                        [-179.999999, -89.999999],
+                        [0.0, 0.0],
+                        [1.0, 1.0],
+                    ],
+                    true,
+                ),
+            ],
+        },
+        Layer {
+            id: "b".into(),
+            lines: vec![line(vec![[33.123456, 48.654321]], false)],
+        },
+    ];
+    let bytes = encode_points(&layers);
+    // A first point at world scale costs four or five bytes a coordinate;
+    // a small delta one or two. Eight points, well under a hundred bytes.
+    assert!(bytes.len() < 80, "{}", bytes.len());
+    let mut back = layers.clone();
+    for l in back.iter_mut().flat_map(|l| l.lines.iter_mut()) {
+        l.pts.clear();
+    }
+    decode_points(&mut back, &bytes).unwrap();
+    assert_eq!(back, layers);
+    assert!(decode_points(&mut back, &bytes[..bytes.len() - 1]).is_err());
+    let mut longer = bytes.clone();
+    longer.push(0);
+    assert!(decode_points(&mut back, &longer).is_err());
+}
+
+#[test]
+fn the_bundled_points_match_their_counts_and_the_two_files_stay_small() {
+    let l = slavia_core::atlas::layers();
+    for line in l.layer.iter().flat_map(|x| x.lines.iter()) {
+        assert_eq!(line.pts.len(), line.points);
+    }
+    // The pair replaced a 540 KB TOML (ADR-0014); hold it to under half.
+    let bin = include_bytes!("../data/atlas/lines.bin").len();
+    let toml = include_str!("../data/atlas/layers.toml").len();
+    assert!(
+        bin + toml < 250_000,
+        "layers.toml {toml} B + lines.bin {bin} B"
+    );
+}

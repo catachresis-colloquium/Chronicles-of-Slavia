@@ -153,6 +153,7 @@ impl HeightGrid {
                     continue;
                 }
                 lines.push(LayerLine {
+                    points: pts.len(),
                     name: None,
                     class: format!("{tier} m"),
                     rank: Some(rank as u8),

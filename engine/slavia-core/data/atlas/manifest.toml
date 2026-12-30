@@ -707,8 +707,13 @@ bytes = 503280
 
 [[outputs]]
 path = "layers.toml"
-sha256 = "68e5466b162f56a780c74793704f527d399a7988c92c4301b1c5203e0b6eaf29"
-bytes = 539912
+sha256 = "ce2ab58bcd1540da5f171bcc3bc04f16d83dda762af4199c1266e05579bf595b"
+bytes = 101380
+
+[[outputs]]
+path = "lines.bin"
+sha256 = "accf013b7c79794f10f0c93b340e39b104f6e544d17c4ae1c79912b220b20af8"
+bytes = 106354
 
 [[outputs]]
 path = "chronicle-i.svg"

@@ -152,7 +152,8 @@ rivers and lakes, gold borders, and admin lines and unrecognised claims
 under the point of view kept faint; land is filled parchment over a cooled
 sea, shaded and tinted by height from the Terrarium grid the tool writes
 (`heights.bin`, bundled by the core), with contours traced from it at the
-SGS's tiers as a layer of their own. Region names are lettered over the
+SGS's tiers as a layer of their own. The lines' points travel in
+`lines.bin` (delta-coded varints) beside `layers.toml`. Region names are lettered over the
 Chapter Map as UI text at anchors the SGS authors. By the owner's decision of 2026-12-30 the
 Chapter Map shows the sketch's painted relief (`assets/atlas/`, named with
 its hash in the SGS's `[atlas.relief]`) over that texture, with the story

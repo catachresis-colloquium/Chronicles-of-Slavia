@@ -23,7 +23,11 @@ fn manifest() -> Manifest {
 }
 
 fn layers() -> Layers {
-    toml::from_str(&fs::read_to_string(out().join("layers.toml")).unwrap()).unwrap()
+    Layers::load(
+        &fs::read_to_string(out().join("layers.toml")).unwrap(),
+        &fs::read(out().join("lines.bin")).unwrap(),
+    )
+    .unwrap()
 }
 
 #[test]
@@ -31,8 +35,8 @@ fn every_output_matches_its_manifest_hash() {
     let m = manifest();
     assert_eq!(
         m.outputs.len(),
-        SOURCES.len() + 4,
-        "sources, layers.toml, the picture, heights.toml, heights.bin"
+        SOURCES.len() + 5,
+        "sources, layers.toml, lines.bin, the picture, heights.toml, heights.bin"
     );
     for o in &m.outputs {
         let bytes = fs::read(out().join(&o.path)).unwrap_or_else(|e| panic!("{}: {e}", o.path));
