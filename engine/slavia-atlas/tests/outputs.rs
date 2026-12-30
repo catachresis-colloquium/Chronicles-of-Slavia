@@ -7,7 +7,7 @@
 
 use slavia_atlas::manifest::{sha256_hex, Manifest};
 use slavia_atlas::sources::SOURCES;
-use slavia_atlas::Layer;
+use slavia_atlas::Layers;
 use std::fs;
 use std::path::PathBuf;
 
@@ -20,13 +20,6 @@ fn out() -> PathBuf {
 
 fn manifest() -> Manifest {
     toml::from_str(&fs::read_to_string(out().join("manifest.toml")).unwrap()).unwrap()
-}
-
-#[derive(serde::Deserialize)]
-struct Layers {
-    frame: String,
-    bounds: [f64; 4],
-    layer: Vec<Layer>,
 }
 
 fn layers() -> Layers {
@@ -118,6 +111,11 @@ fn the_frame_holds_the_danube_and_the_ukraine_view_makes_crimea_an_admin_line() 
         .lines
         .iter()
         .any(|x| x.class.starts_with("International")));
+}
+
+#[test]
+fn the_core_bundles_the_same_lines_the_tool_wrote() {
+    assert_eq!(slavia_core::atlas::layers(), layers());
 }
 
 #[test]

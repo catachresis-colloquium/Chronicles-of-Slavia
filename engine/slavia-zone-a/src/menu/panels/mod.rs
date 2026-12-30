@@ -92,6 +92,7 @@ pub fn dispatch(
     save_slot: Res<SaveSlot>,
     font: Res<MenuFont>,
     loc: Res<UiLocale>,
+    map: Res<crate::menu::map::MapImage>,
     root: Query<Entity, With<ContextPanelRoot>>,
     children: Query<&Children>,
 ) {
@@ -113,7 +114,7 @@ pub fn dispatch(
     commands.entity(root_entity).with_children(|p| match view {
         MenuView::Continue => continue_chronicle::build(p, &font, loc, save_slot.0.as_ref()),
         MenuView::NewChronicle => new_chronicle::build(p, &font, loc),
-        MenuView::Chapters => chapters::build(p, &font, loc),
+        MenuView::Chapters => chapters::build(p, &font, loc, &map),
         MenuView::WorldBook => world_book::build(p, &font, loc, save_slot.0.as_ref()),
         MenuView::Bond => bond::build(p, &font, loc),
         MenuView::Ums => ums_panel(p, &font, loc),

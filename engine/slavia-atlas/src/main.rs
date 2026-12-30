@@ -13,7 +13,7 @@
 
 use slavia_atlas::manifest::{sha256_hex, utc_date, Manifest, OutputRecord, SourceRecord};
 use slavia_atlas::sources::{NATURAL_EARTH_VERSION, SOURCES};
-use slavia_atlas::{build_layer, clip_features, geojson, svg, tolerance_deg, Layer};
+use slavia_atlas::{build_layer, clip_features, geojson, svg, tolerance_deg, Layer, Layers};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -107,16 +107,10 @@ fn run() -> Result<(), String> {
         layers.push(layer);
     }
 
-    #[derive(serde::Serialize)]
-    struct Layers<'a> {
-        frame: &'a str,
-        bounds: [f64; 4],
-        layer: &'a [Layer],
-    }
     let layers_toml = toml::to_string(&Layers {
-        frame: &atlas.frame,
+        frame: atlas.frame.clone(),
         bounds: [b.west, b.east, b.south, b.north],
-        layer: &layers,
+        layer: layers.clone(),
     })
     .map_err(|e| e.to_string())?;
     outputs.push(write(&out, "layers.toml", layers_toml.as_bytes())?);

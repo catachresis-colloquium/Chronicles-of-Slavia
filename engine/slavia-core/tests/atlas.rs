@@ -76,3 +76,16 @@ fn an_inverted_box_is_not_sane() {
     };
     assert!(!b.is_sane());
 }
+
+#[test]
+fn the_bundled_lines_cover_the_frame_with_the_four_layers() {
+    let l = slavia_core::atlas::layers();
+    let spec = slavia_core::zone_a();
+    let atlas = spec.atlas.unwrap();
+    assert_eq!(l.bounds(), atlas.bounds);
+    assert_eq!(l.frame, atlas.frame);
+    let ids: Vec<&str> = l.layer.iter().map(|x| x.id.as_str()).collect();
+    assert_eq!(ids, ["coast", "water", "borders", "lakes"]);
+    assert!(l.layer("water").unwrap().lines.len() > 20);
+    assert!(l.layer("nope").is_none());
+}

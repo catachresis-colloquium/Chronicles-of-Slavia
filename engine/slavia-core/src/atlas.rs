@@ -6,7 +6,7 @@
 //! rivers, borders, relief) is not here; `slavia-atlas` derives it from
 //! sources named in its manifest. What is here is authored.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// Degrees of longitude and latitude bounding the map.
 #[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
@@ -81,4 +81,59 @@ impl Atlas {
             .filter(|p| !self.bounds.contains(p.lon, p.lat))
             .collect()
     }
+}
+
+/// The reference lines `slavia-atlas` derives (ADR-0015): one layer per
+/// source, clipped to the frame. Written by the tool, read by renderers;
+/// the tool's tests hold the file to its manifest.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Layers {
+    pub frame: String,
+    /// west, east, south, north
+    pub bounds: [f64; 4],
+    pub layer: Vec<Layer>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Layer {
+    pub id: String,
+    pub lines: Vec<LayerLine>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct LayerLine {
+    /// Natural Earth's `name`, where it has one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// Natural Earth's `featurecla` after the point of view: "River",
+    /// "Lake Centerline", "Reservoir", "International boundary (verify)",
+    /// "Admin-1 boundary", ...
+    pub class: String,
+    /// Natural Earth's `scalerank` (0 = most important), where it has one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rank: Option<u8>,
+    pub closed: bool,
+    /// (lon, lat) pairs, six decimals.
+    pub pts: Vec<[f64; 2]>,
+}
+
+impl Layers {
+    pub fn bounds(&self) -> Bounds {
+        Bounds {
+            west: self.bounds[0],
+            east: self.bounds[1],
+            south: self.bounds[2],
+            north: self.bounds[3],
+        }
+    }
+
+    pub fn layer(&self, id: &str) -> Option<&Layer> {
+        self.layer.iter().find(|l| l.id == id)
+    }
+}
+
+/// The bundled lines for the Chronicle I frame.
+pub fn layers() -> Layers {
+    toml::from_str(include_str!("../data/atlas/layers.toml"))
+        .expect("bundled data/atlas/layers.toml was written by slavia-atlas")
 }

@@ -18,6 +18,7 @@ pub mod a11y;
 mod background;
 pub mod fonts;
 mod heroine;
+pub mod map;
 pub mod nav;
 mod opening;
 mod panels;
@@ -126,8 +127,13 @@ impl Plugin for MenuPlugin {
             let assets = app.world().resource::<AssetServer>();
             fonts::load(assets)
         };
+        let map = {
+            let mut images = app.world_mut().resource_mut::<Assets<Image>>();
+            map::load(&mut images)
+        };
         let prefs = crate::prefs::read();
         app.insert_resource(font)
+            .insert_resource(map)
             .insert_resource(SaveSlot(crate::save::read()))
             .init_resource::<LaunchMode>()
             .init_resource::<ReviewLaunch>()

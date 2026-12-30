@@ -224,10 +224,13 @@ The original findings, retained for the record:
   data produced by a Rust tool and refuses the sketch's 3.1 MB WebP because its
   recipe (`terrain/ink.cjs`, Node) is not in the repo. Milestone one is done
   (2026-12-30): `slavia-atlas` writes the vector layers, the vendored clipped sources,
-  a picture and a manifest, held by tests. Remaining: Terrarium contours and the
-  painted relief (fetch, band, paint, manifest); a consumer in the game (the Chapter
-  Map still shows three text cards; `layers.toml` is read by tests only); the
-  `[[atlas.places]]` list is empty and its text keys do not exist yet.
+  a picture and a manifest, held by tests. The Chapter Map draws the lines (the
+  core bundles `layers.toml`; `slavia-renderer::map` rasterises; `menu::map` paints
+  a texture at plugin build). Remaining: Terrarium contours and the painted relief
+  (fetch, band, paint, manifest); the `[[atlas.places]]` list is empty and its text
+  keys do not exist yet; the map ignores the high-contrast setting (it is a
+  texture, not styled nodes); its 150 KB of lines ride in the binary and the web
+  wasm was not re-measured against the ADR-0014 budget.
 | medium
 
 | CODE-9

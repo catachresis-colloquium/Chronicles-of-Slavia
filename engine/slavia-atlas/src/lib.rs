@@ -18,33 +18,11 @@ pub mod svg;
 
 use geo::{Bounds, Line};
 use geojson::Feature;
-use serde::{Deserialize, Serialize};
 
 /// The picture's width in pixels; the sketch's atlas canvas was this wide.
 pub const PICTURE_WIDTH_PX: f64 = 2160.0;
 
-/// One drawable layer: the clipped, simplified lines of one source.
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-pub struct Layer {
-    pub id: String,
-    pub lines: Vec<LayerLine>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-pub struct LayerLine {
-    /// Natural Earth's `name`, where it has one.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
-    /// Natural Earth's `featurecla`: "River", "Lake Centerline", "Reservoir",
-    /// "International boundary (verify)", "Disputed (please verify)", ...
-    pub class: String,
-    /// Natural Earth's `scalerank` (0 = most important), where it has one.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub rank: Option<u8>,
-    pub closed: bool,
-    /// (lon, lat) pairs, six decimals.
-    pub pts: Vec<[f64; 2]>,
-}
+pub use slavia_core::atlas::{Layer, LayerLine, Layers};
 
 /// Natural Earth's boundary file carries one `FCLASS_<xx>` column per
 /// point of view. The sketch drew the "Ukraine view"; where that column

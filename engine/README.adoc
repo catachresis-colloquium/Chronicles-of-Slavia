@@ -142,8 +142,14 @@ vendored), `chronicle-i.svg` (the picture, for eyes) and `manifest.toml`
 output with its hash). Run it with `just atlas`; `cargo test -p slavia-atlas`
 fails if an output was edited by hand or is stale against the frame. Borders
 follow Natural Earth's Ukraine point-of-view column, as the sketch did. Relief
-and contours (Terrarium) are the next milestone; nothing draws `layers.toml`
-in the game yet.
+and contours (Terrarium) are the next milestone.
+
+The game reads the lines back through `slavia_core::atlas::layers()` (the
+file is bundled into the binary), `slavia-renderer::map` rasterises them
+without any engine dependency, and `menu::map` paints the Chapter Map's
+texture once at plugin build, with the menu's palette: ink coast, blue
+rivers and lakes, gold borders, and admin lines and unrecognised claims
+under the point of view kept faint.
 
 == Status
 
