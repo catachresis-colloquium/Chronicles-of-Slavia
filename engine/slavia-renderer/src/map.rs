@@ -117,8 +117,11 @@ impl Canvas {
         self.stroke(&[p, p], width, c, false);
     }
 
-    /// An even-odd filled polygon, anti-aliased by 4×4 supersampling of
-    /// the edge pixels.
+    /// An even-odd filled polygon, anti-aliased: four sample rows per
+    /// pixel row, and on each the ring's crossings sorted into spans whose
+    /// horizontal overlap with every pixel is exact. Linear in edges per
+    /// row, so a coastline of a thousand points fills in milliseconds; the
+    /// per-sample point-in-ring test it replaces took seconds at startup.
     pub fn fill(&mut self, ring: &[[f32; 2]], c: Rgba) {
         if ring.len() < 3 {
             return;
@@ -132,23 +135,52 @@ impl Canvas {
             miny.floor().max(0.0) as i64,
             (maxy.ceil() as i64).min(self.height as i64 - 1),
         );
+        if x1 < x0 || y1 < y0 {
+            return;
+        }
         const S: usize = 4;
+        let w = (x1 - x0 + 1) as usize;
+        let mut cov = vec![0.0f32; w];
+        let mut xs: Vec<f32> = Vec::new();
         for y in y0..=y1 {
-            for x in x0..=x1 {
-                let mut inside = 0;
-                for sy in 0..S {
-                    for sx in 0..S {
-                        let p = [
-                            x as f32 + (sx as f32 + 0.5) / S as f32,
-                            y as f32 + (sy as f32 + 0.5) / S as f32,
-                        ];
-                        if point_in_ring(p, ring) {
-                            inside += 1;
+            cov.iter_mut().for_each(|v| *v = 0.0);
+            let mut any = false;
+            for sy in 0..S {
+                let sample_y = y as f32 + (sy as f32 + 0.5) / S as f32;
+                xs.clear();
+                for i in 0..ring.len() {
+                    let a = ring[i];
+                    let b = ring[(i + 1) % ring.len()];
+                    // Half-open in y so a vertex on the row counts once.
+                    if (a[1] > sample_y) != (b[1] > sample_y) {
+                        xs.push(a[0] + (sample_y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
+                    }
+                }
+                xs.sort_by(|p, q| p.partial_cmp(q).unwrap_or(std::cmp::Ordering::Equal));
+                for pair in xs.as_chunks::<2>().0 {
+                    let (xa, xb) = (pair[0].max(x0 as f32), pair[1].min(x1 as f32 + 1.0));
+                    if xb <= xa {
+                        continue;
+                    }
+                    any = true;
+                    let (pa, pb) = (
+                        xa.floor() as i64,
+                        (xb.ceil() as i64 - 1).max(xa.floor() as i64),
+                    );
+                    for px in pa..=pb {
+                        let left = (px as f32).max(xa);
+                        let right = (px as f32 + 1.0).min(xb);
+                        if right > left {
+                            cov[(px - x0) as usize] += (right - left) / S as f32;
                         }
                     }
                 }
-                if inside > 0 {
-                    self.blend(x, y, c, inside as f32 / (S * S) as f32);
+            }
+            if any {
+                for (i, k) in cov.iter().enumerate() {
+                    if *k > 0.0 {
+                        self.blend(x0 + i as i64, y, c, k.min(1.0));
+                    }
                 }
             }
         }

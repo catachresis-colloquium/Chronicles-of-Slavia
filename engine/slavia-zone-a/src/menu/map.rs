@@ -223,3 +223,20 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+mod timing {
+    /// The texture is painted synchronously at plugin build, before the
+    /// opening screen; a fill that took seconds here blocked it once.
+    #[test]
+    fn painting_at_panel_width_does_not_hold_up_the_opening_screen() {
+        let t = std::time::Instant::now();
+        let c = super::paint(&slavia_core::atlas::layers(), &[], super::WIDTH_PX);
+        let took = t.elapsed();
+        eprintln!("PAINT {}x{} in {took:?}", c.width, c.height);
+        assert!(
+            took.as_millis() < 1500,
+            "{took:?} (debug builds are slower; release is ~15 ms)"
+        );
+    }
+}
