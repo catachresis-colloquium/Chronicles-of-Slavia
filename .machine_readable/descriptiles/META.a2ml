@@ -46,6 +46,7 @@ adrs = [
   { id = "ADR-0012", title = "Developer checkpoints are replays, gated twice, authored in the SGS", date = "2026-12-28", file = "docs/decisions/0012-reviewer-mode-gate.adoc" },
   { id = "ADR-0013", title = "The web build is a static page, and the link is the save", date = "2026-12-28", file = "docs/decisions/0013-web-build-and-the-link-as-save.adoc" },
   { id = "ADR-0014", title = "The web build has its own profile and a size budget", date = "2026-12-28", file = "docs/decisions/0014-web-build-size-ledger.adoc" },
+  { id = "ADR-0015", title = "The atlas is SGS data over a derived relief", date = "2026-12-30", file = "docs/decisions/0015-atlas-as-data-and-derived-relief.adoc" },
 ]
 
 [known-gaps]

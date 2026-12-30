@@ -38,6 +38,7 @@
 
 // ── Existing modules (Zone A, proven by 52 tests) ──────────────────────
 pub mod animal;
+pub mod atlas;
 pub mod character;
 pub mod checkpoint;
 pub mod error;

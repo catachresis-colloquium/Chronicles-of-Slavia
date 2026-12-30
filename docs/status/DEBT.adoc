@@ -110,6 +110,14 @@ The original findings, retained for the record:
   `docs/design/` rather than letting it become a third source of truth.
 | resolved
 
+| DOC-7
+| *Terrarium attribution copied 2026-12-30.* The registry page's licence link is
+  `tilezen/joerd/docs/attribution.md`; its required block is now verbatim in
+  `docs/legal/ATLAS-SOURCES.adoc` and, for the lines that apply to this frame, in the
+  Credits panel. Re-check it when the atlas tool first fetches a tile. *Licence text is
+  OWNER-only.*
+| resolved
+
 | DOC-6
 | *Unverified compliance badges removed.* The README displayed SOC 3, ISO 27001 and
   CIAQ "Compliant" badges linked to a private org settings page, with no attestation
@@ -159,8 +167,14 @@ The original findings, retained for the record:
 | *The menu's context panel does not scroll.* With the Journal section under the
   four World Book pillars, Donna's card sits below the fold at 1280×720. Needs
   `ScrollPosition` wiring on the panel root (Bevy 0.17 has the primitive, no
-  default wheel handling).
-| low
+  default wheel handling). _Resolved 2026-12-29: `menu::scroll` makes the nav
+  and the panel scrolling columns (wheel over either, arrows, PageUp/PageDown,
+  Home/End on the panel) with a thin gold thumb that only shows when there is
+  more; verified on screen under Xvfb at 1180×640 with large text. The body
+  row's flex minimum was the real hole: it let a long panel push the footer
+  off the window. Found while fixing: this register carries CODE-6 and CODE-7
+  twice (second pair below); renumbering is the owner's._
+| resolved
 
 | CODE-7
 | *The sleeping sheepdog lowers no detection threshold.* `docs/design/21` makes the
@@ -204,6 +218,51 @@ The original findings, retained for the record:
   clips at 1280×720 but the layout was tuned for English. *Translator review is
   OWNER-facing.*
 | low
+
+| CODE-12
+| *The painted relief is a picture nobody can repaint.* By the owner's decision of
+  2026-12-30 (ADR-0015, amended) the sketch's 3600×2070 WebP is the Chapter Map's
+  picture. Its recipe is lost, it is not georeferenced (places carry hand-set `paint`
+  positions), and it covers a wider frame than the SGS. The Rust painter is to replace
+  it layer by layer. First layer done 2026-12-30: land polygons (Natural Earth) through
+  the tool, parchment over a cooled sea in the painter, lines in ink on it. Second
+  layer done the same day: Terrarium heights through the tool, hillshade and
+  hypsometric tint in the painter. Region names lettered the same day as UI text
+  over the picture (CODE-13 for the sheet). Contours at the SGS's tiers traced
+  from the heights by the tool and drawn by the SVG and the painter as a layer
+  (871 lines; layers.toml grew from 187 KB to 540 KB, then the points moved to
+  lines.bin: 207 KB for the pair). Next:
+  retire the raster for the painted sheet, then the illustrated style if ever.
+  Until then any change of frame or place means repainting by hand. 3.1 MB joins the
+  web page's assets (not the wasm). Web build re-measured 2026-12-30 (ADR-0014):
+  15.75 MB against the 16 MB budget, 252 KB of headroom, browser proof passed.
+| medium
+
+| CODE-13
+| *The painted sheet carries no lettering.* Region names are Bevy text nodes over
+  the Chapter Map (localised, crisp, anchored by each region's `lat`/`lon`/`tilt`/
+  `paint` in the SGS), which is right for the screen. The painter's own sheet
+  (`menu::map::paint`, the PPM dump) has no glyphs, so it is not a printable map.
+  When one is wanted: a pure-Rust glyph rasteriser over the bundled PT Serif in the
+  renderer, taking the same anchors and the locale's strings, as a sheet-export
+  step. Owner's decision of 2026-12-30: UI text now, sheet later.
+| low
+
+| CODE-11
+| *(resolved 2026-12-30 by the heights layer; kept for the record)* The atlas has
+  no relief and nothing draws it. ADR-0015 rules the relief as derived
+  data produced by a Rust tool and refuses the sketch's 3.1 MB WebP because its
+  recipe (`terrain/ink.cjs`, Node) is not in the repo. Milestone one is done
+  (2026-12-30): `slavia-atlas` writes the vector layers, the vendored clipped sources,
+  a picture and a manifest, held by tests. The Chapter Map draws the lines (the
+  core bundles `layers.toml`; `slavia-renderer::map` rasterises; `menu::map` paints
+  a texture at plugin build). The nine story places are authored from the
+  sketch's cards with uk/bg drafts from its dictionary, marked on the map and listed
+  under it. Remaining: Terrarium contours and the painted relief (fetch, band, paint,
+  manifest); the map ignores the high-contrast setting (it is a
+  texture, not styled nodes); its 150 KB of lines ride in the binary and the web
+  wasm was not re-measured against the ADR-0014 budget.
+| medium
 
 | CODE-9
 | *The tracked ABI/FFI tree is vestigial and non-conformant.* Project metadata says

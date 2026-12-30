@@ -133,6 +133,9 @@ test *args:
     # L3 — the play controller. --no-default-features drops Bevy so this runs
     # headless (no display, no libwayland). See engine/README.adoc.
     cd engine && cargo test -p slavia-zone-a --no-default-features {{ args }}
+    # The atlas tool (ADR-0015): its geometry, and that the committed map data
+    # under slavia-core/data/atlas matches its manifest and the SGS frame.
+    cd engine && cargo test -p slavia-atlas {{ args }}
 
 # Run tests with verbose output
 test-verbose:
@@ -255,6 +258,7 @@ lint:
     cd engine && cargo clippy -p slavia-renderer --all-targets -- -D warnings
     cd engine && cargo clippy -p slavia-zone-a --no-default-features --all-targets -- -D warnings -A dead_code
     cd engine && cargo clippy -p slavia-zone-a --no-default-features --features dev --all-targets -- -D warnings -A dead_code
+    cd engine && cargo clippy -p slavia-atlas --all-targets -- -D warnings
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # RUN & EXECUTE
@@ -283,6 +287,13 @@ web-serve: web
 
 run *args: build
     cd engine && cargo run -p slavia-zone-a -- {{args}}
+
+# Regenerate the atlas data (ADR-0015): fetch the pinned Natural Earth files
+# (cached outside the repo), clip them to the SGS frame, write
+# engine/slavia-core/data/atlas/{layers.toml,sources/,chronicle-i.svg,manifest.toml}.
+# `just atlas --offline` uses the cache only. Commit the outputs with the manifest.
+atlas *args:
+    cd engine && cargo run --release -p slavia-atlas -- {{args}}
 
 # Run with verbose output
 run-verbose *args: build

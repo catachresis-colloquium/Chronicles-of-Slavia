@@ -25,6 +25,7 @@ members = [
     "slavia-zone-c",      # Zone C — Anya's Chaos Zone (L3, stub)
     "slavia-zone-d",      # Zone D — Donna's Order Zone (L3, stub)
     "slavia-zone-e",      # Zone E — Rift Node Chamber (L3, stub)
+    "slavia-atlas",       # Atlas tool (ADR-0015): reference data -> map data
 ]
 
 # The web build (ADR-0014). Measured 2026-12-28 on zone-a, each row proven in

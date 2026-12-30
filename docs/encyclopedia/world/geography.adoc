@@ -1,4 +1,18 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
-= geography
+= Geography
 
-Placeholder — to be populated from the design canon.
+The known world of Chronicle I is anchored by the Danube in relation to the
+Rhodope forests and the Carpathian Mountains: Ukrainian birch forest on one
+side, Bulgarian mountain foothills on the other, the river and its gorge
+and delta between them, the western Black Sea at the edge. Anya is of the
+Carpathians; Donna is of the Rhodopes.
+
+Coverage is frame-relative and says its cuts. Belarus is deliberately not
+yet in the frame; it enters later on terms the cadastre already allows.
+Moldova is passed through, its people met along the way, not excised.
+
+The Border Path (Zone A) is a fictional threshold within this frame, not a
+real border crossing. The atlas that draws the frame is ruled by ADR-0015:
+places and the Rift's reach are SGS data, the relief is derived from
+Natural Earth and Terrarium elevation by a Rust tool, and no raster exists
+until that tool does. Sources and attribution: `docs/legal/ATLAS-SOURCES.adoc`.

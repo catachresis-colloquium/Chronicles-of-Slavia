@@ -1,0 +1,7647 @@
+frame = "chronicle-i"
+bounds = [20.0, 34.0, 41.0, 49.5]
+
+[[layer]]
+id = "land"
+
+[[layer.lines]]
+class = "Land"
+rank = 0
+closed = true
+points = 831
+
+[[layer.lines]]
+class = "Land"
+rank = 0
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "Land"
+rank = 6
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "Land"
+rank = 5
+closed = true
+points = 14
+
+[[layer]]
+id = "contours"
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 18
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 17
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 136
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 165
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 291
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 58
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 237
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 26
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 57
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 18
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 25
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 90
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 75
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 20
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 26
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 67
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 25
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 43
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 111
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 53
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 23
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 1616
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 24
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 31
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 22
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 41
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 20
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 43
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 145
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 50
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 98
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 25
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 325
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 61
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 29
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 48
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 26
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 30
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 36
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 24
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 112
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 162
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 19
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 21
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 16
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 20
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 1093
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 152
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 17
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 56
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 24
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 17
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 21
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 30
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 20
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 47
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 21
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 49
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 44
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 38
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 27
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 22
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 21
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 25
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 74
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 16
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 67
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 12
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 13
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 18
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 24
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 26
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 21
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 36
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 44
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 49
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 15
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 21
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 30
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 19
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 160
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 112
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 24
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 29
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 83
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 44
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 16
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 16
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 32
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 30
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 37
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 24
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 56
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 78
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 21
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 167
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 37
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 100
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 133
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 47
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 42
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 44
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 26
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 19
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 15
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 19
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 19
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 35
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 18
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 22
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 20
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer]]
+id = "coast"
+
+[[layer.lines]]
+class = "Coastline"
+rank = 0
+closed = false
+points = 709
+
+[[layer.lines]]
+class = "Coastline"
+rank = 0
+closed = false
+points = 11
+
+[[layer.lines]]
+class = "Coastline"
+rank = 0
+closed = false
+points = 11
+
+[[layer.lines]]
+class = "Coastline"
+rank = 0
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "Coastline"
+rank = 0
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "Coastline"
+rank = 0
+closed = false
+points = 86
+
+[[layer.lines]]
+class = "Coastline"
+rank = 6
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "Coastline"
+rank = 6
+closed = false
+points = 15
+
+[[layer.lines]]
+class = "Coastline"
+rank = 5
+closed = false
+points = 15
+
+[[layer]]
+id = "water"
+
+[[layer.lines]]
+name = "Ialomita"
+class = "River"
+rank = 9
+closed = false
+points = 56
+
+[[layer.lines]]
+name = "Strymnas"
+class = "River"
+rank = 9
+closed = false
+points = 58
+
+[[layer.lines]]
+name = "Drin"
+class = "River"
+rank = 9
+closed = false
+points = 41
+
+[[layer.lines]]
+name = "Dnipro"
+class = "Lake Centerline"
+rank = 4
+closed = false
+points = 7
+
+[[layer.lines]]
+name = "Dnipro"
+class = "Lake Centerline"
+rank = 4
+closed = false
+points = 8
+
+[[layer.lines]]
+name = "Dnipro"
+class = "Lake Centerline"
+rank = 4
+closed = false
+points = 11
+
+[[layer.lines]]
+name = "Dnipro"
+class = "River"
+rank = 4
+closed = false
+points = 5
+
+[[layer.lines]]
+name = "Dnipro"
+class = "River"
+rank = 4
+closed = false
+points = 14
+
+[[layer.lines]]
+name = "Dniester"
+class = "Lake Centerline"
+rank = 6
+closed = false
+points = 9
+
+[[layer.lines]]
+name = "Dniester"
+class = "River"
+rank = 6
+closed = false
+points = 14
+
+[[layer.lines]]
+name = "Dniester"
+class = "River"
+rank = 6
+closed = false
+points = 3
+
+[[layer.lines]]
+name = "Dniester"
+class = "River"
+rank = 6
+closed = false
+points = 375
+
+[[layer.lines]]
+name = "Dniester"
+class = "River"
+rank = 6
+closed = false
+points = 2
+
+[[layer.lines]]
+name = "Danube"
+class = "River"
+rank = 2
+closed = false
+points = 109
+
+[[layer.lines]]
+name = "Danube"
+class = "River"
+rank = 2
+closed = false
+points = 3
+
+[[layer.lines]]
+name = "Danube"
+class = "River"
+rank = 2
+closed = false
+points = 116
+
+[[layer.lines]]
+class = "River"
+rank = 6
+closed = false
+points = 16
+
+[[layer.lines]]
+class = "River"
+rank = 6
+closed = false
+points = 13
+
+[[layer.lines]]
+class = "River"
+rank = 6
+closed = false
+points = 69
+
+[[layer.lines]]
+class = "River"
+rank = 6
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "River"
+rank = 6
+closed = false
+points = 87
+
+[[layer.lines]]
+class = "River"
+rank = 6
+closed = false
+points = 17
+
+[[layer.lines]]
+name = "Tisa"
+class = "River"
+rank = 6
+closed = false
+points = 53
+
+[[layer.lines]]
+name = "Morava"
+class = "River"
+rank = 7
+closed = false
+points = 146
+
+[[layer.lines]]
+name = "Evros"
+class = "River"
+rank = 7
+closed = false
+points = 109
+
+[[layer.lines]]
+name = "Bratul Chillia"
+class = "River"
+rank = 2
+closed = false
+points = 41
+
+[[layer.lines]]
+name = "Sava"
+class = "River"
+rank = 7
+closed = false
+points = 3
+
+[[layer.lines]]
+name = "Sava"
+class = "River"
+rank = 7
+closed = false
+points = 21
+
+[[layer.lines]]
+name = "Bratul Sfintu Gheorghe"
+class = "River"
+rank = 2
+closed = false
+points = 34
+
+[[layer.lines]]
+name = "Bratul Sulina"
+class = "River"
+rank = 2
+closed = false
+points = 10
+
+[[layer.lines]]
+name = "Borcea"
+class = "River"
+rank = 2
+closed = false
+points = 32
+
+[[layer.lines]]
+name = "Prut"
+class = "River"
+rank = 7
+closed = false
+points = 187
+
+[[layer.lines]]
+class = "River"
+rank = 7
+closed = false
+points = 27
+
+[[layer.lines]]
+name = "Southern Bug"
+class = "Lake Centerline"
+rank = 8
+closed = false
+points = 6
+
+[[layer.lines]]
+name = "Southern Bug"
+class = "River"
+rank = 8
+closed = false
+points = 10
+
+[[layer.lines]]
+name = "Southern Bug"
+class = "River"
+rank = 8
+closed = false
+points = 3
+
+[[layer.lines]]
+name = "Southern Bug"
+class = "River"
+rank = 8
+closed = false
+points = 128
+
+[[layer.lines]]
+name = "Olt"
+class = "River"
+rank = 8
+closed = false
+points = 150
+
+[[layer.lines]]
+name = "Sakarya"
+class = "River"
+rank = 8
+closed = false
+points = 2
+
+[[layer.lines]]
+name = "Sakarya"
+class = "River"
+rank = 8
+closed = false
+points = 11
+
+[[layer.lines]]
+name = "Mures"
+class = "River"
+rank = 8
+closed = false
+points = 103
+
+[[layer]]
+id = "borders"
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 22
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 14
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 11
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 43
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 15
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 9
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 25
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 9
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 14
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 26
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 20
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 22
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 28
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 13
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 20
+
+[[layer.lines]]
+class = "Unrecognized"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 11
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 9
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 16
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 25
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 14
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 19
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 31
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 11
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 9
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 19
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 23
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 13
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 22
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 9
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 9
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 26
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 25
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 21
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 33
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 11
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 12
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 9
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 12
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 9
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 7
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 12
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 22
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 11
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 15
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 13
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 44
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 10
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 6
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 4
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "International boundary (verify)"
+rank = 1
+closed = false
+points = 2
+
+[[layer.lines]]
+class = "Admin-1 boundary"
+rank = 1
+closed = false
+points = 10
+
+[[layer]]
+id = "lakes"
+
+[[layer.lines]]
+class = "Lake"
+rank = 7
+closed = true
+points = 30
+
+[[layer.lines]]
+class = "Lake"
+rank = 7
+closed = true
+points = 17
+
+[[layer.lines]]
+class = "Lake"
+rank = 8
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "Lake"
+rank = 9
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "Reservoir"
+rank = 4
+closed = true
+points = 20
+
+[[layer.lines]]
+name = "Kakhovka Reservoir"
+class = "Reservoir"
+rank = 4
+closed = true
+points = 67
+
+[[layer.lines]]
+name = "Kremenchuk Reservoir"
+class = "Reservoir"
+rank = 4
+closed = true
+points = 73
+
+[[layer.lines]]
+name = "Syvash"
+class = "Alkaline Lake"
+rank = 2
+closed = true
+points = 39

@@ -18,9 +18,11 @@ pub mod a11y;
 mod background;
 pub mod fonts;
 mod heroine;
+pub mod map;
 pub mod nav;
 mod opening;
 mod panels;
+pub mod scroll;
 mod shell;
 pub mod theme;
 
@@ -125,8 +127,14 @@ impl Plugin for MenuPlugin {
             let assets = app.world().resource::<AssetServer>();
             fonts::load(assets)
         };
+        let map = {
+            let assets = app.world().resource::<AssetServer>().clone();
+            let mut images = app.world_mut().resource_mut::<Assets<Image>>();
+            map::load(&mut images, &assets)
+        };
         let prefs = crate::prefs::read();
         app.insert_resource(font)
+            .insert_resource(map)
             .insert_resource(SaveSlot(crate::save::read()))
             .init_resource::<LaunchMode>()
             .init_resource::<ReviewLaunch>()
@@ -172,6 +180,10 @@ impl Plugin for MenuPlugin {
                     panels::begin_chronicle,
                     panels::continue_chronicle,
                     panels::review::start_checkpoint,
+                    scroll::reset,
+                    scroll::wheel,
+                    scroll::keys,
+                    scroll::draw_thumb,
                 )
                     .chain()
                     .run_if(in_state(AppState::MenuShell)),

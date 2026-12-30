@@ -1,0 +1,721 @@
+# Written by slavia-atlas (ADR-0015). Do not edit: regenerate.
+# Human-readable twin: docs/legal/ATLAS-SOURCES.adoc
+
+tool = "slavia-atlas 0.0.0"
+adr = "ADR-0015"
+fetched = "2026-12-30"
+frame = "chronicle-i"
+bounds = [20.0, 34.0, 41.0, 49.5]
+tolerance_deg = 0.003240740740740741
+border_point_of_view = "UA"
+
+[[sources]]
+layer = "land"
+url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson"
+version = "v5.1.2"
+licence = "Public domain (Natural Earth, naturalearthdata.com)"
+attribution = "Made with Natural Earth."
+sha256 = "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416"
+bytes = 10157965
+features_in = 11
+features_in_frame = 3
+
+[[sources]]
+layer = "coast"
+url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_coastline.geojson"
+version = "v5.1.2"
+licence = "Public domain (Natural Earth, naturalearthdata.com)"
+attribution = "Made with Natural Earth."
+sha256 = "6f75ae0e0de157b14946e2255eb1f5486d9a13819032e26d4610852d296788f6"
+bytes = 10110735
+features_in = 4133
+features_in_frame = 5
+
+[[sources]]
+layer = "water"
+url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson"
+version = "v5.1.2"
+licence = "Public domain (Natural Earth, naturalearthdata.com)"
+attribution = "Made with Natural Earth."
+sha256 = "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a"
+bytes = 7307743
+features_in = 1454
+features_in_frame = 24
+
+[[sources]]
+layer = "borders"
+url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_boundary_lines_land.geojson"
+version = "v5.1.2"
+licence = "Public domain (Natural Earth, naturalearthdata.com)"
+attribution = "Made with Natural Earth."
+sha256 = "74d9c16229c095fde65943a9919e337682f044bcebccb120764f38edf3b70f4a"
+bytes = 2284669
+features_in = 515
+features_in_frame = 28
+
+[[sources]]
+layer = "lakes"
+url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson"
+version = "v5.1.2"
+licence = "Public domain (Natural Earth, naturalearthdata.com)"
+attribution = "Made with Natural Earth."
+sha256 = "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9"
+bytes = 5043554
+features_in = 1355
+features_in_frame = 8
+
+[terrain]
+url_template = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+registry = "https://registry.opendata.aws/terrain-tiles"
+zoom = 8
+tiles_x = [142, 152]
+tiles_y = [87, 95]
+tile_count = 99
+licence = "Per source; see https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+citation = "Terrain Tiles was accessed on 2026-12-30 from https://registry.opendata.aws/terrain-tiles."
+grid_width = 540
+grid_height = 466
+
+[[terrain.tiles]]
+x = 142
+y = 87
+sha256 = "ae12b51c14acc4ca2530d7b64018d3c6e0fbaab0dbb2d5de44e718ac49b11748"
+bytes = 89393
+
+[[terrain.tiles]]
+x = 143
+y = 87
+sha256 = "ae41f24b3ee8daa765e53e6ae235c14a7bf49de5d2512cb915839b9e755f6bf6"
+bytes = 85207
+
+[[terrain.tiles]]
+x = 144
+y = 87
+sha256 = "c2edd4a25398393973b2129c71e06d24de591ddad62588840b7bf89eb08ddea5"
+bytes = 79730
+
+[[terrain.tiles]]
+x = 145
+y = 87
+sha256 = "5e7eb25fe9c97bfb502f788a2bcc38313f912cdc15a8d0ed52e0e786b770f987"
+bytes = 69393
+
+[[terrain.tiles]]
+x = 146
+y = 87
+sha256 = "934bf3cb8b63e755502c38bf4b4e9848bf36a841fd91112a61c04d357f4bd41b"
+bytes = 62853
+
+[[terrain.tiles]]
+x = 147
+y = 87
+sha256 = "e70f336c9c82763b16e34d4a2dead23957b921a5b92fee733ba011baa2c33149"
+bytes = 62825
+
+[[terrain.tiles]]
+x = 148
+y = 87
+sha256 = "6e16006ffa3e6b0f4c4d810b1b16baf90d39a2b84a87d30552646cfee4836c60"
+bytes = 62433
+
+[[terrain.tiles]]
+x = 149
+y = 87
+sha256 = "67755984e0bfc6b8c754beb8277423831ba0331c1a98a83b2c77be1235dca1ec"
+bytes = 59793
+
+[[terrain.tiles]]
+x = 150
+y = 87
+sha256 = "9faae04b183c9e7990f071485a6bd329c71257e617449efa64c1749fd98dbcbd"
+bytes = 59243
+
+[[terrain.tiles]]
+x = 151
+y = 87
+sha256 = "c6300957b000c69a5586a081409eb5cd7818cdc09df4b38fc28ec9e32ed481c8"
+bytes = 47530
+
+[[terrain.tiles]]
+x = 152
+y = 87
+sha256 = "d8cf827a105b22463a812ffcd5376008b3055b65ef01abf02a666d23eb933d1e"
+bytes = 51037
+
+[[terrain.tiles]]
+x = 142
+y = 88
+sha256 = "468f7758a9febc423479d89d1ed732ea2dc4816a81d52546c1fbc4a5e8f56997"
+bytes = 87189
+
+[[terrain.tiles]]
+x = 143
+y = 88
+sha256 = "f10d44871ce4343f995f311ef90019c16f00632c355caa38a26a93631970435f"
+bytes = 62676
+
+[[terrain.tiles]]
+x = 144
+y = 88
+sha256 = "8f50deb2cec239217d427da8425246ea55aeedbcc20d8a66cb1bf6e5af47b848"
+bytes = 87013
+
+[[terrain.tiles]]
+x = 145
+y = 88
+sha256 = "70177cc224dad389d1e47f0a12267332365cfa73220108d322014c1e2e323901"
+bytes = 88725
+
+[[terrain.tiles]]
+x = 146
+y = 88
+sha256 = "ddcd3048934f8ac2591ac26d9fbd2d9e14d7cc846e4950059593787c22fd1a7f"
+bytes = 72971
+
+[[terrain.tiles]]
+x = 147
+y = 88
+sha256 = "24bb59676a4a4412069de8e23a9cae8b0cbd47d036286c0a6a8a4bd4b20d5f04"
+bytes = 72237
+
+[[terrain.tiles]]
+x = 148
+y = 88
+sha256 = "013cf39e54175537e35dd5f94d6e2af7556c90ee8c81d28f38e9b8d9304e408d"
+bytes = 70406
+
+[[terrain.tiles]]
+x = 149
+y = 88
+sha256 = "61cfaa260106f368d6bb4885bf9eadd7f6e3b8675fd731623be04a252f8bd1b8"
+bytes = 59622
+
+[[terrain.tiles]]
+x = 150
+y = 88
+sha256 = "06487471fef081c78b26eb073cd7d0d16c36c8f0b8c6cfa3c6dbf4429ea2e550"
+bytes = 57468
+
+[[terrain.tiles]]
+x = 151
+y = 88
+sha256 = "6e8ae52b5b162bbe3d0d5c3dd0bab71b1983e7f38db5823bea941a93e021d391"
+bytes = 58776
+
+[[terrain.tiles]]
+x = 152
+y = 88
+sha256 = "43e82f05c4b9f32e9aade8e44cf3c0313b30ca3bb9d208d89eb39e459515b7c3"
+bytes = 55394
+
+[[terrain.tiles]]
+x = 142
+y = 89
+sha256 = "76412b3a75754dfe45cd360f79bc341f0d12ebcc800c5170030883116ee38553"
+bytes = 46318
+
+[[terrain.tiles]]
+x = 143
+y = 89
+sha256 = "03154095485ebb49ef522b161da0600dd9720dec33408e1594050ed942aad5cc"
+bytes = 47997
+
+[[terrain.tiles]]
+x = 144
+y = 89
+sha256 = "8d811849502a8869add083c7245ad9ef3dd306d2c3b84737ed8a3d841dc4afbe"
+bytes = 76248
+
+[[terrain.tiles]]
+x = 145
+y = 89
+sha256 = "6e07c95bebce4dc8c9a28a0ea099ed8d839ea1bb9e7e34255c449cda6e60cf3f"
+bytes = 95723
+
+[[terrain.tiles]]
+x = 146
+y = 89
+sha256 = "35b29c0a85379a65f77675abb54b3c1ac870ab8030dbef9f09bf5099a2eb9222"
+bytes = 86432
+
+[[terrain.tiles]]
+x = 147
+y = 89
+sha256 = "424711987f0f58a6a9a9144e887323676f0bc90406f9822a44bba66bd397516c"
+bytes = 70934
+
+[[terrain.tiles]]
+x = 148
+y = 89
+sha256 = "aea5fe9079e64eeb769071bb13b5ad1c7f55d85627702c5b0afeb8ba66929f1e"
+bytes = 74460
+
+[[terrain.tiles]]
+x = 149
+y = 89
+sha256 = "5a7a93d3455e9cc426e538f7106ef5ff7d63cb3399b628942d2e7cf5f441cedc"
+bytes = 66061
+
+[[terrain.tiles]]
+x = 150
+y = 89
+sha256 = "581530b4d418b00ef3e8a87969d06757a985db7035175958d212dde53386f371"
+bytes = 56810
+
+[[terrain.tiles]]
+x = 151
+y = 89
+sha256 = "3b5f04e6557a2d105cb043a94e99517426dfaeecc1646e60a4f3a4f5ffc74e7d"
+bytes = 46808
+
+[[terrain.tiles]]
+x = 152
+y = 89
+sha256 = "308d70d8310e6b99a1e6fece71e75fe1f40b52b4fd6ed30c51e08ef2820ced79"
+bytes = 45688
+
+[[terrain.tiles]]
+x = 142
+y = 90
+sha256 = "82bfe49c0138b8687e33d776e38e0870bd0182c3fb408d75f0021813186cbd01"
+bytes = 36274
+
+[[terrain.tiles]]
+x = 143
+y = 90
+sha256 = "33ea59e4402970c2305127a99db5dc4da75b820630a1553b1bcd6e3cf2b3ba8d"
+bytes = 62701
+
+[[terrain.tiles]]
+x = 144
+y = 90
+sha256 = "71080cc9ff0b96417e40d9c193ab861d3d4a2b8227c8c4efab3cb275e280b842"
+bytes = 91702
+
+[[terrain.tiles]]
+x = 145
+y = 90
+sha256 = "d81596348bd4ffcd0e7e638800e12a630666f5e5dd449700150668641ec3d4bc"
+bytes = 84420
+
+[[terrain.tiles]]
+x = 146
+y = 90
+sha256 = "55f512c5b064eb966e075ecdf255cfe5cdc7373145a9ce1ad011cd42ad005844"
+bytes = 92245
+
+[[terrain.tiles]]
+x = 147
+y = 90
+sha256 = "54ddbac2d3b075ffe9b61e0e594511a2714f4f9411e0761d35ed9ccdf854128b"
+bytes = 79852
+
+[[terrain.tiles]]
+x = 148
+y = 90
+sha256 = "7b3aa113b6c1096b03e2038290f085c40575198bed5f700df6fae8f68ea8f567"
+bytes = 69363
+
+[[terrain.tiles]]
+x = 149
+y = 90
+sha256 = "289504b179f7ef38bd5cd3aa1c8771928b0f20ea393aaf7664be937ea4d8ed62"
+bytes = 67025
+
+[[terrain.tiles]]
+x = 150
+y = 90
+sha256 = "7a2b4d0ac2426df0d762432b989cd1598e63e206aeecf557939554cd48e04c2a"
+bytes = 71953
+
+[[terrain.tiles]]
+x = 151
+y = 90
+sha256 = "66bd70d14382af5c44db67f735d200a583706133c5d17bb2994ea1076d4d376e"
+bytes = 47157
+
+[[terrain.tiles]]
+x = 152
+y = 90
+sha256 = "6bb3bdf9b25c146b2502749377f4a0265b809d27bc9450d0e37f62095903e0de"
+bytes = 47114
+
+[[terrain.tiles]]
+x = 142
+y = 91
+sha256 = "fb109e70ce394df03c621f0b0a0682b1ea3f2003264031ec3680afc70c97206e"
+bytes = 38170
+
+[[terrain.tiles]]
+x = 143
+y = 91
+sha256 = "ea8eff6c46292d4a5772a92cef19d29168ce179c53c719cbbe2089d203b609b3"
+bytes = 74896
+
+[[terrain.tiles]]
+x = 144
+y = 91
+sha256 = "09d84bccdaf72307c97718226b7fa3ea40413e614b3c015e58a8e95eb4d2201e"
+bytes = 94070
+
+[[terrain.tiles]]
+x = 145
+y = 91
+sha256 = "465b43dc16b4a4d68be7dfdeefcf13b802e996431989c5dff20c2b30a1aac196"
+bytes = 91495
+
+[[terrain.tiles]]
+x = 146
+y = 91
+sha256 = "d84c9679a28f40d5cccf0049d732a14b6612fed675cfb1132ced637922d41e34"
+bytes = 90577
+
+[[terrain.tiles]]
+x = 147
+y = 91
+sha256 = "9979579d6747ffddd393f4761171e7315601ed0f205ac6a33fb61846431d386e"
+bytes = 61020
+
+[[terrain.tiles]]
+x = 148
+y = 91
+sha256 = "4c33f68a73b42865c6b0a9c91edde9d35ddce0d707462f2d720dbcab3dc141f9"
+bytes = 63490
+
+[[terrain.tiles]]
+x = 149
+y = 91
+sha256 = "124d40bd58968c034468a608f432230c30c510245a7b462060488458bcfcd8cf"
+bytes = 81582
+
+[[terrain.tiles]]
+x = 150
+y = 91
+sha256 = "552de6446ca3417579cdeab656669316bbce854a9eecca00de748beeec3a287c"
+bytes = 86755
+
+[[terrain.tiles]]
+x = 151
+y = 91
+sha256 = "4dcec6d193c5bd086c0bf9d065d0133bc27cad588615ca6aa841136812d23582"
+bytes = 82099
+
+[[terrain.tiles]]
+x = 152
+y = 91
+sha256 = "4b9cd3bbd199e0fc40ef12352255f599391ac2e588fed17edaaf896c22c85108"
+bytes = 54872
+
+[[terrain.tiles]]
+x = 142
+y = 92
+sha256 = "1e4c8b9475b8c110ec8bd81f8054df1245bc5bdab3d7ac6320a6bbd42b9c5e11"
+bytes = 65765
+
+[[terrain.tiles]]
+x = 143
+y = 92
+sha256 = "2f83ccfb90193864fc0cc1c1044c3d7333e82d5aaac723ef71af32418e48bf9a"
+bytes = 85942
+
+[[terrain.tiles]]
+x = 144
+y = 92
+sha256 = "b7272f2885522c266889ca98a9dd880799401858fad60c513a972a08d4e4d958"
+bytes = 75105
+
+[[terrain.tiles]]
+x = 145
+y = 92
+sha256 = "b00580171396cb49c2bc0e430ce7fcaffc5b41156ad9aceda365904d8ca17076"
+bytes = 63643
+
+[[terrain.tiles]]
+x = 146
+y = 92
+sha256 = "775f64d4f5be3a496884df7e7516fb20e27911309fcbb1cd00012e30adaabb36"
+bytes = 51090
+
+[[terrain.tiles]]
+x = 147
+y = 92
+sha256 = "ec7608c89ff0d621794e9651975fb8fdde2a19ecbf791432a38bff777063493f"
+bytes = 44753
+
+[[terrain.tiles]]
+x = 148
+y = 92
+sha256 = "bf5a1680c82509616226305ff25a379237eebeb665582dd5332ff4dfafb29387"
+bytes = 82349
+
+[[terrain.tiles]]
+x = 149
+y = 92
+sha256 = "ca501ee95d5b2956cdb384c0fdc09e7e6e9096661181e5ae8bc63d673a656717"
+bytes = 97669
+
+[[terrain.tiles]]
+x = 150
+y = 92
+sha256 = "7e6e34eef53efb076014978a2890fadbe65fe29f63386d94c8d7bd69efc02ed3"
+bytes = 124591
+
+[[terrain.tiles]]
+x = 151
+y = 92
+sha256 = "ae0ba9576af2c8a81ecd928dbd6fd8ee13333b1bf8d8450f0d54d927fbb90d12"
+bytes = 119649
+
+[[terrain.tiles]]
+x = 152
+y = 92
+sha256 = "f0cda0e1b3114571251bb3d9cdf89284062edc78603258d210b57957e98fd891"
+bytes = 115847
+
+[[terrain.tiles]]
+x = 142
+y = 93
+sha256 = "70e975fc86d3d6638e4a0d22111bb6ca28188c3d12318dd1be282584c2705b24"
+bytes = 93748
+
+[[terrain.tiles]]
+x = 143
+y = 93
+sha256 = "66f10e900db453e36a8717f04eab41f47d9f0ae3ca726d4c5bb90638b11f021f"
+bytes = 88357
+
+[[terrain.tiles]]
+x = 144
+y = 93
+sha256 = "82249cc2bac66cfff541f2834e4c3417e94e958ee0cef648aaf2d536d5da9ebb"
+bytes = 74456
+
+[[terrain.tiles]]
+x = 145
+y = 93
+sha256 = "552f3c8123f40a7136819432bff9314966e8cce0e0f1749e652082e5b5d0e8cb"
+bytes = 60921
+
+[[terrain.tiles]]
+x = 146
+y = 93
+sha256 = "089713de7d403f08abc5d8d08326ac0dc22d0671616a2dd636395feb113ec52b"
+bytes = 70524
+
+[[terrain.tiles]]
+x = 147
+y = 93
+sha256 = "0f43e69aa964b6026a70e7e5ccb97886bf267a579ba62e0baedbad34dbb734b4"
+bytes = 73760
+
+[[terrain.tiles]]
+x = 148
+y = 93
+sha256 = "b3c0ad7f82387f98668cc6a13e04fe9796b9277c22a08ba7cf38ea64641c06e2"
+bytes = 105815
+
+[[terrain.tiles]]
+x = 149
+y = 93
+sha256 = "019d77d78d32e42564a52e3a190b22a89f5ef50c3f3ff8d4446a4c988e63da40"
+bytes = 131351
+
+[[terrain.tiles]]
+x = 150
+y = 93
+sha256 = "f536f559b916e857412a9b609cde39883b817d8500708b93899f4ff42efd235a"
+bytes = 127613
+
+[[terrain.tiles]]
+x = 151
+y = 93
+sha256 = "45bf69f55ee6a907712e4bec082b664021529b17c5527227e139c0ec587fddb9"
+bytes = 120728
+
+[[terrain.tiles]]
+x = 152
+y = 93
+sha256 = "5a7e3f12627249b22e88aae0b74ff191b721d9ecbcf2e00bb3dd2a3bafaf6eaf"
+bytes = 120113
+
+[[terrain.tiles]]
+x = 142
+y = 94
+sha256 = "902952efe6533049d5c7a13ec34f3d84840268cd2b8fc4b2b215453ff37f2683"
+bytes = 95082
+
+[[terrain.tiles]]
+x = 143
+y = 94
+sha256 = "edd8e70497a86ad4bc8186cee5cd0571d17629a7a40855725cf809192e5e0a76"
+bytes = 92775
+
+[[terrain.tiles]]
+x = 144
+y = 94
+sha256 = "77ce0756376b1f32ae262b2e9f38c62bce686da9bfe49be4c1f39e55d2fab9d7"
+bytes = 91560
+
+[[terrain.tiles]]
+x = 145
+y = 94
+sha256 = "ab739e5cc950e67149563f2be81011a3bb3341b9f19b805fb3c50b74cd13658f"
+bytes = 83655
+
+[[terrain.tiles]]
+x = 146
+y = 94
+sha256 = "c995bbf320d8aa4229a2771a45c700913a624ca29fc61820730adf1f689050c8"
+bytes = 77894
+
+[[terrain.tiles]]
+x = 147
+y = 94
+sha256 = "fb8724256612a7387d4f15b880446b997cefb6d6c9917ab0700246e97336efd1"
+bytes = 87903
+
+[[terrain.tiles]]
+x = 148
+y = 94
+sha256 = "fa5f636f6eb4b21bba65bc3c823b1e44c4a37c7b17ca63cb08ac6690a44c4897"
+bytes = 128974
+
+[[terrain.tiles]]
+x = 149
+y = 94
+sha256 = "dc515ea281481598aecf7cf23f64f2ae88b56163eb00d16c1cd75daea673fd67"
+bytes = 122475
+
+[[terrain.tiles]]
+x = 150
+y = 94
+sha256 = "b508539392eddfe27df62e3d557885d96724532adb2e09705b8e18a2f34ee4eb"
+bytes = 116519
+
+[[terrain.tiles]]
+x = 151
+y = 94
+sha256 = "eec734212f45f369e107af5a9785823b28cfa12e51689339eea160e883143cc3"
+bytes = 123795
+
+[[terrain.tiles]]
+x = 152
+y = 94
+sha256 = "5e6404ecaffbce184c9bc9b581ab9174bb871253f50de44430b6bad66f9f5e2a"
+bytes = 124865
+
+[[terrain.tiles]]
+x = 142
+y = 95
+sha256 = "6a88c477127f388be1453d13f2b527d72527182b794368abe938bc6e77298920"
+bytes = 96085
+
+[[terrain.tiles]]
+x = 143
+y = 95
+sha256 = "9ac4adee43315839f0bec6700dbad624722dc513b67cbc71fea6dccc99e2d3d7"
+bytes = 91473
+
+[[terrain.tiles]]
+x = 144
+y = 95
+sha256 = "c73390d8b6ed255738d134f1583ac2717668028e4348b523a6f68984b4ee4765"
+bytes = 90332
+
+[[terrain.tiles]]
+x = 145
+y = 95
+sha256 = "b912c10c13e4fe02c98ec094972b3df1c0381617850903abcc70fec62d3ae2bf"
+bytes = 94504
+
+[[terrain.tiles]]
+x = 146
+y = 95
+sha256 = "85ed2c15f343b2679c5801776df84574a2c0aacc5ddae467e90024349ea091f7"
+bytes = 80726
+
+[[terrain.tiles]]
+x = 147
+y = 95
+sha256 = "40fdd07a5b0878fa13dcf950d68703eaccba39ccf53b287384c421a646470a5e"
+bytes = 73073
+
+[[terrain.tiles]]
+x = 148
+y = 95
+sha256 = "0222212ec93374fb406673b3c1aa38e570a3de2765db6f7ccb0cae3dd9a3848d"
+bytes = 114823
+
+[[terrain.tiles]]
+x = 149
+y = 95
+sha256 = "167424309119cc52a5e0b6df6b5d3eebd1980c8f617a93cac8a7894d98cb636b"
+bytes = 125882
+
+[[terrain.tiles]]
+x = 150
+y = 95
+sha256 = "d51793ac7269ac8d4223a5edf44337462763f90d68c81acf9c068fe5204f56d2"
+bytes = 123029
+
+[[terrain.tiles]]
+x = 151
+y = 95
+sha256 = "817eb89afa8d7336d44f1f069433daaa0dfe6166348a14a6bafdc2dc0d4e1c0e"
+bytes = 102247
+
+[[terrain.tiles]]
+x = 152
+y = 95
+sha256 = "aa1d7f0078367bb42d36511166bcf644093d413615f1aaf1fef4410cdf9220d2"
+bytes = 96534
+
+[[outputs]]
+path = "sources/ne_10m_land.geojson"
+sha256 = "901c74b50fcd5d409cce3ea384114e164ac9e494236a1002150ca5bd4f91a8be"
+bytes = 31512
+
+[[outputs]]
+path = "sources/ne_10m_coastline.geojson"
+sha256 = "fd1133792232be032296aeddf85fb7d1b174488303974d664432b3d5bfe871fe"
+bytes = 31727
+
+[[outputs]]
+path = "sources/ne_10m_rivers_lake_centerlines.geojson"
+sha256 = "acb74a9103145579933dd2c6add7bb41b1812a2c7149bc0e97a947a21c95275e"
+bytes = 81372
+
+[[outputs]]
+path = "sources/ne_10m_admin_0_boundary_lines_land.geojson"
+sha256 = "69e56ab23d0e90674fe53a5be947a353dcd43ee174cd0b512d0fa9baa2178308"
+bytes = 78385
+
+[[outputs]]
+path = "sources/ne_10m_lakes.geojson"
+sha256 = "baceb318eaf0422a8cf39219afb2a8758b75bf0d76660afb1c1a8eb3ba73290d"
+bytes = 10808
+
+[[outputs]]
+path = "heights.toml"
+sha256 = "e502dcdfc2d817fe8276e8c83da40d21bee2991909ab2734e505aed5b9068c4a"
+bytes = 259
+
+[[outputs]]
+path = "heights.bin"
+sha256 = "a6190cc9d6ba4995103e0660a2bd769a25bda8ed7fb0f0b63bc0d06fce1578d0"
+bytes = 503280
+
+[[outputs]]
+path = "layers.toml"
+sha256 = "a642759044b8100d01c11c724c39a2234457e499ef30e431a692e2049884ecfe"
+bytes = 96868
+
+[[outputs]]
+path = "lines.bin"
+sha256 = "949582e62fec6eac2e4e0d59680b6ebe848d0383da2fd2bbc34cf29d5eca1953"
+bytes = 103042
+
+[[outputs]]
+path = "chronicle-i.svg"
+sha256 = "4e0ca8977fb50d99ca59da8d9a5341a2fe39f0c903f4952318761b8b8c0bed96"
+bytes = 376378

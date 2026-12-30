@@ -7,6 +7,7 @@
 //! - Parallax backgrounds
 //! - Particle effects
 //! - Manpu overlays (ESM legibility)
+//! - A dependency-free rasteriser for the atlas (ADR-0015)
 //! - Lighting and mood
 //! - Room/zone transitions
 
@@ -14,6 +15,7 @@ pub mod animation;
 pub mod camera;
 pub mod lighting;
 pub mod manpu;
+pub mod map;
 pub mod parallax;
 pub mod particles;
 pub mod room;

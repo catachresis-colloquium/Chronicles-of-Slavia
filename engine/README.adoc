@@ -99,6 +99,10 @@ variable, `--checkpoint` refuses with exit code 2. Controls:
 | `Esc` | Back to the menu
 |===
 
+On the menu the nav and the panel scroll: the wheel over either, and on the
+panel `↑`/`↓` a step, `PageUp`/`PageDown` a screen, `Home`/`End` the whole
+way. A thin gold thumb beside a column shows while there is more below.
+
 Every act the rules core answers, refused or not, is printed to the terminal
 as it happens and saved in order as the core's event log (`slavia_core::event`).
 "Continue" rebuilds the world by replaying that log and refuses a save whose
@@ -124,6 +128,37 @@ leaving play.
 
 Build note: uses Bevy's `x11` backend only (no `wayland`), so it builds without
 `libwayland-dev`. Add the `wayland` feature back if that dev lib is installed.
+
+== The atlas tool
+
+`slavia-atlas` (ADR-0015) turns reference data into the map's data. It reads
+the frame from the SGS (`[atlas]` in `zone-a.sgs.toml`), fetches the pinned
+Natural Earth 1:10m files into a cache outside the repo (`~/.cache/slavia-atlas`
+or `$SLAVIA_ATLAS_CACHE`), clips and simplifies them to half a pixel of a
+2160-wide picture, and writes `slavia-core/data/atlas/`: `layers.toml` (the
+lines the renderer will draw), `sources/` (the frame-clipped upstream,
+vendored), `chronicle-i.svg` (the picture, for eyes) and `manifest.toml`
+(every source with URL, version, licence, attribution and SHA-256; every
+output with its hash). Run it with `just atlas`; `cargo test -p slavia-atlas`
+fails if an output was edited by hand or is stale against the frame. Borders
+follow Natural Earth's Ukraine point-of-view column, as the sketch did. Relief
+and contours (Terrarium) are the next milestone.
+
+The game reads the lines back through `slavia_core::atlas::layers()` (the
+file is bundled into the binary), `slavia-renderer::map` rasterises them
+without any engine dependency, and `menu::map` paints the Chapter Map's
+texture once at plugin build, with the menu's palette: ink coast, blue
+rivers and lakes, gold borders, and admin lines and unrecognised claims
+under the point of view kept faint; land is filled parchment over a cooled
+sea, shaded and tinted by height from the Terrarium grid the tool writes
+(`heights.bin`, bundled by the core), with contours traced from it at the
+SGS's tiers as a layer of their own. The lines' points travel in
+`lines.bin` (delta-coded varints) beside `layers.toml`. Region names are lettered over the
+Chapter Map as UI text at anchors the SGS authors. By the owner's decision of 2026-12-30 the
+Chapter Map shows the sketch's painted relief (`assets/atlas/`, named with
+its hash in the SGS's `[atlas.relief]`) over that texture, with the story
+places as marks at their painted positions; the attribution its sources
+require is in the Credits panel and `docs/legal/ATLAS-SOURCES.adoc`.
 
 == Status
 

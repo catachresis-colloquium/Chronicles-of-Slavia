@@ -184,6 +184,15 @@ fn content_from_spec() -> BTreeMap<String, String> {
             out.insert(format!("beat.{}.text", b.id), text.clone());
         }
     }
+    if let Some(atlas) = &spec.atlas {
+        for r in &atlas.regions {
+            out.insert(format!("atlas.region.{}", r.id), r.name.clone());
+        }
+        for p in &atlas.places {
+            out.insert(format!("atlas.{}.name", p.id), p.name.clone());
+            out.insert(format!("atlas.{}.note", p.id), p.note.clone());
+        }
+    }
     out
 }
 
@@ -330,6 +339,37 @@ mod tests {
         assert_eq!(l.text("beat.overlook.title"), "Overlook");
         let uk = Locale::load(Lang::Uk).unwrap();
         assert_eq!(uk.text("beat.shrine.text"), "Дві землі, одне серце.");
+    }
+
+    #[test]
+    fn every_place_on_the_atlas_has_its_words_in_every_language() {
+        let spec = slavia_core::zone_a();
+        let atlas = spec.atlas.expect("zone A has an atlas");
+        assert_eq!(
+            Locale::source().text("atlas.painted-cloister.name"),
+            "The painted cloister"
+        );
+        for lang in Lang::ALL {
+            let l = Locale::load(lang).unwrap();
+            let mut keys: Vec<String> = atlas
+                .regions
+                .iter()
+                .map(|r| format!("atlas.region.{}", r.id))
+                .collect();
+            for p in &atlas.places {
+                keys.push(format!("atlas.{}.name", p.id));
+                keys.push(format!("atlas.{}.note", p.id));
+            }
+            for key in keys {
+                assert!(
+                    !l.text(&key).starts_with('['),
+                    "{} has no {key}",
+                    lang.tag()
+                );
+            }
+        }
+        let uk = Locale::load(Lang::Uk).unwrap();
+        assert_eq!(uk.text("atlas.border-path.name"), "Прикордонна стежка");
     }
 
     #[test]

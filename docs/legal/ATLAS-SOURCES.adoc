@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= Atlas sources and attribution
+
+The atlas (ADR-0015) is drawn from reference data that is not ours. This
+note names every source the atlas tool may use, with its licence and the
+attribution it requires. The tool writes a manifest beside each raster it
+produces; that manifest must agree with this note, and this note must be
+re-checked against each source's own page when a fetch is first made
+(DOC-7). Nothing here is edited by automation.
+
+[cols="1,2,2,3"]
+|===
+| Source | What | Licence | Attribution
+
+| Natural Earth, 1:10m cultural and physical vectors (`naturalearthdata.com`),
+  pinned at release v5.1.2 as published in the `nvkelso/natural-earth-vector`
+  repository (GeoJSON); hashes in `engine/slavia-core/data/atlas/manifest.toml`
+| Coastline, Admin 0 land boundary lines (drawn under Natural Earth's Ukraine
+  point-of-view column, `FCLASS_UA`, as the sketch did), rivers and lake
+  centrelines, lakes and reservoirs, land polygons (the land fill; the sea is
+  what land does not cover)
+| Public domain. No permission needed, no attribution required.
+| Courtesy line used anyway: "Made with Natural Earth."
+
+| Terrain Tiles on AWS Open Data, Terrarium encoding, zoom 8
+  (`registry.opendata.aws/terrain-tiles`)
+| Elevation: the tool fetches the 99 zoom-8 tiles under the frame
+  (named by hash in the manifest), resamples them into the frame's grid
+  (`heights.bin`, 540×466, metres) and the painter shades and tints the
+  land from it; the sketch's painted relief was derived from the same tiles
+| The tiles are free to use. They are composed from several national and
+  global elevation models whose own terms require attribution. The registry
+  page's licence link is `tilezen/joerd/docs/attribution.md`, read
+  2026-12-30; its required block is below. The registry's citation line,
+  with the fetch date, is in the manifest: "Terrain Tiles was accessed on
+  DATE from https://registry.opendata.aws/terrain-tiles."
+| The required block, verbatim from that document (2026-12-30), shown in
+  the game's Credits panel in the part that applies to this frame (Europe
+  EU-DEM, GMTED2010, SRTM, ETOPO1) and in full here:
+
+----
+* ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and
+  funded under National Science Foundation awards 1043681, 1559691, and 1542736;
+* Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017;
+* Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM)
+  Österreich;
+* Canada terrain data contains information licensed under the Open Government
+  Licence – Canada;
+* Europe terrain data produced using Copernicus data and information funded by the
+  European Union - EU-DEM layers;
+* Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+* Mexico terrain data source: INEGI, Continental relief, 2016;
+* New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New
+  Zealand and the New Zealand Government (All rights reserved);
+* Norway terrain data © Kartverket;
+* United Kingdom terrain data © Environment Agency copyright and/or database right
+  2015. All rights reserved;
+* United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data
+  courtesy of the U.S. Geological Survey.
+----
+
+| The Christmas sketch's painted relief, `engine/slavia-zone-a/assets/atlas/chronicle-i-relief.webp`
+  (3600×2070, 3.1 MB; SHA-256 in the SGS's `[atlas.relief]`)
+| The Chapter Map's picture
+| The owner's own work, CC-BY-SA-4.0 as design; derived from the Terrarium
+  tiles and Natural Earth, so the attribution above applies to it
+| Admitted as a reference asset by the owner's decision of 2026-12-30
+  (ADR-0015, amended): its recipe is not in the repo, so it cannot be
+  regenerated, and the Rust painter is to replace it layer by layer (CODE-12).
+
+| The Christmas sketch's place cards and dictionary (`prototype/christmas/`)
+| The nine story places: coordinates, names, notes, marks, and their
+  Ukrainian and Bulgarian renderings
+| The owner's own authored text, CC-BY-SA-4.0 as prose
+| Carried into the Zone A SGS and the uk/bg locale tables verbatim.
+|===
+
+Story sites on the map are imagined; their coordinates are real places and
+their names are the game's, keyed and translated under ADR-0011.
