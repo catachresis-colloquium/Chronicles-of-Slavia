@@ -233,7 +233,8 @@ The original findings, retained for the record:
   (871 lines; layers.toml grew from 187 KB to 540 KB, bundled in the core). Next:
   retire the raster for the painted sheet, then the illustrated style if ever.
   Until then any change of frame or place means repainting by hand. 3.1 MB joins the
-  web page's assets (not the wasm); the web build was not re-measured.
+  web page's assets (not the wasm). Web build re-measured 2026-12-30 (ADR-0014):
+  15.75 MB against the 16 MB budget, 252 KB of headroom, browser proof passed.
 | medium
 
 | CODE-13

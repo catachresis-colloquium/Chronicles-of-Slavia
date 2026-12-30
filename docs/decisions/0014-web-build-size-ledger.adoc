@@ -62,3 +62,26 @@ this build turns on.
   single codegen unit. The native profiles are untouched.
 * The budget is a ratchet: a dependency bump that adds a few megabytes is
   seen in the recipe, not in a player's download.
+
+== Re-measured 2026-12-30, after the atlas
+
+The same profile, after ADR-0015's atlas data joined the core: the lines
+(`layers.toml`, 540 KB, with the contours) and the heights (`heights.bin`,
+503 KB) are bundled into the wasm, and the painter, the hillshade and the
+Terrarium decoding are code in it.
+
+[cols="1,1,1,1",options="header"]
+|===
+| Build | Size | Budget | Proof
+| `just web`, profile `web` | 15.75 MB (15 748 160 bytes) | 16 MB, held by 252 KB | pass: title card, Chapter Map with the painting, marks and region names; no console errors
+| the same through wasm-opt -Oz (Binaryen 133) | 13.50 MB | recorded, not adopted | not re-run
+| the same, gzip -9 (what a server would send) | 4.70 MB | | 
+|===
+
+Up 1.45 MB from 14.3 MB; roughly a megabyte of it is the bundled data.
+The page's assets beside the wasm: the admitted relief 3.1 MB, the fonts
+0.7 MB. The budget is nearly spent: the next data or dependency growth
+trips it, which is what the ratchet is for. The owner's choices then are
+the recorded wasm-opt knob, a compact encoding for the lines (TOML text
+is the heaviest way to carry 871 polylines), or a raised budget with a
+reason written here.
