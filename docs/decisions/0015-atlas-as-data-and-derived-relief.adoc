@@ -141,6 +141,19 @@ chronicle, not a second record of it.
   column, as the sketch did, so the Crimea line is an admin line and is
   drawn faint. The picture is a plain map and nothing in the game draws
   the data yet; relief and contours remain.
+* _2026-12-30, the raster admitted (owner decision):_ seen beside the sketch,
+  the lines alone are a wiring diagram; the sketch's look is its painted
+  raster, and a Rust painter that matches it is weeks away. The owner ruled
+  to admit the sketch's own painting as a reference asset now and have the
+  painter replace it layer by layer. Decision 1 is amended accordingly: the
+  raster is in `assets/atlas/`, named with its hash in `[atlas.relief]`,
+  attributed in `docs/legal/ATLAS-SOURCES.adoc` and the Credits panel. Its
+  cuts are stated: it is a painting, not a projection (longitude linear,
+  latitude by eye), so each place carries a `paint` position from the
+  sketch's hand-set anchors beside its coordinates; it covers 17.5°–35.5° E
+  rather than the SGS frame; it cannot be regenerated. The lines texture
+  stays as the picture until the relief loads and as the map wherever there
+  is no relief. Debt CODE-12.
 * _2026-12-30, places authored:_ the sketch's nine cards are `[[atlas.regions]]`
   and `[[atlas.places]]` in the Zone A SGS, with their Ukrainian and Bulgarian
   renderings from the sketch's own dictionary as provisional drafts (CODE-10).

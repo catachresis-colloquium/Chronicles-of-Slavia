@@ -24,21 +24,45 @@ re-checked against each source's own page when a fetch is first made
 
 | Terrain Tiles on AWS Open Data, Terrarium encoding, zoom 8
   (`registry.opendata.aws/terrain-tiles`)
-| Elevation, from which the two contour bands and the painted relief are
-  derived
+| Elevation, from which the sketch's painted relief was derived and from
+  which the contour bands will be
 | The tiles are free to use. They are composed from several national and
-  global elevation models (among them SRTM, GMTED2010, ETOPO1 and European
-  and national DEMs) whose own terms require attribution; the registry page
-  carries the current list and wording.
-| The registry page's attribution block, copied verbatim into the tool's
-  manifest at fetch time. Until a fetch has been made, that block is not
-  reproduced here, so that this note never carries a wording that has
-  drifted from the source.
+  global elevation models whose own terms require attribution. The registry
+  page's licence link is `tilezen/joerd/docs/attribution.md`, read
+  2026-12-30; its required block is below.
+| The required block, verbatim from that document (2026-12-30), shown in
+  the game's Credits panel in the part that applies to this frame (Europe
+  EU-DEM, GMTED2010, SRTM, ETOPO1) and in full here:
 
-| The Christmas sketch's painted relief (`prototype/christmas/`)
-| Reference for the painter's look only
-| Part of the sketch, CC-BY-SA-4.0 as prose and design
-| Not used as an asset: its recipe is not in the repo (ADR-0015).
+----
+* ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and
+  funded under National Science Foundation awards 1043681, 1559691, and 1542736;
+* Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017;
+* Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM)
+  Österreich;
+* Canada terrain data contains information licensed under the Open Government
+  Licence – Canada;
+* Europe terrain data produced using Copernicus data and information funded by the
+  European Union - EU-DEM layers;
+* Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+* Mexico terrain data source: INEGI, Continental relief, 2016;
+* New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New
+  Zealand and the New Zealand Government (All rights reserved);
+* Norway terrain data © Kartverket;
+* United Kingdom terrain data © Environment Agency copyright and/or database right
+  2015. All rights reserved;
+* United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data
+  courtesy of the U.S. Geological Survey.
+----
+
+| The Christmas sketch's painted relief, `engine/slavia-zone-a/assets/atlas/chronicle-i-relief.webp`
+  (3600×2070, 3.1 MB; SHA-256 in the SGS's `[atlas.relief]`)
+| The Chapter Map's picture
+| The owner's own work, CC-BY-SA-4.0 as design; derived from the Terrarium
+  tiles and Natural Earth, so the attribution above applies to it
+| Admitted as a reference asset by the owner's decision of 2026-12-30
+  (ADR-0015, amended): its recipe is not in the repo, so it cannot be
+  regenerated, and the Rust painter is to replace it layer by layer (CODE-12).
 
 | The Christmas sketch's place cards and dictionary (`prototype/christmas/`)
 | The nine story places: coordinates, names, notes, marks, and their

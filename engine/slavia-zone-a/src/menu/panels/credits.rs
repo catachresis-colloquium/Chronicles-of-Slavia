@@ -29,4 +29,12 @@ pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale) {
         &loc.text("credits.typeface.title"),
         &loc.text("credits.typeface.desc"),
     );
+    // The atlas's sources (ADR-0015, docs/legal/ATLAS-SOURCES.adoc): the
+    // terrain tiles' attribution is required wherever the picture appears.
+    card(
+        p,
+        font,
+        &loc.text("credits.atlas.title"),
+        &loc.text("credits.atlas.desc"),
+    );
 }

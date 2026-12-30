@@ -128,8 +128,9 @@ impl Plugin for MenuPlugin {
             fonts::load(assets)
         };
         let map = {
+            let assets = app.world().resource::<AssetServer>().clone();
             let mut images = app.world_mut().resource_mut::<Assets<Image>>();
-            map::load(&mut images)
+            map::load(&mut images, &assets)
         };
         let prefs = crate::prefs::read();
         app.insert_resource(font)

@@ -111,12 +111,12 @@ The original findings, retained for the record:
 | resolved
 
 | DOC-7
-| *Terrarium attribution is cited, not copied.* `docs/legal/ATLAS-SOURCES.adoc` points at
-  the AWS Open Data registry page for the tile sources' attribution block instead of
-  reproducing it, so that the note never carries drifted wording. When the atlas tool
-  makes its first fetch, the block must be copied verbatim into the tool's manifest
-  and this note re-checked against the page. *Licence text is OWNER-only.*
-| low
+| *Terrarium attribution copied 2026-12-30.* The registry page's licence link is
+  `tilezen/joerd/docs/attribution.md`; its required block is now verbatim in
+  `docs/legal/ATLAS-SOURCES.adoc` and, for the lines that apply to this frame, in the
+  Credits panel. Re-check it when the atlas tool first fetches a tile. *Licence text is
+  OWNER-only.*
+| resolved
 
 | DOC-6
 | *Unverified compliance badges removed.* The README displayed SOC 3, ISO 27001 and
@@ -218,6 +218,17 @@ The original findings, retained for the record:
   clips at 1280×720 but the layout was tuned for English. *Translator review is
   OWNER-facing.*
 | low
+
+| CODE-12
+| *The painted relief is a picture nobody can repaint.* By the owner's decision of
+  2026-12-30 (ADR-0015, amended) the sketch's 3600×2070 WebP is the Chapter Map's
+  picture. Its recipe is lost, it is not georeferenced (places carry hand-set `paint`
+  positions), and it covers a wider frame than the SGS. The Rust painter is to replace
+  it layer by layer: parchment and sea fills (needs Natural Earth ocean polygons),
+  hypsometric tint and hillshade from Terrarium, then the illustrated style if ever.
+  Until then any change of frame or place means repainting by hand. 3.1 MB joins the
+  web page's assets (not the wasm); the web build was not re-measured.
+| medium
 
 | CODE-11
 | *The atlas has no relief and nothing draws it.* ADR-0015 rules the relief as derived

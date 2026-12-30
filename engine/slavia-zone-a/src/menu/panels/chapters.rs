@@ -4,9 +4,10 @@
 //! Chapter Map — the Chronicle I frame (ADR-0015) over the mock-up's own
 //! honest availability labels (consistent with `docs/design/
 //! 08-level1-five-zone-map.md` and `23-level-scope-and-pacing.md`: only
-//! Zone A is built). The picture is the atlas's reference lines with the
-//! story places marked; the caption says what is and is not drawn, and
-//! where the lines come from. The places' cards follow, then the chapters.
+//! Zone A is built). The picture is the painted relief where the SGS has
+//! one, with the atlas's lines showing until it loads; the story places
+//! are marks over it at their painted positions. The caption says where
+//! the picture comes from. The places' cards follow, then the chapters.
 
 use super::{body, card, heading};
 use crate::locale::Locale;
@@ -17,22 +18,83 @@ use bevy::prelude::*;
 
 pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale, map: &MapImage) {
     heading(p, font, &loc.text("nav.chapters.title"));
+    let spec = slavia_core::zone_a();
+    let atlas = spec.atlas.as_ref();
+    let (w, h) = match &map.relief {
+        Some(r) => (r.width, r.height),
+        None => (map.width, map.height),
+    };
     p.spawn((
-        ImageNode::new(map.handle.clone()),
         Node {
             width: Val::Percent(100.0),
-            aspect_ratio: Some(map.width / map.height),
+            aspect_ratio: Some(w / h),
+            margin: UiRect::vertical(Val::Px(8.0)),
+            border: UiRect::all(Val::Px(1.0)),
             // The panel is a shrinking flex column (CODE-6); the picture
             // keeps its shape and the column scrolls instead.
             flex_shrink: 0.0,
-            margin: UiRect::vertical(Val::Px(8.0)),
-            border: UiRect::all(Val::Px(1.0)),
+            overflow: Overflow::clip(),
             ..default()
         },
         BorderColor::all(theme::line()),
-    ));
-    body(p, font, &loc.text("chapters.map.caption"));
-    if let Some(atlas) = &slavia_core::zone_a().atlas {
+    ))
+    .with_children(|pic| {
+        let full = Node {
+            position_type: PositionType::Absolute,
+            left: Val::Px(0.0),
+            top: Val::Px(0.0),
+            width: Val::Percent(100.0),
+            height: Val::Percent(100.0),
+            ..default()
+        };
+        // The lines, always: the picture before the relief arrives.
+        pic.spawn((ImageNode::new(map.handle.clone()), full.clone()));
+        if let Some(r) = &map.relief {
+            pic.spawn((ImageNode::new(r.handle.clone()), full));
+            // Marks at the painted positions, crisp at any panel width.
+            if let Some(atlas) = atlas {
+                for place in &atlas.places {
+                    let Some(pos) = place.paint else { continue };
+                    let visited = place.zone.is_some();
+                    let size = if visited { 14.0 } else { 9.0 };
+                    pic.spawn((
+                        Node {
+                            position_type: PositionType::Absolute,
+                            left: Val::Percent(pos.x as f32 * 100.0),
+                            top: Val::Percent(pos.y as f32 * 100.0),
+                            width: Val::Px(size),
+                            height: Val::Px(size),
+                            margin: UiRect::new(
+                                Val::Px(-size / 2.0),
+                                Val::Auto,
+                                Val::Px(-size / 2.0),
+                                Val::Auto,
+                            ),
+                            border: UiRect::all(Val::Px(if visited { 3.0 } else { 2.0 })),
+                            ..default()
+                        },
+                        BorderRadius::MAX,
+                        BackgroundColor(theme::gold()),
+                        BorderColor::all(if visited {
+                            theme::ink()
+                        } else {
+                            theme::night()
+                        }),
+                    ));
+                }
+            }
+        }
+    });
+    body(
+        p,
+        font,
+        &loc.text(if map.relief.is_some() {
+            "chapters.map.caption"
+        } else {
+            "chapters.map.caption.lines"
+        }),
+    );
+    if let Some(atlas) = atlas {
         for place in &atlas.places {
             card(
                 p,

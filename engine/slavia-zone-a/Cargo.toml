@@ -46,6 +46,7 @@ bevy = { version = "0.17", default-features = false, features = [
     "bevy_picking",
     "bevy_ui_picking_backend",
     "default_font", # fallback only now — every Text uses MenuFont explicitly
+    "webp", # the atlas relief (ADR-0015, admitted 2026-12-30); pure-Rust decoder
     "x11",
     "multi_threaded",
 ], optional = true }
@@ -53,7 +54,7 @@ bevy = { version = "0.17", default-features = false, features = [
 # The web build (ADR-0013): WebGL2 for the renderer, and the page's
 # `window.location` for the save and settings store.
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-bevy = { version = "0.17", default-features = false, features = ["webgl2"], optional = true }
+bevy = { version = "0.17", default-features = false, features = ["webgl2", "webp"], optional = true }
 wasm-bindgen = "0.2"
 web-sys = { version = "0.3", features = ["Window", "Location", "History"] }
 

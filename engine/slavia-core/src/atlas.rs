@@ -33,6 +33,29 @@ impl Bounds {
     }
 }
 
+/// The painted relief: a picture of the frame, admitted as a reference
+/// asset by the owner (ADR-0015, amended 2026-12-30). A painting, not a
+/// projection: longitude runs linearly from `west` to `east` across it,
+/// latitude was painted by eye, so places carry a `paint` position.
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+pub struct Relief {
+    /// Asset path, relative to the renderer's assets root.
+    pub file: String,
+    pub width: u32,
+    pub height: u32,
+    pub west: f64,
+    pub east: f64,
+    /// SHA-256 of the file, so a swapped picture is noticed.
+    pub sha256: String,
+}
+
+/// Where a place sits on the painting: fractions of its width and height.
+#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
+pub struct PaintPos {
+    pub x: f64,
+    pub y: f64,
+}
+
 /// A region the map labels. `name` is the source text; the locale key is
 /// `atlas.region.<id>` (ADR-0011).
 #[derive(Debug, Clone, PartialEq, Deserialize)]
@@ -55,6 +78,9 @@ pub struct Place {
     /// The zone that visits it, if any.
     #[serde(default)]
     pub zone: Option<String>,
+    /// Position on the painted relief, where there is one.
+    #[serde(default)]
+    pub paint: Option<PaintPos>,
     pub name: String,
     pub note: String,
 }
@@ -79,6 +105,8 @@ pub struct Atlas {
     /// Elevation bands the `heights` layer draws, in metres.
     #[serde(default)]
     pub contours_m: Vec<u32>,
+    #[serde(default)]
+    pub relief: Option<Relief>,
     #[serde(default)]
     pub regions: Vec<Region>,
     #[serde(default)]
@@ -115,6 +143,15 @@ impl Atlas {
             }
             if !self.bounds.contains(p.lon, p.lat) {
                 out.push(format!("place {} is outside the frame", p.id));
+            }
+            match (&self.relief, p.paint) {
+                (Some(_), None) => out.push(format!("place {} has no paint position", p.id)),
+                (_, Some(pos))
+                    if !(0.0..=1.0).contains(&pos.x) || !(0.0..=1.0).contains(&pos.y) =>
+                {
+                    out.push(format!("place {} is painted off the picture", p.id))
+                }
+                _ => {}
             }
         }
         out

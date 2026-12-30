@@ -42,6 +42,101 @@ fn zone_a_carries_the_chronicle_i_frame() {
         .iter()
         .filter(|p| p.id != "border-path")
         .all(|p| p.zone.is_none()));
+    let relief = atlas
+        .relief
+        .as_ref()
+        .expect("the painted relief is admitted");
+    assert_eq!(relief.file, "atlas/chronicle-i-relief.webp");
+    assert_eq!((relief.width, relief.height), (3600, 2070));
+    // Longitude is linear across the painting: a place's paint.x is where its
+    // longitude falls between west and east.
+    for p in &atlas.places {
+        let x = (p.lon - relief.west) / (relief.east - relief.west);
+        let paint = p.paint.expect("every place is placed on the painting");
+        assert!((paint.x - x).abs() < 0.002, "{}: {} vs {x}", p.id, paint.x);
+    }
+}
+
+#[test]
+fn the_painted_relief_on_disk_is_the_one_the_sgs_names() {
+    let spec = slavia_core::zone_a();
+    let relief = spec.atlas.unwrap().relief.unwrap();
+    let path =
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../slavia-zone-a/assets/").to_string() + &relief.file;
+    let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("{path}: {e}"));
+    assert_eq!(&bytes[8..12], b"WEBP");
+    // SHA-256 without a dependency: the renderer's asset is the data's twin,
+    // so the core keeps the check here with a tiny implementation.
+    assert_eq!(
+        sha256_hex(&bytes),
+        relief.sha256,
+        "the picture was swapped without the SGS"
+    );
+}
+
+fn sha256_hex(data: &[u8]) -> String {
+    const K: [u32; 64] = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
+        0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe,
+        0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f,
+        0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
+        0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+        0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116,
+        0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7,
+        0xc67178f2,
+    ];
+    let mut h: [u32; 8] = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+        0x5be0cd19,
+    ];
+    let mut msg = data.to_vec();
+    let bit_len = (data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    msg.extend_from_slice(&bit_len.to_be_bytes());
+    for chunk in msg.chunks(64) {
+        let mut w = [0u32; 64];
+        for (i, word) in chunk.chunks(4).enumerate() {
+            w[i] = u32::from_be_bytes([word[0], word[1], word[2], word[3]]);
+        }
+        for i in 16..64 {
+            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(w[i - 7])
+                .wrapping_add(s1);
+        }
+        let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh] = h;
+        for i in 0..64 {
+            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+            let ch = (e & f) ^ (!e & g);
+            let t1 = hh
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(K[i])
+                .wrapping_add(w[i]);
+            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let t2 = s0.wrapping_add(maj);
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        for (x, y) in h.iter_mut().zip([a, b, c, d, e, f, g, hh]) {
+            *x = x.wrapping_add(y);
+        }
+    }
+    h.iter().map(|v| format!("{v:08x}")).collect()
 }
 
 #[test]
@@ -92,6 +187,52 @@ note = "Not yet."
         vec![
             "place elsewhere names unknown region minsk".to_string(),
             "place elsewhere is outside the frame".to_string()
+        ]
+    );
+}
+
+#[test]
+fn with_a_relief_every_place_needs_a_position_on_the_picture() {
+    let toml = r#"
+[meta]
+level = "L"
+zone = "Z"
+name = "N"
+
+[atlas]
+frame = "chronicle-i"
+bounds = { west = 20.0, east = 34.0, south = 41.0, north = 49.5 }
+relief = { file = "x.webp", width = 10, height = 10, west = 17.5, east = 35.5, sha256 = "0" }
+
+[[atlas.regions]]
+id = "rila"
+name = "Rila"
+
+[[atlas.places]]
+id = "a"
+lat = 42.0
+lon = 23.0
+region = "rila"
+kind = "mill"
+name = "A"
+note = "a"
+
+[[atlas.places]]
+id = "b"
+lat = 42.0
+lon = 23.0
+region = "rila"
+kind = "mill"
+paint = { x = 1.2, y = 0.5 }
+name = "B"
+note = "b"
+"#;
+    let atlas = Spec::from_toml(toml).unwrap().atlas.unwrap();
+    assert_eq!(
+        atlas.problems(),
+        vec![
+            "place a has no paint position".to_string(),
+            "place b is painted off the picture".to_string()
         ]
     );
 }
