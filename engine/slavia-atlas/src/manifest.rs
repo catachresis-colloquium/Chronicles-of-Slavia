@@ -21,7 +21,34 @@ pub struct Manifest {
     /// Natural Earth point-of-view column applied to the borders.
     pub border_point_of_view: String,
     pub sources: Vec<SourceRecord>,
+    /// The elevation tiles behind `heights.bin`, when fetched.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub terrain: Option<TerrainRecord>,
     pub outputs: Vec<OutputRecord>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct TerrainRecord {
+    pub url_template: String,
+    pub registry: String,
+    pub zoom: u32,
+    pub tiles_x: [u32; 2],
+    pub tiles_y: [u32; 2],
+    pub tile_count: usize,
+    pub licence: String,
+    /// The registry's own citation line, with the fetch date filled in.
+    pub citation: String,
+    pub grid_width: usize,
+    pub grid_height: usize,
+    pub tiles: Vec<TileRecord>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct TileRecord {
+    pub x: u32,
+    pub y: u32,
+    pub sha256: String,
+    pub bytes: u64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]

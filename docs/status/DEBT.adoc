@@ -225,15 +225,17 @@ The original findings, retained for the record:
   picture. Its recipe is lost, it is not georeferenced (places carry hand-set `paint`
   positions), and it covers a wider frame than the SGS. The Rust painter is to replace
   it layer by layer. First layer done 2026-12-30: land polygons (Natural Earth) through
-  the tool, parchment over a cooled sea in the painter, lines in ink on it. Next:
-  hypsometric tint and hillshade from Terrarium, region names, then the illustrated
-  style if ever.
+  the tool, parchment over a cooled sea in the painter, lines in ink on it. Second
+  layer done the same day: Terrarium heights through the tool, hillshade and
+  hypsometric tint in the painter. Next: region names, contour bands, then the
+  illustrated style if ever.
   Until then any change of frame or place means repainting by hand. 3.1 MB joins the
   web page's assets (not the wasm); the web build was not re-measured.
 | medium
 
 | CODE-11
-| *The atlas has no relief and nothing draws it.* ADR-0015 rules the relief as derived
+| *(resolved 2026-12-30 by the heights layer; kept for the record)* The atlas has
+  no relief and nothing draws it. ADR-0015 rules the relief as derived
   data produced by a Rust tool and refuses the sketch's 3.1 MB WebP because its
   recipe (`terrain/ink.cjs`, Node) is not in the repo. Milestone one is done
   (2026-12-30): `slavia-atlas` writes the vector layers, the vendored clipped sources,

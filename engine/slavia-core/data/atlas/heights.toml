@@ -1,0 +1,9 @@
+# Written by slavia-atlas (ADR-0015). Do not edit: regenerate.
+frame = "chronicle-i"
+bounds = [20, 34, 41, 49.5]
+width = 540
+height = 466
+unit = "m"
+encoding = "i16le"
+order = "rows north to south"
+source = "Terrain Tiles on AWS Open Data, Terrarium, zoom 8"

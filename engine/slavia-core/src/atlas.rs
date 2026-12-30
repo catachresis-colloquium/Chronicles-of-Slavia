@@ -212,6 +212,80 @@ impl Layers {
 }
 
 /// The bundled lines for the Chronicle I frame.
+/// The frame's elevation grid, as `slavia-atlas` wrote it from the
+/// Terrarium tiles (`data/atlas/heights.{toml,bin}`): metres, i16 little
+/// endian, rows north to south. Bundled, so the painter needs no file.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Heights {
+    pub frame: String,
+    pub bounds: Bounds,
+    pub width: usize,
+    pub height: usize,
+    data: &'static [u8],
+}
+
+#[derive(Deserialize)]
+struct HeightsMeta {
+    frame: String,
+    bounds: [f64; 4],
+    width: usize,
+    height: usize,
+    encoding: String,
+}
+
+impl Heights {
+    /// Height in metres at a grid cell; the row is counted from the north.
+    pub fn at(&self, col: usize, row: usize) -> f32 {
+        let i = (row.min(self.height - 1) * self.width + col.min(self.width - 1)) * 2;
+        i16::from_le_bytes([self.data[i], self.data[i + 1]]) as f32
+    }
+
+    /// Bilinear height at a point; clamped to the grid at its edges.
+    pub fn sample(&self, lon: f64, lat: f64) -> f32 {
+        let b = &self.bounds;
+        let fx = ((lon - b.west) / (b.east - b.west) * self.width as f64 - 0.5)
+            .clamp(0.0, (self.width - 1) as f64);
+        let fy = ((b.north - lat) / (b.north - b.south) * self.height as f64 - 0.5)
+            .clamp(0.0, (self.height - 1) as f64);
+        let (x0, y0) = (fx.floor() as usize, fy.floor() as usize);
+        let (tx, ty) = ((fx - x0 as f64) as f32, (fy - y0 as f64) as f32);
+        let top = self.at(x0, y0) + (self.at(x0 + 1, y0) - self.at(x0, y0)) * tx;
+        let bottom = self.at(x0, y0 + 1) + (self.at(x0 + 1, y0 + 1) - self.at(x0, y0 + 1)) * tx;
+        top + (bottom - top) * ty
+    }
+
+    /// Metres per grid cell, east-west and north-south, at the frame's
+    /// middle latitude: what a slope needs.
+    pub fn cell_metres(&self) -> (f32, f32) {
+        let b = &self.bounds;
+        let mid = ((b.south + b.north) / 2.0).to_radians();
+        let dy = (b.north - b.south) / self.height as f64 * 111_320.0;
+        let dx = (b.east - b.west) / self.width as f64 * 111_320.0 * mid.cos();
+        (dx as f32, dy as f32)
+    }
+}
+
+pub fn heights() -> Heights {
+    let meta: HeightsMeta = toml::from_str(include_str!("../data/atlas/heights.toml"))
+        .expect("bundled data/atlas/heights.toml was written by slavia-atlas");
+    assert_eq!(meta.encoding, "i16le", "heights.bin encoding");
+    let data: &'static [u8] = include_bytes!("../data/atlas/heights.bin");
+    assert_eq!(data.len(), meta.width * meta.height * 2, "heights.bin size");
+    let [west, east, south, north] = meta.bounds;
+    Heights {
+        frame: meta.frame,
+        bounds: Bounds {
+            west,
+            east,
+            south,
+            north,
+        },
+        width: meta.width,
+        height: meta.height,
+        data,
+    }
+}
+
 pub fn layers() -> Layers {
     toml::from_str(include_str!("../data/atlas/layers.toml"))
         .expect("bundled data/atlas/layers.toml was written by slavia-atlas")

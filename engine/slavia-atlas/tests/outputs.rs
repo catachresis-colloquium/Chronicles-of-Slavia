@@ -31,8 +31,8 @@ fn every_output_matches_its_manifest_hash() {
     let m = manifest();
     assert_eq!(
         m.outputs.len(),
-        SOURCES.len() + 2,
-        "sources, layers.toml, the picture"
+        SOURCES.len() + 4,
+        "sources, layers.toml, the picture, heights.toml, heights.bin"
     );
     for o in &m.outputs {
         let bytes = fs::read(out().join(&o.path)).unwrap_or_else(|e| panic!("{}: {e}", o.path));

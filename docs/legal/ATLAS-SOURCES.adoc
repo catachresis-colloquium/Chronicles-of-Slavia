@@ -25,12 +25,16 @@ re-checked against each source's own page when a fetch is first made
 
 | Terrain Tiles on AWS Open Data, Terrarium encoding, zoom 8
   (`registry.opendata.aws/terrain-tiles`)
-| Elevation, from which the sketch's painted relief was derived and from
-  which the contour bands will be
+| Elevation: the tool fetches the 99 zoom-8 tiles under the frame
+  (named by hash in the manifest), resamples them into the frame's grid
+  (`heights.bin`, 540×466, metres) and the painter shades and tints the
+  land from it; the sketch's painted relief was derived from the same tiles
 | The tiles are free to use. They are composed from several national and
   global elevation models whose own terms require attribution. The registry
   page's licence link is `tilezen/joerd/docs/attribution.md`, read
-  2026-12-30; its required block is below.
+  2026-12-30; its required block is below. The registry's citation line,
+  with the fetch date, is in the manifest: "Terrain Tiles was accessed on
+  DATE from https://registry.opendata.aws/terrain-tiles."
 | The required block, verbatim from that document (2026-12-30), shown in
   the game's Credits panel in the part that applies to this frame (Europe
   EU-DEM, GMTED2010, SRTM, ETOPO1) and in full here:

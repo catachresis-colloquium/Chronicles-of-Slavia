@@ -8,14 +8,17 @@
 //! Milestone one, the vector layers: land, coast, rivers, borders, lakes
 //! from Natural Earth 1:10m, clipped to the frame and simplified to half a
 //! pixel of the picture. Land is the painter's first layer (CODE-12): the
-//! sea is whatever land does not cover. Relief and contours (Terrarium)
-//! are the next milestone and are not here.
+//! sea is whatever land does not cover.
+//!
+//! Milestone two, the heights: Terrarium tiles resampled into the frame's
+//! grid (`terrain`), from which the painter shades and tints the land.
 
 pub mod geo;
 pub mod geojson;
 pub mod manifest;
 pub mod sources;
 pub mod svg;
+pub mod terrain;
 
 use geo::{Bounds, Line};
 use geojson::Feature;

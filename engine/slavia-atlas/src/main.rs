@@ -8,11 +8,15 @@
 //!   layers.toml            the map's lines, one layer per source
 //!   sources/<file>         the frame-clipped upstream, vendored
 //!   chronicle-i.svg        the picture
+//!   heights.toml, heights.bin   the frame's elevation grid (Terrarium)
 //!   manifest.toml          what was fetched and written, with hashes
 //! Fails loudly on any source that cannot be fetched or parsed.
 
-use slavia_atlas::manifest::{sha256_hex, utc_date, Manifest, OutputRecord, SourceRecord};
+use slavia_atlas::manifest::{
+    sha256_hex, utc_date, Manifest, OutputRecord, SourceRecord, TerrainRecord, TileRecord,
+};
 use slavia_atlas::sources::{NATURAL_EARTH_VERSION, SOURCES};
+use slavia_atlas::terrain::{self, HeightGrid, Mosaic, TileRange};
 use slavia_atlas::{build_layer, clip_features, geojson, svg, tolerance_deg, Layer, Layers};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -115,8 +119,76 @@ fn run() -> Result<(), String> {
     .map_err(|e| e.to_string())?;
     outputs.push(write(&out, "layers.toml", layers_toml.as_bytes())?);
 
+    // Heights: the Terrarium tiles under the frame, cached by tile.
+    let range = TileRange::covering(&b);
+    let tile_dir = cache.join(format!("terrarium/{}", terrain::ZOOM));
+    fs::create_dir_all(&tile_dir).map_err(|e| e.to_string())?;
+    let mut mosaic = Mosaic::new(range);
+    let mut tiles = Vec::with_capacity(range.count());
+    for (x, y) in range.iter() {
+        let path = tile_dir.join(format!("{x}_{y}.png"));
+        let url = terrain::tile_url(terrain::ZOOM, x, y);
+        let bytes = if path.is_file() {
+            fs::read(&path).map_err(|e| e.to_string())?
+        } else if offline {
+            return Err(format!("offline and tile {x}/{y} is not in the cache"));
+        } else {
+            let bytes = fetch(&url)?;
+            fs::write(&path, &bytes).map_err(|e| e.to_string())?;
+            bytes
+        };
+        let heights = terrain::decode_tile(&bytes).map_err(|e| format!("tile {x}/{y}: {e}"))?;
+        mosaic.insert(x, y, heights);
+        tiles.push(TileRecord {
+            x,
+            y,
+            sha256: sha256_hex(&bytes),
+            bytes: bytes.len() as u64,
+        });
+    }
+    let grid = HeightGrid::resample(&mosaic, &b, terrain::GRID_WIDTH)?;
+    let (lo, hi) = grid
+        .data
+        .iter()
+        .fold((i16::MAX, i16::MIN), |(lo, hi), h| (lo.min(*h), hi.max(*h)));
+    eprintln!(
+        "heights  {} tiles at zoom {}, grid {}x{}, {lo}..{hi} m",
+        tiles.len(),
+        terrain::ZOOM,
+        grid.width,
+        grid.height
+    );
+    outputs.push(write(
+        &out,
+        "heights.toml",
+        grid.meta_toml(&atlas.frame).as_bytes(),
+    )?);
+    outputs.push(write(&out, "heights.bin", &grid.encode())?);
+
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let fetched = utc_date(now);
+    let terrain_record = TerrainRecord {
+        url_template: terrain::TERRARIUM_URL.into(),
+        registry: terrain::REGISTRY_URL.into(),
+        zoom: terrain::ZOOM,
+        tiles_x: [range.x0, range.x1],
+        tiles_y: [range.y0, range.y1],
+        tile_count: tiles.len(),
+        licence: terrain::LICENCE.into(),
+        citation: format!(
+            "Terrain Tiles was accessed on {fetched} from {}.",
+            terrain::REGISTRY_URL
+        ),
+        grid_width: grid.width,
+        grid_height: grid.height,
+        tiles,
+    };
+
     let caption = format!(
-        "Chronicle I frame. Lines: Natural Earth {NATURAL_EARTH_VERSION} (public domain). Relief: not yet."
+        "Chronicle I frame. Lines: Natural Earth {NATURAL_EARTH_VERSION} (public domain). Heights: Terrain Tiles on AWS Open Data (not drawn in this SVG)."
     );
     outputs.push(write(
         &out,
@@ -124,19 +196,16 @@ fn run() -> Result<(), String> {
         svg::render(&b, &layers, &caption).as_bytes(),
     )?);
 
-    let now = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
     let manifest = Manifest {
         tool: format!("slavia-atlas {}", env!("CARGO_PKG_VERSION")),
         adr: "ADR-0015".into(),
-        fetched: utc_date(now),
+        fetched,
         frame: atlas.frame.clone(),
         bounds: [b.west, b.east, b.south, b.north],
         tolerance_deg: tol,
         border_point_of_view: slavia_atlas::BORDER_POINT_OF_VIEW.into(),
         sources,
+        terrain: Some(terrain_record),
         outputs,
     };
     let text = format!(
@@ -148,16 +217,36 @@ fn run() -> Result<(), String> {
     Ok(())
 }
 
+/// One GET, with three retries on a transport error (a reset connection
+/// mid-tile is ordinary on a hundred small fetches); an HTTP error is
+/// final, since a missing tile will stay missing.
 fn fetch(url: &str) -> Result<Vec<u8>, String> {
-    let mut resp = ureq::get(url)
-        .call()
-        .map_err(|e| format!("GET {url}: {e}"))?;
+    let mut last = String::new();
+    for attempt in 0..4 {
+        if attempt > 0 {
+            std::thread::sleep(std::time::Duration::from_millis(500 * (1 << attempt)));
+            eprintln!("retrying {url} ({attempt})");
+        }
+        match fetch_once(url) {
+            Ok(bytes) => return Ok(bytes),
+            Err((transient, msg)) if transient => last = msg,
+            Err((_, msg)) => return Err(msg),
+        }
+    }
+    Err(last)
+}
+
+fn fetch_once(url: &str) -> Result<Vec<u8>, (bool, String)> {
+    let mut resp = ureq::get(url).call().map_err(|e| {
+        let transient = !matches!(e, ureq::Error::StatusCode(_));
+        (transient, format!("GET {url}: {e}"))
+    })?;
     let mut bytes = Vec::new();
     std::io::Read::read_to_end(
         &mut resp.body_mut().with_config().limit(64 << 20).reader(),
         &mut bytes,
     )
-    .map_err(|e| format!("GET {url}: {e}"))?;
+    .map_err(|e| (true, format!("GET {url}: {e}")))?;
     Ok(bytes)
 }
 

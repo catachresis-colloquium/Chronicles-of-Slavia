@@ -123,6 +123,12 @@ impl Canvas {
     /// row, so a coastline of a thousand points fills in milliseconds; the
     /// per-sample point-in-ring test it replaces took seconds at startup.
     pub fn fill(&mut self, ring: &[[f32; 2]], c: Rgba) {
+        self.fill_with(ring, |_, _| c);
+    }
+
+    /// `fill` with the colour chosen per pixel: how a shaded, tinted
+    /// relief is laid down inside the land's outline and nowhere else.
+    pub fn fill_with(&mut self, ring: &[[f32; 2]], colour: impl Fn(usize, usize) -> Rgba) {
         if ring.len() < 3 {
             return;
         }
@@ -179,12 +185,66 @@ impl Canvas {
             if any {
                 for (i, k) in cov.iter().enumerate() {
                     if *k > 0.0 {
-                        self.blend(x0 + i as i64, y, c, k.min(1.0));
+                        let x = x0 + i as i64;
+                        self.blend(x, y, colour(x as usize, y as usize), k.min(1.0));
                     }
                 }
             }
         }
     }
+}
+
+/// Where the light comes from, and how a height field is read.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Sun {
+    /// Clockwise from north, degrees.
+    pub azimuth_deg: f32,
+    pub altitude_deg: f32,
+    /// Metres a cell spans, east-west and north-south.
+    pub cell_m: (f32, f32),
+    /// Heights are scaled by this before the slope is taken.
+    pub exaggeration: f32,
+}
+
+impl Sun {
+    /// The light on flat ground.
+    pub fn flat(&self) -> f32 {
+        self.altitude_deg.to_radians().sin()
+    }
+}
+
+/// Horn's hillshade on a height field: the fraction of light the cell at
+/// `x`, `y` gets. Flat ground gives sin(altitude); a slope facing the sun
+/// more, facing away less.
+pub fn hillshade(h: &impl Fn(i64, i64) -> f32, x: i64, y: i64, sun: &Sun) -> f32 {
+    let (dx_m, dy_m) = sun.cell_m;
+    let (azimuth_deg, altitude_deg) = (sun.azimuth_deg, sun.altitude_deg);
+    let z = |dx: i64, dy: i64| h(x + dx, y + dy) * sun.exaggeration;
+    // Horn: weights 1,2,1 on the three cells either side.
+    let dzdx = ((z(1, -1) + 2.0 * z(1, 0) + z(1, 1)) - (z(-1, -1) + 2.0 * z(-1, 0) + z(-1, 1)))
+        / (8.0 * dx_m);
+    // Rows grow southward, so a positive dy is downhill to the south.
+    let dzdy = ((z(-1, 1) + 2.0 * z(0, 1) + z(1, 1)) - (z(-1, -1) + 2.0 * z(0, -1) + z(1, -1)))
+        / (8.0 * dy_m);
+    // Cosine of the angle between the surface normal (-dz/dx, -dz/dy, 1)
+    // in (east, south, up) and the sun (sin az cos alt, -cos az cos alt,
+    // sin alt): light on a slope that faces the sun, shadow on one that
+    // faces away.
+    let alt = altitude_deg.to_radians();
+    let az = azimuth_deg.to_radians();
+    let dot = -dzdx * az.sin() * alt.cos() + dzdy * az.cos() * alt.cos() + alt.sin();
+    (dot / (1.0 + dzdx * dzdx + dzdy * dzdy).sqrt()).clamp(0.0, 1.0)
+}
+
+/// Linear blend of two colours.
+pub fn mix(a: Rgba, b: Rgba, t: f32) -> Rgba {
+    let t = t.clamp(0.0, 1.0);
+    Rgba([
+        a.0[0] + (b.0[0] - a.0[0]) * t,
+        a.0[1] + (b.0[1] - a.0[1]) * t,
+        a.0[2] + (b.0[2] - a.0[2]) * t,
+        a.0[3] + (b.0[3] - a.0[3]) * t,
+    ])
 }
 
 fn to_u8(c: Rgba) -> [u8; 4] {
@@ -328,5 +388,49 @@ mod tests {
         c.stroke(&[[-10.0, -10.0], [-5.0, -5.0]], 2.0, INK, false);
         c.fill(&[[10.0, 10.0], [12.0, 10.0], [12.0, 12.0]], INK);
         assert!(c.px.chunks(4).all(|p| p == [0, 0, 0, 255]));
+    }
+}
+
+#[cfg(test)]
+mod relief_tests {
+    use super::*;
+
+    #[test]
+    fn flat_ground_gets_the_sun_s_altitude_and_a_slope_faces_it_or_not() {
+        let sun = Sun {
+            azimuth_deg: 315.0,
+            altitude_deg: 45.0,
+            cell_m: (100.0, 100.0),
+            exaggeration: 1.0,
+        };
+        let flat = |_: i64, _: i64| 100.0;
+        let s = hillshade(&flat, 5, 5, &sun);
+        assert!((s - sun.flat()).abs() < 1e-4, "{s}");
+        // Rising to the south-east, so the slope faces the north-west sun:
+        // brighter. Rows grow southward, so y increases with height here.
+        let faces_sun = |x: i64, y: i64| (x as f32 + y as f32) * 50.0;
+        let lit = hillshade(&faces_sun, 5, 5, &sun);
+        // Rising to the north-west faces away from it: in shadow.
+        let faces_away = |x: i64, y: i64| (-(x as f32) - y as f32) * 50.0;
+        let dark = hillshade(&faces_away, 5, 5, &sun);
+        assert!(lit > s && s > dark, "{lit} > {s} > {dark}");
+    }
+
+    #[test]
+    fn fill_with_asks_the_colour_per_pixel() {
+        let mut c = Canvas::new(4, 4, Rgba::rgb(0, 0, 0));
+        c.fill_with(&[[0.0, 0.0], [4.0, 0.0], [4.0, 4.0], [0.0, 4.0]], |x, _| {
+            if x < 2 {
+                Rgba::rgb(255, 0, 0)
+            } else {
+                Rgba::rgb(0, 0, 255)
+            }
+        });
+        assert_eq!(c.get(0, 1), [255, 0, 0, 255]);
+        assert_eq!(c.get(3, 1), [0, 0, 255, 255]);
+        assert_eq!(
+            mix(Rgba::rgb(0, 0, 0), Rgba::rgb(255, 255, 255), 0.5).0[0],
+            0.5
+        );
     }
 }

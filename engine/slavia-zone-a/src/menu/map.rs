@@ -6,14 +6,15 @@
 //! lines come from `slavia_core::atlas::layers()`, which `slavia-atlas`
 //! wrote and whose tests hold it to its manifest; nothing here knows where
 //! they came from. This is the painter that is to replace the admitted
-//! raster layer by layer (CODE-12); its first layer is here: parchment
-//! for land, a cooler tone for the sea, and the lines in ink on it.
+//! raster layer by layer (CODE-12). Two layers are here: parchment for
+//! land over a cooler sea, and the land shaded and tinted by height from
+//! the bundled Terrarium grid; then the lines in ink on it.
 
 use bevy::asset::RenderAssetUsages;
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
-use slavia_core::atlas::{Layers, Place};
-use slavia_renderer::map::{Canvas, Projection, Rgba};
+use slavia_core::atlas::{Heights, Layers, Place};
+use slavia_renderer::map::{hillshade, mix, Canvas, Projection, Rgba, Sun};
 
 /// Pixels across. The panel is about 300 points wide at 1280×720; twice
 /// that keeps lines crisp on a 2× display, and no stroke is thinner than
@@ -24,6 +25,15 @@ const MIN_STROKE_PX: f32 = 1.5;
 /// same paper cooled, not a blue: the picture is a sheet, not a globe.
 const PARCHMENT: Rgba = Rgba::rgb(0xe7, 0xdc, 0xbd);
 const SEA: Rgba = Rgba::rgb(0xb9, 0xc9, 0xc8);
+/// Hypsometric tint, after the SGS's two contour tiers (800 m, 1400 m):
+/// parchment on the plain, a warmer ochre on the hills, pale stone above.
+const HILL: Rgba = Rgba::rgb(0xd9, 0xc3, 0x96);
+const STONE: Rgba = Rgba::rgb(0xec, 0xe6, 0xd8);
+/// The sun: north-west, 45° up, with the heights doubled so the ranges
+/// read at the panel's size, where a cell is more than a kilometre.
+const SUN_AZIMUTH: f32 = 315.0;
+const SUN_ALTITUDE: f32 = 45.0;
+const EXAGGERATION: f32 = 2.0;
 
 #[derive(Resource, Clone)]
 pub struct MapImage {
@@ -44,11 +54,53 @@ pub struct Relief {
     pub height: f32,
 }
 
+/// The colour of land at a height, lit by `shade` (0..1).
+fn land_colour(h_m: f32, shade: f32, sun: &Sun) -> Rgba {
+    let tint = if h_m < 800.0 {
+        mix(PARCHMENT, HILL, h_m / 800.0)
+    } else {
+        mix(HILL, STONE, (h_m - 800.0) / 600.0)
+    };
+    // Flat ground at the sun's altitude is the tint itself; slopes go a
+    // little lighter or darker around it.
+    let light = 1.0 + 0.6 * (shade - sun.flat());
+    Rgba([
+        (tint.0[0] * light).min(1.0),
+        (tint.0[1] * light).min(1.0),
+        (tint.0[2] * light).min(1.0),
+        1.0,
+    ])
+}
+
 /// Paint the frame and the story places on it. Pure: same data, same pixels.
-pub fn paint(layers: &Layers, places: &[Place], width: usize) -> Canvas {
+pub fn paint(layers: &Layers, heights: &Heights, places: &[Place], width: usize) -> Canvas {
     let b = layers.bounds();
     let proj = Projection::new(b.west, b.east, b.south, b.north, width as f64);
     let height = proj.height.round() as usize;
+    // Heights resampled to the canvas once, then shaded per pixel.
+    let h_px: Vec<f32> = (0..height)
+        .flat_map(|row| {
+            let lat = b.north - (row as f64 + 0.5) / height as f64 * (b.north - b.south);
+            (0..width).map(move |col| {
+                let lon = b.west + (col as f64 + 0.5) / width as f64 * (b.east - b.west);
+                (lon, lat)
+            })
+        })
+        .map(|(lon, lat)| heights.sample(lon, lat).max(0.0))
+        .collect();
+    let h_at = |x: i64, y: i64| {
+        let x = x.clamp(0, width as i64 - 1) as usize;
+        let y = y.clamp(0, height as i64 - 1) as usize;
+        h_px[y * width + x]
+    };
+    let (cell_x, cell_y) = heights.cell_metres();
+    let scale_cells = heights.width as f32 / width as f32;
+    let sun = Sun {
+        azimuth_deg: SUN_AZIMUTH,
+        altitude_deg: SUN_ALTITUDE,
+        cell_m: (cell_x * scale_cells, cell_y * scale_cells),
+        exaggeration: EXAGGERATION,
+    };
     // Sea under everything, parchment where there is land: the sketch's
     // paper tone, cooled a little for the sea so the coast reads.
     let mut canvas = Canvas::new(width, height, SEA);
@@ -65,7 +117,10 @@ pub fn paint(layers: &Layers, places: &[Place], width: usize) -> Canvas {
         match layer.id.as_str() {
             "land" => {
                 for l in &layer.lines {
-                    canvas.fill(&px(&l.pts), PARCHMENT);
+                    canvas.fill_with(&px(&l.pts), |x, y| {
+                        let shade = hillshade(&h_at, x as i64, y as i64, &sun);
+                        land_colour(h_at(x as i64, y as i64), shade, &sun)
+                    });
                 }
             }
             "lakes" => {
@@ -134,7 +189,12 @@ pub fn load(images: &mut Assets<Image>, assets: &AssetServer) -> MapImage {
         width: r.width as f32,
         height: r.height as f32,
     });
-    let canvas = paint(&slavia_core::atlas::layers(), &places, WIDTH_PX);
+    let canvas = paint(
+        &slavia_core::atlas::layers(),
+        &slavia_core::atlas::heights(),
+        &places,
+        WIDTH_PX,
+    );
     let image = Image::new(
         Extent3d {
             width: canvas.width as u32,
@@ -160,7 +220,12 @@ mod tests {
 
     #[test]
     fn the_painted_frame_is_the_right_shape_with_sea_land_and_ink() {
-        let canvas = paint(&slavia_core::atlas::layers(), &[], 480);
+        let canvas = paint(
+            &slavia_core::atlas::layers(),
+            &slavia_core::atlas::heights(),
+            &[],
+            480,
+        );
         assert_eq!(canvas.width, 480);
         // 8.5 degrees of latitude over 14 of longitude at cos(45.25).
         assert!((canvas.height as i64 - 414).abs() <= 1, "{}", canvas.height);
@@ -173,8 +238,28 @@ mod tests {
         let sea = bytes(SEA);
         let parchment = bytes(PARCHMENT);
         assert_eq!(at(31.5, 43.0), sea, "the middle of the Black Sea");
-        assert_eq!(at(28.6, 47.4), parchment, "the Moldovan steppe");
-        assert_eq!(at(25.5, 44.0), parchment, "the Wallachian plain");
+        // The plains are parchment lit flat: within a few steps of the tint.
+        let near = |p: [u8; 4], q: [u8; 4]| {
+            p.iter()
+                .zip(q)
+                .all(|(a, b)| (*a as i32 - b as i32).abs() <= 16)
+        };
+        assert!(
+            near(at(28.6, 47.4), parchment),
+            "the Moldovan steppe: {:?}",
+            at(28.6, 47.4)
+        );
+        assert!(
+            near(at(25.5, 44.0), parchment),
+            "the Wallachian plain: {:?}",
+            at(25.5, 44.0)
+        );
+        // The Rila is pale stone above 1400 m: more blue than the parchment.
+        let rila = at(23.55, 42.2);
+        assert!(
+            rila[2] > parchment[2] + 10,
+            "the Rila is pale stone: {rila:?}"
+        );
         // The Danube delta's coast is ink, neither sea nor parchment.
         let [x, y] = proj.to_px(29.7, 45.2);
         let around = (-6..=6)
@@ -188,6 +273,7 @@ mod tests {
         if let Some(path) = std::env::var_os("SLAVIA_MAP_DUMP") {
             let big = paint(
                 &slavia_core::atlas::layers(),
+                &slavia_core::atlas::heights(),
                 &slavia_core::zone_a().atlas.unwrap().places,
                 1280,
             );
@@ -200,16 +286,21 @@ mod tests {
     #[test]
     fn painting_is_deterministic() {
         let l = slavia_core::atlas::layers();
+        let h = slavia_core::atlas::heights();
         let places = slavia_core::zone_a().atlas.unwrap().places;
-        assert_eq!(paint(&l, &places, 240).px, paint(&l, &places, 240).px);
+        assert_eq!(
+            paint(&l, &h, &places, 240).px,
+            paint(&l, &h, &places, 240).px
+        );
     }
 
     #[test]
     fn a_place_leaves_a_gold_mark_where_it_is() {
         let l = slavia_core::atlas::layers();
+        let h = slavia_core::atlas::heights();
         let places = slavia_core::zone_a().atlas.unwrap().places;
-        let bare = paint(&l, &[], 480);
-        let marked = paint(&l, &places, 480);
+        let bare = paint(&l, &h, &[], 480);
+        let marked = paint(&l, &h, &places, 480);
         let proj = Projection::new(20.0, 34.0, 41.0, 49.5, 480.0);
         let cloister = places.iter().find(|p| p.id == "painted-cloister").unwrap();
         let [x, y] = proj.to_px(cloister.lon, cloister.lat);
@@ -231,7 +322,12 @@ mod timing {
     #[test]
     fn painting_at_panel_width_does_not_hold_up_the_opening_screen() {
         let t = std::time::Instant::now();
-        let c = super::paint(&slavia_core::atlas::layers(), &[], super::WIDTH_PX);
+        let c = super::paint(
+            &slavia_core::atlas::layers(),
+            &slavia_core::atlas::heights(),
+            &[],
+            super::WIDTH_PX,
+        );
         let took = t.elapsed();
         eprintln!("PAINT {}x{} in {took:?}", c.width, c.height);
         assert!(

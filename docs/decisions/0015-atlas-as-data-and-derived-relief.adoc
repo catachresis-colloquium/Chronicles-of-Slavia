@@ -141,6 +141,15 @@ chronicle, not a second record of it.
   column, as the sketch did, so the Crimea line is an admin line and is
   drawn faint. The picture is a plain map and nothing in the game draws
   the data yet; relief and contours remain.
+* _2026-12-30, the painter's second layer, heights:_ the tool fetches the
+  Terrarium tiles under the frame (zoom 8, 99 tiles, each named by hash in
+  the manifest with the registry's citation line), decodes them and
+  resamples them into the frame's own grid (`heights.bin`, i16 metres,
+  540×466, `heights.toml` beside it); the core bundles the grid; the
+  painter lays Horn hillshade and a three-step hypsometric tint (plain,
+  hills above 800 m, stone above 1400 m, the SGS's contour tiers) inside
+  the land outline. The relief is derived data with a recipe, as decision 1
+  wanted. The SVG does not carry it.
 * _2026-12-30, the painter's first layer:_ land polygons (Natural Earth
   `ne_10m_land`, clipped to the frame) are the tool's fifth layer, lowest; the
   painter fills parchment over a cooled sea and inks the lines on it. The
