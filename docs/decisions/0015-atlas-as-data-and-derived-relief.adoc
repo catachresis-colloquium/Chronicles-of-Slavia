@@ -151,7 +151,11 @@ chronicle, not a second record of it.
   the SGS's `contours_m` tiers (marching squares, chains joined on shared
   grid edges, simplified like every layer) and writes them as the
   `contours` layer after the land, under the hydrography; the SVG and the
-  painter draw them as faint ink. The band is what lies between two lines;
+  painter draw them as faint ink. (The first cut paired the saddle cells
+  the wrong way round, found in review the same day: a saddle's two high
+  corners join through the cell when its centre is high, and the lines
+  then pass the low corners. Fixed with a test for both saddle cases;
+  871 lines became 804.) The band is what lies between two lines;
   the line is what the data carries.
 * _2026-12-30, region names:_ each region in the SGS carries a label anchor
   (`lat`, `lon`, a `tilt` in degrees to follow a range or a river, and its

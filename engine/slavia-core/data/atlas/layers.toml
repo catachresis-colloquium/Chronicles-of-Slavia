@@ -41,13 +41,7 @@ points = 4
 class = "800 m"
 rank = 0
 closed = false
-points = 44
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = false
-points = 80
+points = 18
 
 [[layer.lines]]
 class = "800 m"
@@ -59,7 +53,13 @@ points = 17
 class = "800 m"
 rank = 0
 closed = false
-points = 7
+points = 136
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = false
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -101,31 +101,31 @@ points = 2
 class = "800 m"
 rank = 0
 closed = false
-points = 152
+points = 165
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = false
-points = 5
+points = 3
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = false
-points = 303
+points = 291
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = false
-points = 50
+points = 58
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = false
-points = 268
+points = 237
 
 [[layer.lines]]
 class = "800 m"
@@ -143,13 +143,13 @@ points = 3
 class = "800 m"
 rank = 0
 closed = false
-points = 27
+points = 26
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = false
-points = 51
+points = 57
 
 [[layer.lines]]
 class = "800 m"
@@ -161,7 +161,7 @@ points = 7
 class = "800 m"
 rank = 0
 closed = false
-points = 13
+points = 18
 
 [[layer.lines]]
 class = "800 m"
@@ -173,13 +173,13 @@ points = 25
 class = "800 m"
 rank = 0
 closed = false
-points = 104
+points = 90
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = false
-points = 74
+points = 75
 
 [[layer.lines]]
 class = "800 m"
@@ -191,7 +191,7 @@ points = 20
 class = "800 m"
 rank = 0
 closed = false
-points = 28
+points = 26
 
 [[layer.lines]]
 class = "800 m"
@@ -203,13 +203,13 @@ points = 3
 class = "800 m"
 rank = 0
 closed = false
-points = 73
+points = 67
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = false
-points = 8
+points = 3
 
 [[layer.lines]]
 class = "800 m"
@@ -233,7 +233,19 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 12
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 14
 
 [[layer.lines]]
 class = "800 m"
@@ -245,7 +257,7 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 23
+points = 25
 
 [[layer.lines]]
 class = "800 m"
@@ -287,7 +299,67 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 150
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 111
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 53
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 23
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -300,6 +372,372 @@ class = "800 m"
 rank = 0
 closed = true
 points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 1616
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 24
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 31
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 22
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 41
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -329,31 +767,7 @@ points = 6
 class = "800 m"
 rank = 0
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 1341
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
+points = 6
 
 [[layer.lines]]
 class = "800 m"
@@ -365,553 +779,7 @@ points = 20
 class = "800 m"
 rank = 0
 closed = true
-points = 60
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 17
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 32
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 12
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 45
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 21
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 11
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 12
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 12
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 29
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 102
 
 [[layer.lines]]
 class = "800 m"
@@ -935,7 +803,7 @@ points = 8
 class = "800 m"
 rank = 0
 closed = true
-points = 4
+points = 5
 
 [[layer.lines]]
 class = "800 m"
@@ -953,85 +821,7 @@ points = 5
 class = "800 m"
 rank = 0
 closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -1067,13 +857,43 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 18
+points = 4
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 6
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -1097,25 +917,67 @@ points = 5
 class = "800 m"
 rank = 0
 closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
 points = 5
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -1145,36 +1007,6 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 18
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 4
 
 [[layer.lines]]
@@ -1187,55 +1019,7 @@ points = 5
 class = "800 m"
 rank = 0
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 39
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
+points = 43
 
 [[layer.lines]]
 class = "800 m"
@@ -1253,7 +1037,7 @@ points = 6
 class = "800 m"
 rank = 0
 closed = true
-points = 244
+points = 145
 
 [[layer.lines]]
 class = "800 m"
@@ -1277,19 +1061,13 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 10
+points = 4
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
+points = 5
 
 [[layer.lines]]
 class = "800 m"
@@ -1301,6 +1079,30 @@ points = 9
 class = "800 m"
 rank = 0
 closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
 points = 5
 
 [[layer.lines]]
@@ -1314,60 +1116,6 @@ class = "800 m"
 rank = 0
 closed = true
 points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
 
 [[layer.lines]]
 class = "800 m"
@@ -1379,12 +1127,72 @@ points = 50
 class = "800 m"
 rank = 0
 closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
 points = 7
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 98
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
 points = 7
 
 [[layer.lines]]
@@ -1397,55 +1205,13 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 4
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
+points = 9
 
 [[layer.lines]]
 class = "800 m"
@@ -1476,42 +1242,6 @@ class = "800 m"
 rank = 0
 closed = true
 points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -1541,25 +1271,13 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
+points = 5
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
 points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -1589,7 +1307,7 @@ points = 5
 class = "800 m"
 rank = 0
 closed = true
-points = 11
+points = 14
 
 [[layer.lines]]
 class = "800 m"
@@ -1607,13 +1325,31 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 5
+points = 325
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
 points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 61
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
 
 [[layer.lines]]
 class = "800 m"
@@ -1637,13 +1373,103 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
 points = 4
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 409
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 29
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -1673,13 +1499,247 @@ points = 10
 class = "800 m"
 rank = 0
 closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
 points = 5
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 7
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 48
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 26
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 30
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 36
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -1697,49 +1757,13 @@ points = 9
 class = "800 m"
 rank = 0
 closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 7
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
+points = 10
 
 [[layer.lines]]
 class = "800 m"
@@ -1757,13 +1781,7 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
+points = 8
 
 [[layer.lines]]
 class = "800 m"
@@ -1775,85 +1793,25 @@ points = 24
 class = "800 m"
 rank = 0
 closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 6
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 10
+points = 112
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 162
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
 points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 49
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
 
 [[layer.lines]]
 class = "800 m"
@@ -1877,840 +1835,6 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 24
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 35
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 51
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 22
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 145
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 188
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 16
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 21
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 16
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 11
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 1140
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 164
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 12
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 11
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 17
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 11
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 53
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 21
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 16
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 20
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 4
 
 [[layer.lines]]
@@ -2718,78 +1842,6 @@ class = "800 m"
 rank = 0
 closed = true
 points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 16
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 22
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 49
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 11
 
 [[layer.lines]]
 class = "800 m"
@@ -2819,13 +1871,61 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 21
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
 points = 4
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 5
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -2837,7 +1937,19 @@ points = 16
 class = "800 m"
 rank = 0
 closed = true
-points = 8
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -2849,19 +1961,7 @@ points = 6
 class = "800 m"
 rank = 0
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
+points = 12
 
 [[layer.lines]]
 class = "800 m"
@@ -2873,49 +1973,7 @@ points = 7
 class = "800 m"
 rank = 0
 closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 14
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
 
 [[layer.lines]]
 class = "800 m"
@@ -2933,7 +1991,121 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 18
+points = 20
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 1093
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 152
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -2945,7 +2117,7 @@ points = 9
 class = "800 m"
 rank = 0
 closed = true
-points = 5
+points = 9
 
 [[layer.lines]]
 class = "800 m"
@@ -2958,6 +2130,30 @@ class = "800 m"
 rank = 0
 closed = true
 points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
 
 [[layer.lines]]
 class = "800 m"
@@ -2987,13 +2183,43 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 7
+points = 4
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 5
+points = 56
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 24
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 17
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -3006,6 +2232,288 @@ class = "800 m"
 rank = 0
 closed = true
 points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 21
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 30
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 20
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 47
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 21
 
 [[layer.lines]]
 class = "800 m"
@@ -3042,6 +2550,180 @@ class = "800 m"
 rank = 0
 closed = true
 points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 49
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 44
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
 
 [[layer.lines]]
 class = "800 m"
@@ -3059,24 +2741,6 @@ points = 38
 class = "800 m"
 rank = 0
 closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 6
 
 [[layer.lines]]
@@ -3089,7 +2753,13 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 18
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -3119,6 +2789,18 @@ points = 13
 class = "800 m"
 rank = 0
 closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
 points = 7
 
 [[layer.lines]]
@@ -3137,60 +2819,12 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 6
 
 [[layer.lines]]
 class = "800 m"
 rank = 0
 closed = true
-points = 11
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 5
 
 [[layer.lines]]
@@ -3203,37 +2837,7 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 9
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 26
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 16
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 5
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -3251,6 +2855,24 @@ points = 6
 class = "800 m"
 rank = 0
 closed = true
+points = 8
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
 points = 4
 
 [[layer.lines]]
@@ -3263,7 +2885,37 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 16
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 27
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
 
 [[layer.lines]]
 class = "800 m"
@@ -3275,7 +2927,37 @@ points = 8
 class = "800 m"
 rank = 0
 closed = true
-points = 9
+points = 10
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 12
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
 
 [[layer.lines]]
 class = "800 m"
@@ -3299,7 +2981,7 @@ points = 14
 class = "800 m"
 rank = 0
 closed = true
-points = 6
+points = 4
 
 [[layer.lines]]
 class = "800 m"
@@ -3311,7 +2993,49 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 7
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 22
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "800 m"
+rank = 0
+closed = true
+points = 13
 
 [[layer.lines]]
 class = "800 m"
@@ -3347,36 +3071,6 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 19
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 13
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 17
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
 points = 4
 
 [[layer.lines]]
@@ -3407,43 +3101,7 @@ points = 4
 class = "800 m"
 rank = 0
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "800 m"
-rank = 0
-closed = true
-points = 4
+points = 8
 
 [[layer.lines]]
 class = "800 m"
@@ -3461,13 +3119,7 @@ points = 4
 class = "1400 m"
 rank = 1
 closed = false
-points = 23
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = false
-points = 19
+points = 21
 
 [[layer.lines]]
 class = "1400 m"
@@ -3479,7 +3131,13 @@ points = 3
 class = "1400 m"
 rank = 1
 closed = false
-points = 79
+points = 25
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 74
 
 [[layer.lines]]
 class = "1400 m"
@@ -3503,7 +3161,7 @@ points = 16
 class = "1400 m"
 rank = 1
 closed = false
-points = 61
+points = 67
 
 [[layer.lines]]
 class = "1400 m"
@@ -3515,13 +3173,7 @@ points = 3
 class = "1400 m"
 rank = 1
 closed = false
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = false
-points = 20
+points = 6
 
 [[layer.lines]]
 class = "1400 m"
@@ -3533,181 +3185,211 @@ points = 10
 class = "1400 m"
 rank = 1
 closed = false
-points = 13
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = false
-points = 20
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = false
-points = 3
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = false
-points = 3
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = false
-points = 3
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = false
-points = 8
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = false
-points = 15
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = false
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = false
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 15
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
 points = 12
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
-closed = true
-points = 16
+closed = false
+points = 13
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 18
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 3
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = false
+points = 5
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 14
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 24
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -3725,19 +3407,49 @@ points = 4
 class = "1400 m"
 rank = 1
 closed = true
-points = 13
+points = 21
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 13
+points = 10
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 11
+points = 9
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -3749,7 +3461,49 @@ points = 8
 class = "1400 m"
 rank = 1
 closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 36
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
 points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -3774,192 +3528,6 @@ class = "1400 m"
 rank = 1
 closed = true
 points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 79
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 11
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 10
 
 [[layer.lines]]
 class = "1400 m"
@@ -3977,19 +3545,61 @@ points = 4
 class = "1400 m"
 rank = 1
 closed = true
+points = 12
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
 points = 4
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 11
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 14
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -4007,7 +3617,7 @@ points = 5
 class = "1400 m"
 rank = 1
 closed = true
-points = 6
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -4019,7 +3629,85 @@ points = 6
 class = "1400 m"
 rank = 1
 closed = true
-points = 9
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 49
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 15
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -4037,145 +3725,19 @@ points = 21
 class = "1400 m"
 rank = 1
 closed = true
-points = 8
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 13
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
 points = 4
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 4
+points = 7
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 30
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 11
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 22
+points = 14
 
 [[layer.lines]]
 class = "1400 m"
@@ -4205,79 +3767,7 @@ points = 6
 class = "1400 m"
 rank = 1
 closed = true
-points = 164
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 113
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 11
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 13
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 11
+points = 30
 
 [[layer.lines]]
 class = "1400 m"
@@ -4295,103 +3785,7 @@ points = 10
 class = "1400 m"
 rank = 1
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
 points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 29
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 82
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 14
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
 
 [[layer.lines]]
 class = "1400 m"
@@ -4403,25 +3797,7 @@ points = 9
 class = "1400 m"
 rank = 1
 closed = true
-points = 16
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
 points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
 
 [[layer.lines]]
 class = "1400 m"
@@ -4433,109 +3809,7 @@ points = 5
 class = "1400 m"
 rank = 1
 closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
 points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 46
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 16
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 16
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 34
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 8
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 16
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 7
 
 [[layer.lines]]
 class = "1400 m"
@@ -4547,7 +3821,13 @@ points = 11
 class = "1400 m"
 rank = 1
 closed = true
-points = 23
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -4565,7 +3845,25 @@ points = 4
 class = "1400 m"
 rank = 1
 closed = true
-points = 48
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 19
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -4577,7 +3875,85 @@ points = 6
 class = "1400 m"
 rank = 1
 closed = true
-points = 6
+points = 160
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 112
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
 
 [[layer.lines]]
 class = "1400 m"
@@ -4595,79 +3971,7 @@ points = 4
 class = "1400 m"
 rank = 1
 closed = true
-points = 38
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 11
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 12
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 88
+points = 29
 
 [[layer.lines]]
 class = "1400 m"
@@ -4679,121 +3983,13 @@ points = 6
 class = "1400 m"
 rank = 1
 closed = true
-points = 4
+points = 83
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 189
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 39
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 11
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 9
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 90
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 142
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
+points = 13
 
 [[layer.lines]]
 class = "1400 m"
@@ -4811,133 +4007,25 @@ points = 4
 class = "1400 m"
 rank = 1
 closed = true
-points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 37
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
 points = 6
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
 points = 7
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 10
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 13
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 40
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 33
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 26
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 17
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 10
 
 [[layer.lines]]
 class = "1400 m"
@@ -4955,13 +4043,31 @@ points = 6
 class = "1400 m"
 rank = 1
 closed = true
-points = 9
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
 points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
 
 [[layer.lines]]
 class = "1400 m"
@@ -4991,7 +4097,7 @@ points = 4
 class = "1400 m"
 rank = 1
 closed = true
-points = 10
+points = 7
 
 [[layer.lines]]
 class = "1400 m"
@@ -5009,13 +4115,31 @@ points = 6
 class = "1400 m"
 rank = 1
 closed = true
-points = 18
+points = 44
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 7
+points = 16
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 16
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 32
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -5027,19 +4151,181 @@ points = 10
 class = "1400 m"
 rank = 1
 closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
 points = 9
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 63
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 9
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
 points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 30
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 14
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 37
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 24
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 56
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 78
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -5057,13 +4343,235 @@ points = 4
 class = "1400 m"
 rank = 1
 closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 167
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 37
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 9
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 100
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 133
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 47
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 42
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
 points = 13
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
-points = 6
+points = 44
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 26
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 19
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
 
 [[layer.lines]]
 class = "1400 m"
@@ -5082,18 +4590,6 @@ class = "1400 m"
 rank = 1
 closed = true
 points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 11
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 18
 
 [[layer.lines]]
 class = "1400 m"
@@ -5112,6 +4608,144 @@ class = "1400 m"
 rank = 1
 closed = true
 points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 15
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 10
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 19
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 7
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 19
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 13
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 35
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 18
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 8
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 22
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 4
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 6
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 8
 
 [[layer.lines]]
 class = "1400 m"
@@ -5135,18 +4769,6 @@ points = 10
 class = "1400 m"
 rank = 1
 closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 6
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
 points = 11
 
 [[layer.lines]]
@@ -5165,19 +4787,7 @@ points = 4
 class = "1400 m"
 rank = 1
 closed = true
-points = 11
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
+points = 4
 
 [[layer.lines]]
 class = "1400 m"
@@ -5195,7 +4805,7 @@ points = 7
 class = "1400 m"
 rank = 1
 closed = true
-points = 23
+points = 20
 
 [[layer.lines]]
 class = "1400 m"
@@ -5207,13 +4817,25 @@ points = 8
 class = "1400 m"
 rank = 1
 closed = true
-points = 7
+points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 14
 
 [[layer.lines]]
 class = "1400 m"
 rank = 1
 closed = true
 points = 5
+
+[[layer.lines]]
+class = "1400 m"
+rank = 1
+closed = true
+points = 11
 
 [[layer.lines]]
 class = "1400 m"
@@ -5226,30 +4848,6 @@ class = "1400 m"
 rank = 1
 closed = true
 points = 9
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 5
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
-
-[[layer.lines]]
-class = "1400 m"
-rank = 1
-closed = true
-points = 4
 
 [[layer.lines]]
 class = "1400 m"

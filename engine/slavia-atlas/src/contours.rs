@@ -86,19 +86,24 @@ impl HeightGrid {
                     6 | 9 => out.push((top, bottom)),
                     7 | 8 => out.push((left, bottom)),
                     5 | 10 => {
-                        // A saddle: the centre's own height decides which
-                        // corners join.
+                        // A saddle: two opposite corners are high. The
+                        // centre's own height decides whether they join
+                        // through the cell. Case 5 is top-left and
+                        // bottom-right high: joined, the lines pass the
+                        // other two corners (top-right, bottom-left);
+                        // apart, they cut the high corners off.
                         let centre = (self.h(r, c)
                             + self.h(r, c + 1)
                             + self.h(r + 1, c + 1)
                             + self.h(r + 1, c))
                             / 4.0;
-                        if (centre >= level) == (case == 5) {
-                            out.push((left, top));
-                            out.push((right, bottom));
-                        } else {
+                        let high_joined = centre >= level;
+                        if high_joined == (case == 5) {
                             out.push((top, right));
                             out.push((left, bottom));
+                        } else {
+                            out.push((left, top));
+                            out.push((right, bottom));
                         }
                     }
                     _ => unreachable!(),
@@ -268,6 +273,74 @@ mod tests {
             l.pts
         );
         assert_eq!(l.pts.len(), 2, "simplified to its two ends");
+    }
+
+    /// Two high corners across a saddle: joined when the centre is high,
+    /// so one chain runs through; cut off when it is low, so each high
+    /// corner gets its own line.
+    #[test]
+    fn a_saddle_joins_its_high_corners_only_when_the_centre_is_high() {
+        // A 2x2 of samples: tl and br high (case 5). The level sits where
+        // the mean decides: 200+200+0+0 over 4 = 100.
+        let case5 =
+            |level: u32| grid(2, 2, |r, c| if r == c { 200 } else { 0 }).contours(&[level], 0.0);
+        // Centre 100 >= 90: joined, two lines each passing a low corner.
+        let joined = case5(90);
+        assert_eq!(joined.lines.len(), 2);
+        // Both lines run from a horizontal edge to a vertical edge next
+        // to the same low corner: top-right (top,right) and bottom-left
+        // (left,bottom). In sample coordinates the top-right corner is
+        // (1, 0): its line's points average to x > 0.5 and y < 0.5.
+        let mean = |l: &LayerLine| {
+            let n = l.pts.len() as f64;
+            (
+                l.pts.iter().map(|p| p[0]).sum::<f64>() / n,
+                l.pts.iter().map(|p| p[1]).sum::<f64>() / n,
+            )
+        };
+        // to_lon_lat maps x -> x + 0.5 and y -> 2 - (y + 0.5) here.
+        let mut rounds: Vec<(bool, bool)> = joined
+            .lines
+            .iter()
+            .map(|l| {
+                let (x, y) = mean(l);
+                (x > 1.0, y > 1.0)
+            })
+            .collect();
+        rounds.sort();
+        // The top-right corner (east, north) and the bottom-left (west, south).
+        assert_eq!(rounds, vec![(false, false), (true, true)]);
+        // Centre 100 < 110: apart, the lines cut off the high corners
+        // top-left (west, north) and bottom-right (east, south).
+        let apart = case5(110);
+        assert_eq!(apart.lines.len(), 2);
+        let mut rounds: Vec<(bool, bool)> = apart
+            .lines
+            .iter()
+            .map(|l| {
+                let (x, y) = mean(l);
+                (x > 1.0, y > 1.0)
+            })
+            .collect();
+        rounds.sort();
+        assert_eq!(rounds, vec![(false, true), (true, false)]);
+        // Case 10 (tr and bl high) mirrors it.
+        let case10 =
+            |level: u32| grid(2, 2, |r, c| if r != c { 200 } else { 0 }).contours(&[level], 0.0);
+        let mut rounds: Vec<(bool, bool)> = case10(90)
+            .lines
+            .iter()
+            .map(|l| {
+                let (x, y) = mean(l);
+                (x > 1.0, y > 1.0)
+            })
+            .collect();
+        rounds.sort();
+        assert_eq!(
+            rounds,
+            vec![(false, true), (true, false)],
+            "joined: lines pass tl and br"
+        );
     }
 
     #[test]
