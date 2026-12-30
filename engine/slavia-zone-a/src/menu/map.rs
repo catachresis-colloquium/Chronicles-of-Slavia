@@ -10,7 +10,7 @@
 use bevy::asset::RenderAssetUsages;
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
-use slavia_core::atlas::Layers;
+use slavia_core::atlas::{Layers, Place};
 use slavia_renderer::map::{Canvas, Projection, Rgba};
 
 /// Pixels across. The panel is about 300 points wide at 1280×720; twice
@@ -26,8 +26,8 @@ pub struct MapImage {
     pub height: f32,
 }
 
-/// Paint the frame. Pure: same lines, same pixels.
-pub fn paint(layers: &Layers, width: usize) -> Canvas {
+/// Paint the frame and the story places on it. Pure: same data, same pixels.
+pub fn paint(layers: &Layers, places: &[Place], width: usize) -> Canvas {
     let b = layers.bounds();
     let proj = Projection::new(b.west, b.east, b.south, b.north, width as f64);
     let height = proj.height.round() as usize;
@@ -79,13 +79,31 @@ pub fn paint(layers: &Layers, width: usize) -> Canvas {
             }
         }
     }
+    // Story places: a gold mark, ringed where a built zone visits it.
+    for p in places {
+        let c = proj.to_px(p.lon, p.lat);
+        let r = (7.0 * scale).max(3.0);
+        canvas.stroke(&[c, c], r * 2.0, Rgba::rgb(0x13, 0x0f, 0x1c), false);
+        canvas.stroke(&[c, c], r * 1.3, gold, false);
+        if p.zone.is_some() {
+            let ring: Vec<[f32; 2]> = (0..32)
+                .map(|i| {
+                    let t = i as f32 / 32.0 * std::f32::consts::TAU;
+                    [c[0] + r * 2.2 * t.cos(), c[1] + r * 2.2 * t.sin()]
+                })
+                .collect();
+            canvas.stroke(&ring, at_least(2.0), ink, true);
+        }
+    }
     canvas
 }
 
 /// Called from `MenuPlugin::build`, like the fonts: the texture exists
 /// before any panel can ask for it.
 pub fn load(images: &mut Assets<Image>) -> MapImage {
-    let canvas = paint(&slavia_core::atlas::layers(), WIDTH_PX);
+    let spec = slavia_core::zone_a();
+    let places = spec.atlas.map(|a| a.places).unwrap_or_default();
+    let canvas = paint(&slavia_core::atlas::layers(), &places, WIDTH_PX);
     let image = Image::new(
         Extent3d {
             width: canvas.width as u32,
@@ -110,7 +128,7 @@ mod tests {
 
     #[test]
     fn the_painted_frame_is_the_right_shape_and_has_ink_on_it() {
-        let canvas = paint(&slavia_core::atlas::layers(), 480);
+        let canvas = paint(&slavia_core::atlas::layers(), &[], 480);
         assert_eq!(canvas.width, 480);
         // 8.5 degrees of latitude over 14 of longitude at cos(45.25).
         assert!((canvas.height as i64 - 414).abs() <= 1, "{}", canvas.height);
@@ -133,6 +151,26 @@ mod tests {
     #[test]
     fn painting_is_deterministic() {
         let l = slavia_core::atlas::layers();
-        assert_eq!(paint(&l, 240).px, paint(&l, 240).px);
+        let places = slavia_core::zone_a().atlas.unwrap().places;
+        assert_eq!(paint(&l, &places, 240).px, paint(&l, &places, 240).px);
+    }
+
+    #[test]
+    fn a_place_leaves_a_gold_mark_where_it_is() {
+        let l = slavia_core::atlas::layers();
+        let places = slavia_core::zone_a().atlas.unwrap().places;
+        let bare = paint(&l, &[], 480);
+        let marked = paint(&l, &places, 480);
+        let proj = Projection::new(20.0, 34.0, 41.0, 49.5, 480.0);
+        let cloister = places.iter().find(|p| p.id == "painted-cloister").unwrap();
+        let [x, y] = proj.to_px(cloister.lon, cloister.lat);
+        let (x, y) = (x as usize, y as usize);
+        assert_ne!(bare.get(x, y), marked.get(x, y));
+        let [r, g, b, _] = marked.get(x, y);
+        assert!(
+            r > b && g > b,
+            "gold, not blue or ink: {:?}",
+            marked.get(x, y)
+        );
     }
 }

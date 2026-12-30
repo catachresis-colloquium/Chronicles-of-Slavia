@@ -4,8 +4,9 @@
 //! Chapter Map — the Chronicle I frame (ADR-0015) over the mock-up's own
 //! honest availability labels (consistent with `docs/design/
 //! 08-level1-five-zone-map.md` and `23-level-scope-and-pacing.md`: only
-//! Zone A is built). The picture is the atlas's reference lines only; the
-//! caption says so, and says where they come from.
+//! Zone A is built). The picture is the atlas's reference lines with the
+//! story places marked; the caption says what is and is not drawn, and
+//! where the lines come from. The places' cards follow, then the chapters.
 
 use super::{body, card, heading};
 use crate::locale::Locale;
@@ -31,6 +32,20 @@ pub fn build(p: &mut ChildSpawnerCommands, font: &MenuFont, loc: &Locale, map: &
         BorderColor::all(theme::line()),
     ));
     body(p, font, &loc.text("chapters.map.caption"));
+    if let Some(atlas) = &slavia_core::zone_a().atlas {
+        for place in &atlas.places {
+            card(
+                p,
+                font,
+                &format!(
+                    "{} · {}",
+                    loc.text(&format!("atlas.{}.name", place.id)),
+                    loc.text(&format!("atlas.region.{}", place.region))
+                ),
+                &loc.text(&format!("atlas.{}.note", place.id)),
+            );
+        }
+    }
     for which in ["i", "ii", "mirror"] {
         card(
             p,

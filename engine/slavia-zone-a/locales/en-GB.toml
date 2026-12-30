@@ -64,7 +64,7 @@ status = "source"
 "chapters.ii.desc" = "In the world design, not yet part of the playable build."
 "chapters.mirror.title" = "The Mirror of Misalignment - Parked"
 "chapters.mirror.desc" = "A future corruption that weaponises each heroine's imbalance against the other."
-"chapters.map.caption" = "The known world of Chronicle I: the Danube between the Carpathians and the Rhodopes, the Black Sea at the edge. Coast, rivers and borders from Natural Earth (public domain); relief and places not yet drawn."
+"chapters.map.caption" = "The known world of Chronicle I: the Danube between the Carpathians and the Rhodopes, the Black Sea at the edge. Coast, rivers and borders from Natural Earth (public domain). Gold marks are the story's places, ringed where you can go; the relief is not yet drawn."
 
 "pillar.memory.title" = "Memory"
 "pillar.memory.desc" = "Places retain repeated care, violence, neglect and repair."

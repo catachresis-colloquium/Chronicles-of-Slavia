@@ -73,14 +73,27 @@ frame = "chronicle-i"            # the cadastre's frame; Belarus excluded
 bounds = { west = 20.0, east = 33.0, south = 40.5, north = 50.5 }  # to be fixed by the tool
 contours_m = [800, 1400]
 
+[[atlas.regions]]
+id = "rila-mountains"
+name = "Rila mountains"           # source text; locale key atlas.region.<id>
+
 [[atlas.places]]
-id = "painted-cloister"           # text keys atlas.<id>.name / .note (ADR-0011)
-lat = 42.13
+id = "painted-cloister"
+lat = 42.14
 lon = 23.34
-region = "rila"                   # text key atlas.region.<region>
-kind = "monastery"                # one of: monastery | gate | steps | bridge | town | river | path
+region = "rila-mountains"
+kind = "monastery"                # the card's mark: spire | fold | tower | monastery | mill | boat
 zone = "B"                        # or absent for places the game does not visit
+name = "The painted cloister"     # source text; locale keys atlas.<id>.name and .note
+note = "Donna remembers how the mountain swallowed all but the lowest note of the bells."
 ----
++
+_Amended 2026-12-30 when the places were authored from the sketch: the
+kinds are the sketch's six marks, not the seven first guessed here; names
+and notes live in the SGS as source text like beat titles do, and the
+locale derives their keys. The sketch's records carry a seventh field (a
+small integer per place) whose meaning the sketch does not state; it is
+not carried over._
 +
 Coordinates are real places on the real map; the story sites are
 imagined, and the card says so. The Rift's reach is `[atlas.rift]` with a
@@ -128,6 +141,11 @@ chronicle, not a second record of it.
   column, as the sketch did, so the Crimea line is an admin line and is
   drawn faint. The picture is a plain map and nothing in the game draws
   the data yet; relief and contours remain.
+* _2026-12-30, places authored:_ the sketch's nine cards are `[[atlas.regions]]`
+  and `[[atlas.places]]` in the Zone A SGS, with their Ukrainian and Bulgarian
+  renderings from the sketch's own dictionary as provisional drafts (CODE-10).
+  The Chapter Map marks them in gold, ringed where a built zone visits, and
+  lists their cards under the picture.
 
 * No map lands until the tool exists; the Chapter Map panel keeps its
   honest text cards. This is the cost of refusing a binary with no recipe.

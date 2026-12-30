@@ -39,6 +39,12 @@ re-checked against each source's own page when a fetch is first made
 | Reference for the painter's look only
 | Part of the sketch, CC-BY-SA-4.0 as prose and design
 | Not used as an asset: its recipe is not in the repo (ADR-0015).
+
+| The Christmas sketch's place cards and dictionary (`prototype/christmas/`)
+| The nine story places: coordinates, names, notes, marks, and their
+  Ukrainian and Bulgarian renderings
+| The owner's own authored text, CC-BY-SA-4.0 as prose
+| Carried into the Zone A SGS and the uk/bg locale tables verbatim.
 |===
 
 Story sites on the map are imagined; their coordinates are real places and

@@ -33,31 +33,42 @@ impl Bounds {
     }
 }
 
-/// A story site: a real coordinate, an imagined place. Its name and note
-/// are locale keys `atlas.<id>.name` and `atlas.<id>.note` (ADR-0011).
+/// A region the map labels. `name` is the source text; the locale key is
+/// `atlas.region.<id>` (ADR-0011).
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+pub struct Region {
+    pub id: String,
+    pub name: String,
+}
+
+/// A story site: a real coordinate, an imagined place. `name` and `note`
+/// are the source text; the locale keys are `atlas.<id>.name` and
+/// `atlas.<id>.note` (ADR-0011).
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct Place {
     pub id: String,
     pub lat: f64,
     pub lon: f64,
-    /// Locale key `atlas.region.<region>`.
+    /// A `Region` id.
     pub region: String,
     pub kind: PlaceKind,
     /// The zone that visits it, if any.
     #[serde(default)]
     pub zone: Option<String>,
+    pub name: String,
+    pub note: String,
 }
 
+/// The card's mark, as the sketch drew them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum PlaceKind {
+    Spire,
+    Fold,
+    Tower,
     Monastery,
-    Gate,
-    Steps,
-    Bridge,
-    Town,
-    River,
-    Path,
+    Mill,
+    Boat,
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
@@ -68,6 +79,8 @@ pub struct Atlas {
     /// Elevation bands the `heights` layer draws, in metres.
     #[serde(default)]
     pub contours_m: Vec<u32>,
+    #[serde(default)]
+    pub regions: Vec<Region>,
     #[serde(default)]
     pub places: Vec<Place>,
 }
@@ -80,6 +93,35 @@ impl Atlas {
             .iter()
             .filter(|p| !self.bounds.contains(p.lon, p.lat))
             .collect()
+    }
+
+    /// Places whose region is not in `regions`, and ids used twice: the
+    /// data errors a renderer would otherwise paper over.
+    pub fn problems(&self) -> Vec<String> {
+        let mut out = Vec::new();
+        let mut seen = std::collections::BTreeSet::new();
+        for r in &self.regions {
+            if !seen.insert(&r.id) {
+                out.push(format!("region {} is listed twice", r.id));
+            }
+        }
+        let mut seen = std::collections::BTreeSet::new();
+        for p in &self.places {
+            if !seen.insert(&p.id) {
+                out.push(format!("place {} is listed twice", p.id));
+            }
+            if !self.regions.iter().any(|r| r.id == p.region) {
+                out.push(format!("place {} names unknown region {}", p.id, p.region));
+            }
+            if !self.bounds.contains(p.lon, p.lat) {
+                out.push(format!("place {} is outside the frame", p.id));
+            }
+        }
+        out
+    }
+
+    pub fn region(&self, id: &str) -> Option<&Region> {
+        self.regions.iter().find(|r| r.id == id)
     }
 }
 

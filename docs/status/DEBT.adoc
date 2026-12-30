@@ -226,9 +226,10 @@ The original findings, retained for the record:
   (2026-12-30): `slavia-atlas` writes the vector layers, the vendored clipped sources,
   a picture and a manifest, held by tests. The Chapter Map draws the lines (the
   core bundles `layers.toml`; `slavia-renderer::map` rasterises; `menu::map` paints
-  a texture at plugin build). Remaining: Terrarium contours and the painted relief
-  (fetch, band, paint, manifest); the `[[atlas.places]]` list is empty and its text
-  keys do not exist yet; the map ignores the high-contrast setting (it is a
+  a texture at plugin build). The nine story places are authored from the
+  sketch's cards with uk/bg drafts from its dictionary, marked on the map and listed
+  under it. Remaining: Terrarium contours and the painted relief (fetch, band, paint,
+  manifest); the map ignores the high-contrast setting (it is a
   texture, not styled nodes); its 150 KB of lines ride in the binary and the web
   wasm was not re-measured against the ADR-0014 budget.
 | medium

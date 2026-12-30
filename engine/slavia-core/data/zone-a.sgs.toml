@@ -191,5 +191,125 @@ frame = "chronicle-i"
 bounds = { west = 20.0, east = 34.0, south = 41.0, north = 49.5 }
 contours_m = [800, 1400]
 
-# Story places: real coordinates, imagined sites. Text keys atlas.<id>.name
-# and .note; the sketch's cards are the reference. None authored yet.
+# Regions are the map's labels (text key atlas.region.<id>). Story places are
+# real coordinates and imagined sites, from the sketch's cards (text keys
+# atlas.<id>.name and atlas.<id>.note); `kind` is the card's icon. Coordinates
+# locate regions, not a claim that the places or their architecture exist.
+
+[[atlas.regions]]
+id = "ukrainian-carpathians"
+name = "Ukrainian Carpathians"
+
+[[atlas.regions]]
+id = "southern-carpathians"
+name = "Southern Carpathians"
+
+[[atlas.regions]]
+id = "danube-gorge"
+name = "Danube gorge"
+
+[[atlas.regions]]
+id = "rila-mountains"
+name = "Rila mountains"
+
+[[atlas.regions]]
+id = "balkan-mountains"
+name = "Balkan mountains"
+
+[[atlas.regions]]
+id = "dobruja"
+name = "Dobruja"
+
+[[atlas.regions]]
+id = "danube-delta"
+name = "Danube delta"
+
+[[atlas.regions]]
+id = "black-sea-coast"
+name = "Black Sea coast"
+
+[[atlas.regions]]
+id = "dniester-valley"
+name = "Dniester valley"
+
+[[atlas.places]]
+id = "border-path"
+lat = 48.16
+lon = 24.48
+region = "ukrainian-carpathians"
+kind = "spire"
+zone = "A"
+name = "The Border Path"
+note = "A birch grove, a keeper and a crossing. Two girls know the same tune, but the valley hears them differently."
+
+[[atlas.places]]
+id = "high-fold"
+lat = 45.42
+lon = 25.25
+region = "southern-carpathians"
+kind = "fold"
+name = "The high fold"
+note = "Beyond the high pastures the path turns with the ridge. Shorn wool hangs on the fence where the shepherds left it."
+
+[[atlas.places]]
+id = "stone-gates"
+lat = 44.66
+lon = 22.25
+region = "danube-gorge"
+kind = "tower"
+name = "The stone gates"
+note = "The river narrows between steep banks. Here an oar striking the rocks can be heard on both shores."
+
+[[atlas.places]]
+id = "painted-cloister"
+lat = 42.14
+lon = 23.34
+region = "rila-mountains"
+kind = "monastery"
+name = "The painted cloister"
+note = "Donna remembers how the mountain swallowed all but the lowest note of the bells."
+
+[[atlas.places]]
+id = "pass-of-bells"
+lat = 42.74
+lon = 25.32
+region = "balkan-mountains"
+kind = "tower"
+name = "The pass of bells"
+note = "A long ridge separates the plain from the valley. The last drover to take this path heard bells under the snow."
+
+[[atlas.places]]
+id = "straw-mill"
+lat = 44.31
+lon = 28.25
+region = "dobruja"
+kind = "mill"
+name = "The straw mill"
+note = "On the dry plateau a turning sail casts a shadow across the grain. The miller measures the hours by its length."
+
+[[atlas.places]]
+id = "reed-boats"
+lat = 45.19
+lon = 29.35
+region = "danube-delta"
+kind = "boat"
+name = "The reed boats"
+note = "Channels spread through a maze of reeds. At dusk, the village hangs a lantern at the mouth of each safe channel."
+
+[[atlas.places]]
+id = "salt-harbour"
+lat = 46.48
+lon = 30.72
+region = "black-sea-coast"
+kind = "boat"
+name = "The salt harbour"
+note = "Salt on the rope. A little red thread tied to the mast. Someone on the far shore is waiting for an answer."
+
+[[atlas.places]]
+id = "ochre-road"
+lat = 48.25
+lon = 28.97
+region = "dniester-valley"
+kind = "mill"
+name = "The ochre road"
+note = "Between the wooded river bends, summer has dried the grass the colour of old cloth."

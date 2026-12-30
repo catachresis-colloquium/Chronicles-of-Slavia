@@ -27,6 +27,21 @@ fn zone_a_carries_the_chronicle_i_frame() {
     );
     assert_eq!(atlas.contours_m, vec![800, 1400]);
     assert!(atlas.places_outside_frame().is_empty());
+    assert_eq!(atlas.problems(), Vec::<String>::new());
+    assert_eq!(atlas.places.len(), 9, "the sketch's nine cards");
+    assert_eq!(atlas.regions.len(), 9);
+    let border = atlas.places.iter().find(|p| p.id == "border-path").unwrap();
+    assert_eq!(border.zone.as_deref(), Some("A"));
+    assert_eq!(border.region, "ukrainian-carpathians");
+    assert_eq!(
+        atlas.region("ukrainian-carpathians").unwrap().name,
+        "Ukrainian Carpathians"
+    );
+    assert!(atlas
+        .places
+        .iter()
+        .filter(|p| p.id != "border-path")
+        .all(|p| p.zone.is_none()));
 }
 
 #[test]
@@ -41,6 +56,10 @@ name = "N"
 frame = "chronicle-i"
 bounds = { west = 20.0, east = 34.0, south = 41.0, north = 49.5 }
 
+[[atlas.regions]]
+id = "rila"
+name = "Rila mountains"
+
 [[atlas.places]]
 id = "painted-cloister"
 lat = 42.13
@@ -48,13 +67,17 @@ lon = 23.34
 region = "rila"
 kind = "monastery"
 zone = "B"
+name = "The painted cloister"
+note = "Bells."
 
 [[atlas.places]]
 id = "elsewhere"
 lat = 53.9
 lon = 27.6
 region = "minsk"
-kind = "town"
+kind = "mill"
+name = "Elsewhere"
+note = "Not yet."
 "#;
     let spec = Spec::from_toml(toml).unwrap();
     let atlas = spec.atlas.unwrap();
@@ -64,6 +87,13 @@ kind = "town"
         .map(|p| p.id.as_str())
         .collect();
     assert_eq!(outside, vec!["elsewhere"]);
+    assert_eq!(
+        atlas.problems(),
+        vec![
+            "place elsewhere names unknown region minsk".to_string(),
+            "place elsewhere is outside the frame".to_string()
+        ]
+    );
 }
 
 #[test]
