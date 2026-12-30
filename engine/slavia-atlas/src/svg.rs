@@ -8,7 +8,8 @@ use crate::geo::{Bounds, Projection};
 use crate::{Layer, PICTURE_WIDTH_PX};
 use std::fmt::Write;
 
-const PAPER: &str = "#efe6d2";
+const PAPER: &str = "#e7dcbd";
+const SEA: &str = "#b9c9c8";
 const INK: &str = "#2b2419";
 const WATER: &str = "#4a7390";
 const BORDER: &str = "#7a5a3a";
@@ -22,12 +23,14 @@ pub fn render(b: &Bounds, layers: &[Layer], caption: &str) -> String {
         r#"<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">"#
     );
     let _ = writeln!(s, r#"<title>{}</title>"#, escape(caption));
-    let _ = writeln!(s, r#"<rect width="{w}" height="{h}" fill="{PAPER}"/>"#);
+    // Sea under everything; land is painted over it.
+    let _ = writeln!(s, r#"<rect width="{w}" height="{h}" fill="{SEA}"/>"#);
     for layer in layers {
         let _ = writeln!(s, r#"<g id="{}">"#, escape(&layer.id));
         for line in &layer.lines {
             let d = path(&proj, &line.pts, line.closed);
             let style = match layer.id.as_str() {
+                "land" => format!(r#"fill="{PAPER}" fill-rule="evenodd" stroke="none""#),
                 "lakes" => format!(r#"fill="{WATER}" fill-opacity="0.55" stroke="none""#),
                 "water" => {
                     let width = match line.rank.unwrap_or(9) {

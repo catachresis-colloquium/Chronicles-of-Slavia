@@ -22,6 +22,14 @@ const NE_ATTRIBUTION: &str = "Made with Natural Earth.";
 pub const NATURAL_EARTH_VERSION: &str = "v5.1.2";
 
 pub const SOURCES: &[Source] = &[
+    // First is lowest: land is a fill under everything else.
+    Source {
+        layer: "land",
+        file: "ne_10m_land.geojson",
+        url: concat_url!("ne_10m_land.geojson"),
+        licence: NE_LICENCE,
+        attribution: NE_ATTRIBUTION,
+    },
     Source {
         layer: "coast",
         file: "ne_10m_coastline.geojson",

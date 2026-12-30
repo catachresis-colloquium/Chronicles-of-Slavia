@@ -10,6 +10,17 @@ tolerance_deg = 0.003240740740740741
 border_point_of_view = "UA"
 
 [[sources]]
+layer = "land"
+url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson"
+version = "v5.1.2"
+licence = "Public domain (Natural Earth, naturalearthdata.com)"
+attribution = "Made with Natural Earth."
+sha256 = "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416"
+bytes = 10157965
+features_in = 11
+features_in_frame = 3
+
+[[sources]]
 layer = "coast"
 url = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_coastline.geojson"
 version = "v5.1.2"
@@ -54,6 +65,11 @@ features_in = 1355
 features_in_frame = 8
 
 [[outputs]]
+path = "sources/ne_10m_land.geojson"
+sha256 = "901c74b50fcd5d409cce3ea384114e164ac9e494236a1002150ca5bd4f91a8be"
+bytes = 31512
+
+[[outputs]]
 path = "sources/ne_10m_coastline.geojson"
 sha256 = "fd1133792232be032296aeddf85fb7d1b174488303974d664432b3d5bfe871fe"
 bytes = 31727
@@ -75,10 +91,10 @@ bytes = 10808
 
 [[outputs]]
 path = "layers.toml"
-sha256 = "d56d3bb68eb02f10a1bbbbeb1f9ee1d47ef710de86f31cb67144301016c3aa20"
-bytes = 166725
+sha256 = "929d5f69eb30d2e4c72ee8a54e331535288f26d2c02da8bf79b6d706ad8b3fc7"
+bytes = 187571
 
 [[outputs]]
 path = "chronicle-i.svg"
-sha256 = "d175d0d653978f14b7b7c8426802048178838a474900c6168c7b2107cbf66dfe"
-bytes = 114096
+sha256 = "96e981997d262be91951f3fbb7fd686b93489c641cee944d922e8b30bdb229e7"
+bytes = 126934

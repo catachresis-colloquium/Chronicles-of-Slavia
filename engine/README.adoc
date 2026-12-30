@@ -149,7 +149,8 @@ file is bundled into the binary), `slavia-renderer::map` rasterises them
 without any engine dependency, and `menu::map` paints the Chapter Map's
 texture once at plugin build, with the menu's palette: ink coast, blue
 rivers and lakes, gold borders, and admin lines and unrecognised claims
-under the point of view kept faint. By the owner's decision of 2026-12-30 the
+under the point of view kept faint; land is filled parchment over a cooled
+sea. By the owner's decision of 2026-12-30 the
 Chapter Map shows the sketch's painted relief (`assets/atlas/`, named with
 its hash in the SGS's `[atlas.relief]`) over that texture, with the story
 places as marks at their painted positions; the attribution its sources

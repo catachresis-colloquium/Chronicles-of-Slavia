@@ -141,6 +141,10 @@ chronicle, not a second record of it.
   column, as the sketch did, so the Crimea line is an admin line and is
   drawn faint. The picture is a plain map and nothing in the game draws
   the data yet; relief and contours remain.
+* _2026-12-30, the painter's first layer:_ land polygons (Natural Earth
+  `ne_10m_land`, clipped to the frame) are the tool's fifth layer, lowest; the
+  painter fills parchment over a cooled sea and inks the lines on it. The
+  picture under the raster is a sheet now, not a wiring diagram.
 * _2026-12-30, the raster admitted (owner decision):_ seen beside the sketch,
   the lines alone are a wiring diagram; the sketch's look is its painted
   raster, and a Rust painter that matches it is weeks away. The owner ruled

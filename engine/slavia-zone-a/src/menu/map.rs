@@ -5,7 +5,9 @@
 //! into a texture once, at plugin build, with the menu's own palette. The
 //! lines come from `slavia_core::atlas::layers()`, which `slavia-atlas`
 //! wrote and whose tests hold it to its manifest; nothing here knows where
-//! they came from. Relief is not drawn because none exists yet.
+//! they came from. This is the painter that is to replace the admitted
+//! raster layer by layer (CODE-12); its first layer is here: parchment
+//! for land, a cooler tone for the sea, and the lines in ink on it.
 
 use bevy::asset::RenderAssetUsages;
 use bevy::prelude::*;
@@ -18,6 +20,10 @@ use slavia_renderer::map::{Canvas, Projection, Rgba};
 /// 1.5 px so a 2× downscale without mipmaps cannot break a line into dots.
 pub const WIDTH_PX: usize = 640;
 const MIN_STROKE_PX: f32 = 1.5;
+/// The sketch's paper (`#ded0ac`, lifted a touch) and a sea that is the
+/// same paper cooled, not a blue: the picture is a sheet, not a globe.
+const PARCHMENT: Rgba = Rgba::rgb(0xe7, 0xdc, 0xbd);
+const SEA: Rgba = Rgba::rgb(0xb9, 0xc9, 0xc8);
 
 #[derive(Resource, Clone)]
 pub struct MapImage {
@@ -43,11 +49,13 @@ pub fn paint(layers: &Layers, places: &[Place], width: usize) -> Canvas {
     let b = layers.bounds();
     let proj = Projection::new(b.west, b.east, b.south, b.north, width as f64);
     let height = proj.height.round() as usize;
-    // The menu's "panel-soft" glass, opaque, so the map reads as a sheet.
-    let mut canvas = Canvas::new(width, height, Rgba::rgb(37, 26, 43));
-    let ink = Rgba::rgb(0xf5, 0xef, 0xe4);
-    let water = Rgba::rgb(0x7f, 0xa6, 0xc4);
-    let gold = Rgba::rgb(0xe4, 0xbd, 0x72);
+    // Sea under everything, parchment where there is land: the sketch's
+    // paper tone, cooled a little for the sea so the coast reads.
+    let mut canvas = Canvas::new(width, height, SEA);
+    let ink = Rgba::rgb(0x2b, 0x24, 0x19);
+    let water = Rgba::rgb(0x4a, 0x73, 0x90);
+    let border = Rgba::rgb(0x7a, 0x5a, 0x3a);
+    let gold = Rgba::rgb(0xc4, 0x8a, 0x2a);
     let scale = width as f32 / 2160.0;
     let at_least = |w: f32| (w * scale).max(MIN_STROKE_PX);
     let px = |pts: &[[f64; 2]]| -> Vec<[f32; 2]> {
@@ -55,6 +63,11 @@ pub fn paint(layers: &Layers, places: &[Place], width: usize) -> Canvas {
     };
     for layer in &layers.layer {
         match layer.id.as_str() {
+            "land" => {
+                for l in &layer.lines {
+                    canvas.fill(&px(&l.pts), PARCHMENT);
+                }
+            }
             "lakes" => {
                 for l in &layer.lines {
                     canvas.fill(&px(&l.pts), water.with_alpha(0.6));
@@ -81,12 +94,12 @@ pub fn paint(layers: &Layers, places: &[Place], width: usize) -> Canvas {
                     } else {
                         (0.9, 0.25)
                     };
-                    canvas.stroke(&px(&l.pts), at_least(w), gold.with_alpha(a), l.closed);
+                    canvas.stroke(&px(&l.pts), at_least(w), border.with_alpha(a), l.closed);
                 }
             }
             _ => {
                 for l in &layer.lines {
-                    canvas.stroke(&px(&l.pts), at_least(2.4), ink, l.closed);
+                    canvas.stroke(&px(&l.pts), at_least(1.8), ink.with_alpha(0.85), l.closed);
                 }
             }
         }
@@ -94,8 +107,8 @@ pub fn paint(layers: &Layers, places: &[Place], width: usize) -> Canvas {
     // Story places: a gold mark, ringed where a built zone visits it.
     for p in places {
         let c = proj.to_px(p.lon, p.lat);
-        let r = (7.0 * scale).max(3.0);
-        canvas.stroke(&[c, c], r * 2.0, Rgba::rgb(0x13, 0x0f, 0x1c), false);
+        let r = (10.0 * scale).max(3.0);
+        canvas.stroke(&[c, c], r * 2.0, PARCHMENT, false);
         canvas.stroke(&[c, c], r * 1.3, gold, false);
         if p.zone.is_some() {
             let ring: Vec<[f32; 2]> = (0..32)
@@ -146,25 +159,42 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_painted_frame_is_the_right_shape_and_has_ink_on_it() {
+    fn the_painted_frame_is_the_right_shape_with_sea_land_and_ink() {
         let canvas = paint(&slavia_core::atlas::layers(), &[], 480);
         assert_eq!(canvas.width, 480);
         // 8.5 degrees of latitude over 14 of longitude at cos(45.25).
         assert!((canvas.height as i64 - 414).abs() <= 1, "{}", canvas.height);
-        let bg = [37, 26, 43, 255];
-        let painted = canvas.px.chunks(4).filter(|p| *p != bg).count();
-        let total = canvas.width * canvas.height;
-        assert!(
-            painted * 100 / total > 2 && painted * 100 / total < 40,
-            "{painted} of {total} pixels painted"
-        );
-        // The Danube delta's coast is near the frame's right third, mid-height.
         let proj = Projection::new(20.0, 34.0, 41.0, 49.5, 480.0);
+        let at = |lon: f64, lat: f64| {
+            let [x, y] = proj.to_px(lon, lat);
+            canvas.get(x as usize, y as usize)
+        };
+        let bytes = |c: Rgba| c.0.map(|v| (v * 255.0).round() as u8);
+        let sea = bytes(SEA);
+        let parchment = bytes(PARCHMENT);
+        assert_eq!(at(31.5, 43.0), sea, "the middle of the Black Sea");
+        assert_eq!(at(28.6, 47.4), parchment, "the Moldovan steppe");
+        assert_eq!(at(25.5, 44.0), parchment, "the Wallachian plain");
+        // The Danube delta's coast is ink, neither sea nor parchment.
         let [x, y] = proj.to_px(29.7, 45.2);
         let around = (-6..=6)
             .flat_map(|dy| (-6..=6).map(move |dx| (dx, dy)))
-            .any(|(dx, dy)| canvas.get((x as i64 + dx) as usize, (y as i64 + dy) as usize) != bg);
+            .any(|(dx, dy)| {
+                let p = canvas.get((x as i64 + dx) as usize, (y as i64 + dy) as usize);
+                p != sea && p != parchment
+            });
         assert!(around, "something is drawn at the delta");
+        // For a look at the sheet: SLAVIA_MAP_DUMP=path.ppm writes it.
+        if let Some(path) = std::env::var_os("SLAVIA_MAP_DUMP") {
+            let big = paint(
+                &slavia_core::atlas::layers(),
+                &slavia_core::zone_a().atlas.unwrap().places,
+                1280,
+            );
+            let mut out = format!("P6 {} {} 255\n", big.width, big.height).into_bytes();
+            out.extend(big.px.chunks(4).flat_map(|p| [p[0], p[1], p[2]]));
+            std::fs::write(path, out).unwrap();
+        }
     }
 
     #[test]

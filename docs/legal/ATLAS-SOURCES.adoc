@@ -18,7 +18,8 @@ re-checked against each source's own page when a fetch is first made
   repository (GeoJSON); hashes in `engine/slavia-core/data/atlas/manifest.toml`
 | Coastline, Admin 0 land boundary lines (drawn under Natural Earth's Ukraine
   point-of-view column, `FCLASS_UA`, as the sketch did), rivers and lake
-  centrelines, lakes and reservoirs
+  centrelines, lakes and reservoirs, land polygons (the land fill; the sea is
+  what land does not cover)
 | Public domain. No permission needed, no attribution required.
 | Courtesy line used anyway: "Made with Natural Earth."
 

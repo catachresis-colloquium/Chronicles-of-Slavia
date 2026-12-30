@@ -5,10 +5,11 @@
 //! manifest that names every source. The frame comes from the SGS: the
 //! tool has no opinion about where the known world ends.
 //!
-//! Milestone one, the vector layers: coast, rivers, borders, lakes from
-//! Natural Earth 1:10m, clipped to the frame and simplified to half a
-//! pixel of the picture. Relief and contours (Terrarium) are the next
-//! milestone and are not here.
+//! Milestone one, the vector layers: land, coast, rivers, borders, lakes
+//! from Natural Earth 1:10m, clipped to the frame and simplified to half a
+//! pixel of the picture. Land is the painter's first layer (CODE-12): the
+//! sea is whatever land does not cover. Relief and contours (Terrarium)
+//! are the next milestone and are not here.
 
 pub mod geo;
 pub mod geojson;
