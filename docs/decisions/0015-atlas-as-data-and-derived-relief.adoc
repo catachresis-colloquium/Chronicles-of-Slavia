@@ -141,6 +141,12 @@ chronicle, not a second record of it.
   column, as the sketch did, so the Crimea line is an admin line and is
   drawn faint. The picture is a plain map and nothing in the game draws
   the data yet; relief and contours remain.
+* _2026-12-30, contours:_ the tool traces isolines from the height grid at
+  the SGS's `contours_m` tiers (marching squares, chains joined on shared
+  grid edges, simplified like every layer) and writes them as the
+  `contours` layer after the land, under the hydrography; the SVG and the
+  painter draw them as faint ink. The band is what lies between two lines;
+  the line is what the data carries.
 * _2026-12-30, region names:_ each region in the SGS carries a label anchor
   (`lat`, `lon`, a `tilt` in degrees to follow a range or a river, and its
   `paint` position on the relief, checked like a place's). The Chapter Map

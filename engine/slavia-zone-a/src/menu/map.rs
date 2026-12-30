@@ -8,7 +8,7 @@
 //! they came from. This is the painter that is to replace the admitted
 //! raster layer by layer (CODE-12). Two layers are here: parchment for
 //! land over a cooler sea, and the land shaded and tinted by height from
-//! the bundled Terrarium grid; then the lines in ink on it.
+//! the bundled Terrarium grid with its contours; then the lines in ink on it.
 
 use bevy::asset::RenderAssetUsages;
 use bevy::prelude::*;
@@ -126,6 +126,13 @@ pub fn paint(layers: &Layers, heights: &Heights, places: &[Place], width: usize)
             "lakes" => {
                 for l in &layer.lines {
                     canvas.fill(&px(&l.pts), water.with_alpha(0.6));
+                }
+            }
+            "contours" => {
+                // Faint, over the shaded land and under the hydrography:
+                // the tiers the tint already steps at, now as lines.
+                for l in &layer.lines {
+                    canvas.stroke(&px(&l.pts), at_least(0.9), ink.with_alpha(0.35), l.closed);
                 }
             }
             "water" => {

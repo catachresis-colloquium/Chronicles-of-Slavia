@@ -76,7 +76,12 @@ fn the_layers_carry_the_sgs_frame_and_every_point_lies_inside_it() {
         "manifest and layers were written together"
     );
     let ids: Vec<&str> = l.layer.iter().map(|x| x.id.as_str()).collect();
-    assert_eq!(ids, SOURCES.iter().map(|s| s.layer).collect::<Vec<_>>());
+    // One layer per source, with the contours traced from the heights
+    // inserted after the land, under the hydrography.
+    let mut want: Vec<&str> = SOURCES.iter().map(|s| s.layer).collect();
+    let land = want.iter().position(|l| *l == "land").map_or(0, |i| i + 1);
+    want.insert(land, "contours");
+    assert_eq!(ids, want);
     for layer in &l.layer {
         assert!(!layer.lines.is_empty(), "{} is empty", layer.id);
         for line in &layer.lines {
@@ -128,5 +133,6 @@ fn the_picture_has_one_group_per_layer() {
             s.layer
         );
     }
+    assert!(svg.contains(r#"<g id="contours">"#));
     assert!(svg.contains("Natural Earth"));
 }

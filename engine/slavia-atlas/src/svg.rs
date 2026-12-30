@@ -32,6 +32,9 @@ pub fn render(b: &Bounds, layers: &[Layer], caption: &str) -> String {
             let style = match layer.id.as_str() {
                 "land" => format!(r#"fill="{PAPER}" fill-rule="evenodd" stroke="none""#),
                 "lakes" => format!(r#"fill="{WATER}" fill-opacity="0.55" stroke="none""#),
+                "contours" => format!(
+                    r#"fill="none" stroke="{INK}" stroke-width="0.6" stroke-opacity="0.45" stroke-linejoin="round""#
+                ),
                 "water" => {
                     let width = match line.rank.unwrap_or(9) {
                         0..=3 => 2.2,

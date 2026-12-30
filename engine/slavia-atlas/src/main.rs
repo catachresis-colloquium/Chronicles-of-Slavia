@@ -111,14 +111,6 @@ fn run() -> Result<(), String> {
         layers.push(layer);
     }
 
-    let layers_toml = toml::to_string(&Layers {
-        frame: atlas.frame.clone(),
-        bounds: [b.west, b.east, b.south, b.north],
-        layer: layers.clone(),
-    })
-    .map_err(|e| e.to_string())?;
-    outputs.push(write(&out, "layers.toml", layers_toml.as_bytes())?);
-
     // Heights: the Terrarium tiles under the frame, cached by tile.
     let range = TileRange::covering(&b);
     let tile_dir = cache.join(format!("terrarium/{}", terrain::ZOOM));
@@ -164,6 +156,28 @@ fn run() -> Result<(), String> {
         grid.meta_toml(&atlas.frame).as_bytes(),
     )?);
     outputs.push(write(&out, "heights.bin", &grid.encode())?);
+
+    // Contours at the SGS's tiers, a layer under the hydrography.
+    let contours = grid.contours(&atlas.contours_m, tol);
+    eprintln!(
+        "contours {} tiers {:?}, {:5} lines",
+        atlas.contours_m.len(),
+        atlas.contours_m,
+        contours.lines.len()
+    );
+    let land_at = layers
+        .iter()
+        .position(|l| l.id == "land")
+        .map_or(0, |i| i + 1);
+    layers.insert(land_at, contours);
+
+    let layers_toml = toml::to_string(&Layers {
+        frame: atlas.frame.clone(),
+        bounds: [b.west, b.east, b.south, b.north],
+        layer: layers.clone(),
+    })
+    .map_err(|e| e.to_string())?;
+    outputs.push(write(&out, "layers.toml", layers_toml.as_bytes())?);
 
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)

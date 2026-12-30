@@ -254,15 +254,37 @@ fn an_inverted_box_is_not_sane() {
 }
 
 #[test]
-fn the_bundled_lines_cover_the_frame_with_the_five_layers() {
+fn the_bundled_lines_cover_the_frame_with_the_six_layers() {
     let l = slavia_core::atlas::layers();
     let spec = slavia_core::zone_a();
     let atlas = spec.atlas.unwrap();
     assert_eq!(l.bounds(), atlas.bounds);
     assert_eq!(l.frame, atlas.frame);
     let ids: Vec<&str> = l.layer.iter().map(|x| x.id.as_str()).collect();
-    assert_eq!(ids, ["land", "coast", "water", "borders", "lakes"]);
+    assert_eq!(
+        ids,
+        ["land", "contours", "coast", "water", "borders", "lakes"]
+    );
     assert!(l.layer("land").unwrap().lines.iter().all(|x| x.closed));
+    // Contours at the SGS's tiers, traced from the bundled heights: every
+    // point of the 1400 m lines is high ground on the grid.
+    let contours = l.layer("contours").unwrap();
+    let h = slavia_core::atlas::heights();
+    let classes: std::collections::BTreeSet<&str> =
+        contours.lines.iter().map(|x| x.class.as_str()).collect();
+    assert_eq!(classes.into_iter().collect::<Vec<_>>(), ["1400 m", "800 m"]);
+    let high: Vec<_> = contours
+        .lines
+        .iter()
+        .filter(|x| x.class == "1400 m")
+        .collect();
+    assert!(high.len() > 5, "{}", high.len());
+    for line in high {
+        for p in &line.pts {
+            let hm = h.sample(p[0], p[1]);
+            assert!((1100.0..1700.0).contains(&hm), "{p:?} at {hm} m");
+        }
+    }
     assert!(l.layer("water").unwrap().lines.len() > 20);
     assert!(l.layer("nope").is_none());
 }

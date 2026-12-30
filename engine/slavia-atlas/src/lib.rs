@@ -11,8 +11,11 @@
 //! sea is whatever land does not cover.
 //!
 //! Milestone two, the heights: Terrarium tiles resampled into the frame's
-//! grid (`terrain`), from which the painter shades and tints the land.
+//! grid (`terrain`), from which the painter shades and tints the land, and
+//! the contours traced from it at the SGS's tiers (`contours`), a layer
+//! like the others.
 
+pub mod contours;
 pub mod geo;
 pub mod geojson;
 pub mod manifest;

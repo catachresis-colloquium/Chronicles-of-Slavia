@@ -696,11 +696,6 @@ sha256 = "baceb318eaf0422a8cf39219afb2a8758b75bf0d76660afb1c1a8eb3ba73290d"
 bytes = 10808
 
 [[outputs]]
-path = "layers.toml"
-sha256 = "929d5f69eb30d2e4c72ee8a54e331535288f26d2c02da8bf79b6d706ad8b3fc7"
-bytes = 187571
-
-[[outputs]]
 path = "heights.toml"
 sha256 = "e502dcdfc2d817fe8276e8c83da40d21bee2991909ab2734e505aed5b9068c4a"
 bytes = 259
@@ -711,6 +706,11 @@ sha256 = "a6190cc9d6ba4995103e0660a2bd769a25bda8ed7fb0f0b63bc0d06fce1578d0"
 bytes = 503280
 
 [[outputs]]
+path = "layers.toml"
+sha256 = "68e5466b162f56a780c74793704f527d399a7988c92c4301b1c5203e0b6eaf29"
+bytes = 539912
+
+[[outputs]]
 path = "chronicle-i.svg"
-sha256 = "8540defb5f46fb2009c6b97ccc9619c1cef5bf78cfcf82ad732c7566f965d16e"
-bytes = 127030
+sha256 = "423958ddc6207c2c331c7ede99abce8175cfe8cdf351ce1a1e1ca06c2a76fd02"
+bytes = 389761
