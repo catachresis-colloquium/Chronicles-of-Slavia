@@ -191,24 +191,10 @@ frame = "chronicle-i"
 bounds = { west = 20.0, east = 34.0, south = 41.0, north = 49.5 }
 contours_m = [800, 1400]
 
-# The painted relief (ADR-0015, amended 2026-12-30 by the owner): the sketch's
-# own painting, admitted as a reference asset until the Rust painter replaces
-# it. It is a painting, not a projection: longitude runs linearly across it
-# (west..east) but latitude was painted by eye, so each place carries its
-# position on the painting (`paint`, fractions of width and height, from the
-# sketch's hand-set anchors) beside its real coordinates.
-[atlas.relief]
-file = "atlas/chronicle-i-relief.webp"
-width = 3600
-height = 2070
-west = 17.5
-east = 35.5
-sha256 = "058ad603e501ed05b8ba0e12b47e063cf68d599ef01119b3c2a46cc276547a4e"
-
 # Regions are the map's labels (text key atlas.region.<id>): each is lettered
 # at lat/lon (the label's anchor, set clear of the marks, not the feature's
-# centre), turned `tilt` degrees clockwise to follow a range or a river, and
-# carries its `paint` position on the relief like a place. Story places are
+# centre), turned `tilt` degrees clockwise to follow a range or a river. Story
+# places are
 # real coordinates and imagined sites, from the sketch's cards (text keys
 # atlas.<id>.name and atlas.<id>.note); `kind` is the card's icon. Coordinates
 # locate regions, not a claim that the places or their architecture exist.
@@ -219,57 +205,49 @@ name = "Ukrainian Carpathians"
 lat = 47.9
 lon = 23.4
 tilt = 28
-paint = { x = 0.3278, y = 0.1843 }
 
 [[atlas.regions]]
 id = "southern-carpathians"
 name = "Southern Carpathians"
 lat = 44.9
 lon = 25.8
-paint = { x = 0.4611, y = 0.4822 }
 
 [[atlas.regions]]
 id = "danube-gorge"
 name = "Danube gorge"
-lat = 44.0
-lon = 21.0
-paint = { x = 0.1944, y = 0.5716 }
+lat = 44.25
+lon = 22.6
 
 [[atlas.regions]]
 id = "rila-mountains"
 name = "Rila mountains"
 lat = 41.4
 lon = 23.2
-paint = { x = 0.3167, y = 0.8298 }
 
 [[atlas.regions]]
 id = "balkan-mountains"
 name = "Balkan mountains"
 lat = 43.4
 lon = 25.3
-paint = { x = 0.4333, y = 0.6312 }
 
 [[atlas.regions]]
 id = "dobruja"
 name = "Dobruja"
 lat = 43.75
 lon = 29.1
-paint = { x = 0.6444, y = 0.5964 }
 
 [[atlas.regions]]
 id = "danube-delta"
 name = "Danube delta"
 lat = 44.5
 lon = 30.3
-paint = { x = 0.7111, y = 0.5220 }
 
 [[atlas.regions]]
 id = "black-sea-coast"
 name = "Black Sea coast"
-lat = 46.4
-lon = 32.3
+lat = 45.55
+lon = 30.35
 tilt = 32
-paint = { x = 0.8222, y = 0.3333 }
 
 [[atlas.regions]]
 id = "dniester-valley"
@@ -277,7 +255,6 @@ name = "Dniester valley"
 lat = 47.0
 lon = 28.9
 tilt = 40
-paint = { x = 0.6333, y = 0.2737 }
 
 [[atlas.places]]
 id = "border-path"
@@ -285,7 +262,6 @@ lat = 48.16
 lon = 24.48
 region = "ukrainian-carpathians"
 kind = "spire"
-paint = { x = 0.3878, y = 0.1246 }
 zone = "A"
 name = "The Border Path"
 note = "A birch grove, a keeper and a crossing. Two girls know the same tune, but the valley hears them differently."
@@ -296,7 +272,6 @@ lat = 45.42
 lon = 25.25
 region = "southern-carpathians"
 kind = "fold"
-paint = { x = 0.4306, y = 0.4019 }
 name = "The high fold"
 note = "Beyond the high pastures the path turns with the ridge. Shorn wool hangs on the fence where the shepherds left it."
 
@@ -306,7 +281,6 @@ lat = 44.66
 lon = 22.25
 region = "danube-gorge"
 kind = "tower"
-paint = { x = 0.2639, y = 0.5126 }
 name = "The stone gates"
 note = "The river narrows between steep banks. Here an oar striking the rocks can be heard on both shores."
 
@@ -316,7 +290,6 @@ lat = 42.14
 lon = 23.34
 region = "rila-mountains"
 kind = "monastery"
-paint = { x = 0.3244, y = 0.7367 }
 name = "The painted cloister"
 note = "Donna remembers how the mountain swallowed all but the lowest note of the bells."
 
@@ -326,7 +299,6 @@ lat = 42.74
 lon = 25.32
 region = "balkan-mountains"
 kind = "tower"
-paint = { x = 0.4344, y = 0.6986 }
 name = "The pass of bells"
 note = "A long ridge separates the plain from the valley. The last drover to take this path heard bells under the snow."
 
@@ -336,7 +308,6 @@ lat = 44.31
 lon = 28.25
 region = "dobruja"
 kind = "mill"
-paint = { x = 0.5972, y = 0.5623 }
 name = "The straw mill"
 note = "On the dry plateau a turning sail casts a shadow across the grain. The miller measures the hours by its length."
 
@@ -346,7 +317,6 @@ lat = 45.19
 lon = 29.35
 region = "danube-delta"
 kind = "boat"
-paint = { x = 0.6583, y = 0.4715 }
 name = "The reed boats"
 note = "Channels spread through a maze of reeds. At dusk, the village hangs a lantern at the mouth of each safe channel."
 
@@ -356,7 +326,6 @@ lat = 46.48
 lon = 30.72
 region = "black-sea-coast"
 kind = "boat"
-paint = { x = 0.7344, y = 0.3425 }
 name = "The salt harbour"
 note = "Salt on the rope. A little red thread tied to the mast. Someone on the far shore is waiting for an answer."
 
@@ -366,6 +335,5 @@ lat = 48.25
 lon = 28.97
 region = "dniester-valley"
 kind = "mill"
-paint = { x = 0.6372, y = 0.1667 }
 name = "The ochre road"
 note = "Between the wooded river bends, summer has dried the grass the colour of old cloth."

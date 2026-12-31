@@ -141,6 +141,16 @@ chronicle, not a second record of it.
   column, as the sketch did, so the Crimea line is an admin line and is
   drawn faint. The picture is a plain map and nothing in the game draws
   the data yet; relief and contours remain.
+* _2026-12-31, the raster retired (owner decision):_ the painted sheet
+  took the Chapter Map and the admitted raster left the repo with its
+  `[atlas.relief]` record and the eighteen hand-fitted `paint` positions.
+  Marks and names are now placed by coordinate through the sheet's own
+  plate (`Bounds::fraction`, the same equirectangular projection the
+  painter uses), exact instead of by eye; two label anchors moved to suit.
+  Decision 1 stands again as written: the relief is derived data with a
+  recipe, and nothing in the atlas is a binary without one. The painting
+  stays in the prototype file and in history; the renderer no longer
+  needs a WebP decoder. The page's assets are the fonts alone.
 * _2026-12-30, the lines' encoding:_ the points left `layers.toml` for
   `lines.bin` (each coordinate a millionth of a degree, each line's first
   point absolute and the rest as differences, zigzag varints), with the
@@ -158,8 +168,8 @@ chronicle, not a second record of it.
   871 lines became 804.) The band is what lies between two lines;
   the line is what the data carries.
 * _2026-12-30, region names:_ each region in the SGS carries a label anchor
-  (`lat`, `lon`, a `tilt` in degrees to follow a range or a river, and its
-  `paint` position on the relief, checked like a place's). The Chapter Map
+  (`lat`, `lon`, a `tilt` in degrees to follow a range or a river, and,
+  while the raster lasted, its `paint` position on it). The Chapter Map
   letters them as UI text in PT Serif over the picture, so the locale and
   the panel's width apply; the painted sheet stays unlettered (CODE-13).
 * _2026-12-30, the painter's second layer, heights:_ the tool fetches the

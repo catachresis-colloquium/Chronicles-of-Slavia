@@ -94,3 +94,10 @@ headroom; the browser proof passed again with no console errors. What
 remains is code: the painter, the hillshade and the heights are small
 beside Bevy itself, which is the next place to look when the ratchet
 trips.
+
+_2026-12-31, the raster retired:_ the page's assets are the fonts alone
+(0.7 MB); the 3.1 MB relief no longer downloads, and the wasm loses the
+WebP decoder: 15.16 MB (15 158 705 bytes), 254 KB less than
+15.41 MB, 841 KB under budget; the browser proof passed, the page fetching
+the wasm, the glue and the two fonts and nothing else, with no console
+errors. The whole download fell by about 3.4 MB.
