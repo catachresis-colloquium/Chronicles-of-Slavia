@@ -15,6 +15,14 @@ pub fn night() -> Color {
 pub fn ink() -> Color {
     Color::srgb_u8(0xf5, 0xef, 0xe4)
 }
+/// The painted sheet's own ink and paper (`menu::map`), for what the UI
+/// draws over the Chapter Map: dark on parchment, unlike the panels.
+pub fn map_ink() -> Color {
+    Color::srgb_u8(0x2b, 0x24, 0x19)
+}
+pub fn map_paper() -> Color {
+    Color::srgb_u8(0xe7, 0xdc, 0xbd)
+}
 pub fn muted() -> Color {
     Color::srgb_u8(0xc2, 0xb6, 0xaa)
 }

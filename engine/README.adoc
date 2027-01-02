@@ -154,11 +154,11 @@ sea, shaded and tinted by height from the Terrarium grid the tool writes
 (`heights.bin`, bundled by the core), with contours traced from it at the
 SGS's tiers as a layer of their own. The lines' points travel in
 `lines.bin` (delta-coded varints) beside `layers.toml`. Region names are lettered over the
-Chapter Map as UI text at anchors the SGS authors. By the owner's decision of 2026-12-30 the
-Chapter Map shows the sketch's painted relief (`assets/atlas/`, named with
-its hash in the SGS's `[atlas.relief]`) over that texture, with the story
-places as marks at their painted positions; the attribution its sources
-require is in the Credits panel and `docs/legal/ATLAS-SOURCES.adoc`.
+Chapter Map as UI text at anchors the SGS authors, and the story places are
+crisp marks over it, both placed by coordinate through the sheet's own plate.
+The sketch's painted raster stood in for a day and was retired on 2026-12-31;
+the attribution the sources require is in the Credits panel and
+`docs/legal/ATLAS-SOURCES.adoc`.
 
 == Status
 

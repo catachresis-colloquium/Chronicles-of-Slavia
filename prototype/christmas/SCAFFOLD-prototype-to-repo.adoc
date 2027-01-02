@@ -153,7 +153,9 @@ merely present (rules 3, 8).
   _Done 2026-12-28 (ADR-0013): `just web` and `just web-serve`; the link is
   the save; proven in a browser; not deployed._
 . *Atlas ADR* and asset provenance; only then the map. _ADR done
-  2026-12-30 (ADR-0015): data in the SGS, relief derived by a Rust tool,
+  2026-12-30 (ADR-0015): data in the SGS, relief derived by a Rust tool
+  (the sketch's raster admitted for a day and retired 2026-12-31 once the
+  painter's sheet replaced it),
   provenance in `docs/legal`; the map itself waits on the tool._
 
 Options at each fork, rated as asked (elegant/correct first, then dependable):

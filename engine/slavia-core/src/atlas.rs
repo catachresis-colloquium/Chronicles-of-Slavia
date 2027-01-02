@@ -31,35 +31,24 @@ impl Bounds {
     pub fn contains(&self, lon: f64, lat: f64) -> bool {
         (self.west..=self.east).contains(&lon) && (self.south..=self.north).contains(&lat)
     }
-}
 
-/// The painted relief: a picture of the frame, admitted as a reference
-/// asset by the owner (ADR-0015, amended 2026-12-30). A painting, not a
-/// projection: longitude runs linearly from `west` to `east` across it,
-/// latitude was painted by eye, so places carry a `paint` position.
-#[derive(Debug, Clone, PartialEq, Deserialize)]
-pub struct Relief {
-    /// Asset path, relative to the renderer's assets root.
-    pub file: String,
-    pub width: u32,
-    pub height: u32,
-    pub west: f64,
-    pub east: f64,
-    /// SHA-256 of the file, so a swapped picture is noticed.
-    pub sha256: String,
-}
-
-/// Where a place sits on the painting: fractions of its width and height.
-#[derive(Debug, Clone, Copy, PartialEq, Deserialize)]
-pub struct PaintPos {
-    pub x: f64,
-    pub y: f64,
+    /// Where a coordinate falls on the painted sheet, as fractions of its
+    /// width and height from the top-left. The sheet is an equirectangular
+    /// plate of the frame (`slavia_renderer::map::Projection`): longitude
+    /// is linear across it and latitude linear down it, so anything
+    /// placed by this lands exactly where the painter put the same
+    /// coordinate.
+    pub fn fraction(&self, lon: f64, lat: f64) -> (f64, f64) {
+        (
+            (lon - self.west) / (self.east - self.west),
+            (self.north - lat) / (self.north - self.south),
+        )
+    }
 }
 
 /// A region the map labels. `name` is the source text; the locale key is
 /// `atlas.region.<id>` (ADR-0011). The label sits at `lat`, `lon`, turned
-/// `tilt` degrees clockwise so lettering can follow a range or a river;
-/// `paint` is its place on the painted relief, like a place's.
+/// `tilt` degrees clockwise so lettering can follow a range or a river.
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct Region {
     pub id: String,
@@ -68,7 +57,6 @@ pub struct Region {
     pub lon: f64,
     #[serde(default)]
     pub tilt: f64,
-    pub paint: Option<PaintPos>,
 }
 
 /// A story site: a real coordinate, an imagined place. `name` and `note`
@@ -85,9 +73,6 @@ pub struct Place {
     /// The zone that visits it, if any.
     #[serde(default)]
     pub zone: Option<String>,
-    /// Position on the painted relief, where there is one.
-    #[serde(default)]
-    pub paint: Option<PaintPos>,
     pub name: String,
     pub note: String,
 }
@@ -112,8 +97,6 @@ pub struct Atlas {
     /// Elevation bands the `heights` layer draws, in metres.
     #[serde(default)]
     pub contours_m: Vec<u32>,
-    #[serde(default)]
-    pub relief: Option<Relief>,
     #[serde(default)]
     pub regions: Vec<Region>,
     #[serde(default)]
@@ -142,9 +125,6 @@ impl Atlas {
             if !self.bounds.contains(r.lon, r.lat) {
                 out.push(format!("region {} is labelled outside the frame", r.id));
             }
-            if let Some(problem) = Self::paint_problem(&self.relief, r.paint) {
-                out.push(format!("region {} {problem}", r.id));
-            }
         }
         let mut seen = std::collections::BTreeSet::new();
         for p in &self.places {
@@ -157,23 +137,8 @@ impl Atlas {
             if !self.bounds.contains(p.lon, p.lat) {
                 out.push(format!("place {} is outside the frame", p.id));
             }
-            if let Some(problem) = Self::paint_problem(&self.relief, p.paint) {
-                out.push(format!("place {} {problem}", p.id));
-            }
         }
         out
-    }
-
-    /// With a relief, everything drawn over it needs a position on it, and
-    /// that position must be on the picture.
-    fn paint_problem(relief: &Option<Relief>, paint: Option<PaintPos>) -> Option<&'static str> {
-        match (relief, paint) {
-            (Some(_), None) => Some("has no paint position"),
-            (_, Some(pos)) if !(0.0..=1.0).contains(&pos.x) || !(0.0..=1.0).contains(&pos.y) => {
-                Some("is painted off the picture")
-            }
-            _ => None,
-        }
     }
 
     pub fn region(&self, id: &str) -> Option<&Region> {

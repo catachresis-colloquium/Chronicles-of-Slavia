@@ -5,10 +5,13 @@
 //! into a texture once, at plugin build, with the menu's own palette. The
 //! lines come from `slavia_core::atlas::layers()`, which `slavia-atlas`
 //! wrote and whose tests hold it to its manifest; nothing here knows where
-//! they came from. This is the painter that is to replace the admitted
-//! raster layer by layer (CODE-12). Two layers are here: parchment for
-//! land over a cooler sea, and the land shaded and tinted by height from
-//! the bundled Terrarium grid with its contours; then the lines in ink on it.
+//! they came from. This is the painter that replaced the admitted raster
+//! layer by layer (CODE-12; the raster retired 2026-12-31). Its layers:
+//! parchment for land over a cooler sea, the land shaded and tinted by
+//! height from the bundled Terrarium grid with its contours, then the
+//! lines in ink on it and the story places in gold. The panel letters the
+//! region names and draws its own crisp marks over the texture, at the
+//! same coordinates through the same plate (`Bounds::fraction`).
 
 use bevy::asset::RenderAssetUsages;
 use bevy::prelude::*;
@@ -37,18 +40,7 @@ const EXAGGERATION: f32 = 2.0;
 
 #[derive(Resource, Clone)]
 pub struct MapImage {
-    /// The lines, painted here: shown until the relief has loaded, and the
-    /// whole map where there is no relief.
-    pub handle: Handle<Image>,
-    pub width: f32,
-    pub height: f32,
-    /// The painted relief (ADR-0015, admitted 2026-12-30), loaded from the
-    /// assets like the fonts, with its size from the SGS.
-    pub relief: Option<Relief>,
-}
-
-#[derive(Clone)]
-pub struct Relief {
+    /// The sheet, painted here.
     pub handle: Handle<Image>,
     pub width: f32,
     pub height: f32,
@@ -186,16 +178,10 @@ pub fn paint(layers: &Layers, heights: &Heights, places: &[Place], width: usize)
 }
 
 /// Called from `MenuPlugin::build`, like the fonts: the texture exists
-/// before any panel can ask for it; the relief is requested from the asset
-/// server and arrives when it arrives.
-pub fn load(images: &mut Assets<Image>, assets: &AssetServer) -> MapImage {
+/// before any panel can ask for it.
+pub fn load(images: &mut Assets<Image>) -> MapImage {
     let spec = slavia_core::zone_a();
-    let (places, relief) = spec.atlas.map(|a| (a.places, a.relief)).unwrap_or_default();
-    let relief = relief.map(|r| Relief {
-        handle: assets.load(r.file.clone()),
-        width: r.width as f32,
-        height: r.height as f32,
-    });
+    let places = spec.atlas.map(|a| a.places).unwrap_or_default();
     let canvas = paint(
         &slavia_core::atlas::layers(),
         &slavia_core::atlas::heights(),
@@ -217,7 +203,6 @@ pub fn load(images: &mut Assets<Image>, assets: &AssetServer) -> MapImage {
         handle: images.add(image),
         width: canvas.width as f32,
         height: canvas.height as f32,
-        relief,
     }
 }
 

@@ -60,14 +60,15 @@ re-checked against each source's own page when a fetch is first made
   courtesy of the U.S. Geological Survey.
 ----
 
-| The Christmas sketch's painted relief, `engine/slavia-zone-a/assets/atlas/chronicle-i-relief.webp`
-  (3600×2070, 3.1 MB; SHA-256 in the SGS's `[atlas.relief]`)
-| The Chapter Map's picture
+| The Christmas sketch's painted relief (3600×2070 WebP, 3.1 MB; SHA-256
+  `058ad603…47a4e`), in the repo 2026-12-30 only
+| Was the Chapter Map's picture for a day
 | The owner's own work, CC-BY-SA-4.0 as design; derived from the Terrarium
   tiles and Natural Earth, so the attribution above applies to it
 | Admitted as a reference asset by the owner's decision of 2026-12-30
-  (ADR-0015, amended): its recipe is not in the repo, so it cannot be
-  regenerated, and the Rust painter is to replace it layer by layer (CODE-12).
+  (ADR-0015, amended) and retired by the owner's decision of 2026-12-31 once
+  the Rust painter's sheet replaced it (CODE-12). It stays in the prototype
+  file and in history; this row is the record.
 
 | The Christmas sketch's place cards and dictionary (`prototype/christmas/`)
 | The nine story places: coordinates, names, notes, marks, and their

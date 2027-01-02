@@ -220,7 +220,8 @@ The original findings, retained for the record:
 | low
 
 | CODE-12
-| *The painted relief is a picture nobody can repaint.* By the owner's decision of
+| *(resolved 2026-12-31: the raster retired for the painted sheet; kept for the
+  record)* *The painted relief is a picture nobody can repaint.* By the owner's decision of
   2026-12-30 (ADR-0015, amended) the sketch's 3600×2070 WebP is the Chapter Map's
   picture. Its recipe is lost, it is not georeferenced (places carry hand-set `paint`
   positions), and it covers a wider frame than the SGS. The Rust painter is to replace
@@ -231,17 +232,16 @@ The original findings, retained for the record:
   over the picture (CODE-13 for the sheet). Contours at the SGS's tiers traced
   from the heights by the tool and drawn by the SVG and the painter as a layer
   (871 lines; layers.toml grew from 187 KB to 540 KB, then the points moved to
-  lines.bin: 207 KB for the pair). Next:
-  retire the raster for the painted sheet, then the illustrated style if ever.
-  Until then any change of frame or place means repainting by hand. 3.1 MB joins the
-  web page's assets (not the wasm). Web build re-measured 2026-12-30 (ADR-0014):
-  15.75 MB against the 16 MB budget, 252 KB of headroom, browser proof passed.
-| medium
+  lines.bin: 207 KB for the pair). Retired 2026-12-31 by the owner's
+  choice: the sheet is the Chapter Map, the raster, its SGS record and the
+  hand-fitted positions are gone, marks and names are placed by coordinate.
+  What remains is taste, not debt: the illustrated style, if ever.
+| low
 
 | CODE-13
 | *The painted sheet carries no lettering.* Region names are Bevy text nodes over
-  the Chapter Map (localised, crisp, anchored by each region's `lat`/`lon`/`tilt`/
-  `paint` in the SGS), which is right for the screen. The painter's own sheet
+  the Chapter Map (localised, crisp, anchored by each region's `lat`/`lon`/`tilt`
+  in the SGS), which is right for the screen. The painter's own sheet
   (`menu::map::paint`, the PPM dump) has no glyphs, so it is not a printable map.
   When one is wanted: a pure-Rust glyph rasteriser over the bundled PT Serif in the
   renderer, taking the same anchors and the locale's strings, as a sheet-export
